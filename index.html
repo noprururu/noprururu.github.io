@@ -289,7 +289,7 @@ let currentRotation = new Quaternion(0, -1, 0, 0);
 
 // 回転軸（斜めにぐるぐる回るように設定）
 const rotationAxis = { x: 0, y: 1, z: 0 }; 
-const rotationSpeed = 0.000600; // 回転の速さ
+const rotationSpeed = 0.000566; // 回転の速さ
 
 // 毎フレームごとの微小回転クォータニオン
 const deltaRotation = Quaternion.fromAxisAngle(rotationAxis, rotationSpeed);
@@ -299,8 +299,9 @@ function animate() {
 ctx.fillStyle = 'rgba(13, 14, 21, 0.2)'; // 0.2にすると残像が残ります
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+// 横と高さ ディスプレイ調整用
 const centerX = canvas.width / 2;
-const centerY = canvas.height / 2 + 160;
+const centerY = canvas.height / 2 + 188;
 const fov = 400; // 視野の深さ（遠近感の調整）
 
 // 状態の更新：現在の回転に微小回転を掛け合わせる

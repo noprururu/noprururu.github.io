@@ -70,7 +70,7 @@ oldsite:"Disponibilité limitée\n\nCertains pays sont exclus."
 title: "Noprururu Game",
 subtitle: "Willkommen bei Noprururu Game!",
 genen: "Cut Down, Quit",
-himari: "Himari Meimei VS Succubus\n\nShoot-'em up Spiel",
+himari: "Himari Meimei VS Succubus\n\nShoot 'em up Spiel",
 devlog: "Entwicklungsprotokoll",
 oldsite: "Eingeschränkte Verfügbarkeit\n\nEinige Länder sind ausgeschlossen."
 },

@@ -65,7 +65,17 @@ oldsite:"Disponibilité limitée\n\nCertains pays sont exclus."
 
 },
 
-//6 hi
+//6 de ( German )
+{
+title: "Noprururu Game",
+subtitle: "Willkommen bei Noprururu Game!",
+genen: "Cut Down, Quit",
+himari: "Himari Meimei VS Succubus\n\nShoot-'em up Spiel",
+devlog: "Entwicklungsprotokoll",
+oldsite: "Eingeschränkte Verfügbarkeit\n\nEinige Länder sind ausgeschlossen."
+},
+
+//7 hi
 {
 title:"नोप्रुरुरु गेम",
 subtitle:"नोप्रुरुरु गेम में आपका स्वागत है!",
@@ -76,7 +86,7 @@ oldsite:"सीमित उपलब्धता\n\nकुछ देश बह�
 
 },
 
-//7 id
+//8 id
 {
 title:"Game Noprururu",
 subtitle:"Selamat datang di Game Noprururu!",
@@ -87,7 +97,7 @@ oldsite:"Ketersediaan terbatas\n\nBeberapa negara tidak termasuk."
 
 },
 
-//8 ja
+//9 ja
 {
 title:"のっぷるるるゲーム",
 subtitle:"のっぷるるるゲームにようこそ！",
@@ -98,7 +108,7 @@ oldsite:"※見れない国もございます。\n\nご不便おかけします�
 
 },
 
-//9 ko
+//10 ko
 {
 title:"노프루루루 게임",
 subtitle:"노프루루루 게임에 오신 것을 환영합니다!",
@@ -109,7 +119,7 @@ oldsite:"일부 지역에서만 이용 가능\n\n일부 국가는 제외됩니�
 
 },
 
-//10 pt
+//11 pt
 {
 title:"Jogo Noprururu",
 subtitle:"Bem vindo ao Jogo Noprururu!",
@@ -120,7 +130,7 @@ oldsite:"Disponibilidade limitada\n\nExcluindo alguns países."
 
 },
 
-//11 ru
+//12 ru
 {
 title:"Игра Noprururu",
 subtitle:"Добро пожаловать в игру Noprururu!",
@@ -131,7 +141,7 @@ oldsite:"Ограниченная доступность\n\nЗа исключе�
 
 },
 
-//12 es
+//13 es
 {
 title:"Juego Noprururu",
 subtitle:"¡Bienvenido al juego Noprururu!",
@@ -142,7 +152,7 @@ oldsite:"Disponibilidad limitada\n\nQuedan excluidos algunos países."
 
 },
 
-//13 ur
+//14 ur
 {
 title:"نوپورورورو گیم",
 subtitle:"نوپورورورو گیم میں خوش آمدید!",

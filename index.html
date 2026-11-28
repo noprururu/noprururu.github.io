@@ -97,14 +97,15 @@ else langn = 3;
 
 else if( lang == "en") langn = 4;
 else if( lang == "fr") langn = 5;
-else if( lang == "hi") langn = 6;
-else if( lang == "id") langn = 7;
-else if( lang == "ja") langn = 8;
-else if( lang == "ko") langn = 9;
-else if( lang == "pt") langn = 10;
-else if( lang == "ru") langn = 11;
-else if( lang == "es") langn = 12;
-else if( lang == "ur") langn = 13;
+else if( lang == "de") langn = 6;
+else if( lang == "hi") langn = 7;
+else if( lang == "id") langn = 8;
+else if( lang == "ja") langn = 9;
+else if( lang == "ko") langn = 10;
+else if( lang == "pt") langn = 11;
+else if( lang == "ru") langn = 12;
+else if( lang == "es") langn = 13;
+else if( lang == "ur") langn = 14;
 else langn = 4;
 
 // ▼ 画面のHTMLがすべて読み込まれた後に、確実にメニューの選択状態を変更する
@@ -121,13 +122,10 @@ document.getElementById('title').textContent = configtext[langn].title;
 </script>
 <pre>
 <div style="position:relative; display:flex; justify-content:center; align-items:center; height:60px;">
-<h1 id="subtitle" style="color: #EDEFF2; font-size: 24px; margin-top: 30px;">のっぷるるゲームにようこそ！</h1>
+<h1 id="subtitle" style="color: #EDEFF2; font-size: 30px; margin-top: 40px;">のっぷるるゲームにようこそ！</h1>
 
-<!-- 右上のエリア（著作権テキスト ＋ 選択メニュー） -->
-<div style="position:absolute; right:20px; display:flex; align-items:center; gap:15px;">
-<!-- 著作権テキスト -->
-<span style="color:#EDEFF2; font-size:13px; opacity:0.8;">(c) 2026 Noprururu Game</span>
-
+<!-- 右上のエリア（選択メニューのみにする） -->
+<div style="position:absolute; right:20px; display:flex; align-items:center;">
 <!-- 選択メニュー -->
 <select id="langSelect" onchange="changelang(Number(this.value))" style="height:40px; padding:0 15px; font-size:15px; font-weight:normal; cursor:pointer;">
 <option value="0">Arabic</option>
@@ -136,21 +134,21 @@ document.getElementById('title').textContent = configtext[langn].title;
 <option value="3">Chinese(Traditional)</option>
 <option value="4">English</option>
 <option value="5">French</option>
-<option value="6">Hindi</option>
-<option value="7">Indonesia</option>
-<option value="8">Japanese</option>
-<option value="9">Korean</option>
-<option value="10">Portuguese</option>
-<option value="11">Russian</option>
-<option value="12">Spanish</option>
-<option value="13">Urdu</option>
+<option value="6">German</option>
+<option value="7">Hindi</option>
+<option value="8">Indonesia</option>
+<option value="9">Japanese</option>
+<option value="10">Korean</option>
+<option value="11">Portuguese</option>
+<option value="12">Russian</option>
+<option value="13">Spanish</option>
+<option value="14">Urdu</option>
 </select>
-
 </div></div>
+<!-- 画面の右下に固定される著作権テキスト -->
+<span style="position:fixed; right:20px; bottom:15px; color:#EDEFF2; font-size:13px; opacity:0.8;">(c) 2026 Noprururu Game</span>
 <center>
-
 <font color = "#EDEFF2" size = 2>
-
 <table border = 0><tr>
 <td width = 200><a href="app/yurukugenenhakinnen/" ><img src="app/yurukugenenhakinnen/image/yurukugenenicon.png"></a>
 
@@ -186,23 +184,6 @@ Web API</td>
 
 <canvas id="sphereCanvas" ></canvas>
 <script>
-/*
-<button onclick="changelang(0)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Arabic</button>
-<button onclick="changelang(1)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Bengali</button>
-<button onclick="changelang(2)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Chinese(Simplified)</button>
-<button onclick="changelang(3)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Chinese(Traditional)</button>
-<button onclick="changelang(4)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">English</button>
-<button onclick="changelang(5)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">French</button>
-<button onclick="changelang(6)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Hindi</button>
-<button onclick="changelang(7)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Indonesia</button>
-<button onclick="changelang(8)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Japanese</button>
-<button onclick="changelang(9)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Korean</button>
-<button onclick="changelang(10)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Portuguese</button>
-<button onclick="changelang(11)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Russian</button>
-<button onclick="changelang(12)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Spanish</button>
-<button onclick="changelang(13)" style="margin-top:20px; height:40px; padding:0 15px; vertical-align:middle; font-size:15px; font-weight:bold;">Urdu</button>
-*/
-
 //<canvas id="sphereCanvas" width="400" height="400"></canvas>
 
 function changelang(langn) {
@@ -273,9 +254,9 @@ return { x: rotated.x, y: rotated.y, z: rotated.z };
 
 // --- 球体の点を生成 ---
 const points = [];
-const numLatitudes = 25;  // 緯線の数
+const numLatitudes = 25;// 緯線の数
 const numLongitudes = 25; // 経線の数
-const radius = 220;   // 球体の半径
+const radius = 220; // 球体の半径
 
 for (let i = 0; i <= numLatitudes; i++) {
 const lat = (i * Math.PI) / numLatitudes - Math.PI / 2; // -π/2 から π/2
@@ -308,7 +289,7 @@ let currentRotation = new Quaternion(0, -1, 0, 0);
 
 // 回転軸（斜めにぐるぐる回るように設定）
 const rotationAxis = { x: 0, y: 1, z: 0 }; 
-const rotationSpeed = 0.000633; // 回転の速さ
+const rotationSpeed = 0.000600; // 回転の速さ
 
 // 毎フレームごとの微小回転クォータニオン
 const deltaRotation = Quaternion.fromAxisAngle(rotationAxis, rotationSpeed);
@@ -349,7 +330,7 @@ const alpha = Math.min(1, Math.max(0.1, (rotated.z + radius) / (radius * 2)));
 ctx.beginPath();
 ctx.arc(projX, projY, size, 0, Math.PI * 2);
 // サイバー感のあるネオンブルー/パープル調のグラデーション風カラー
-ctx.fillStyle = `rgba(0, 210, 255, ${alpha * 0.8})`;
+ctx.fillStyle = `rgba(0, 120, 165, ${alpha * 0.8})`;
 ctx.fill();
 
 //if ( i == 1 ) ctx.fillText("x: " + projX + "y: + " + projY + "z: " + zPos, projX, projY);

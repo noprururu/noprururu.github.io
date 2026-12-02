@@ -7,6 +7,7 @@
 <style>
 * {
 box-sizing: border-box;
+
 }
 
 body {
@@ -17,6 +18,7 @@ color: #EDEFF2;
 font-family: sans-serif;
 overflow-x: hidden;
 padding-bottom: 50px;
+
 }
 
 canvas {
@@ -27,6 +29,7 @@ width: 100vw;
 height: 100vh;
 z-index: -1; /* コンテンツの裏側に配置 */
 pointer-events: none;
+
 }
 
 /* ヘッダー（サブタイトルと言語選択） */
@@ -37,6 +40,7 @@ justify-content: center;
 align-items: center;
 padding: 36px 20px 10px;
 min-height: 80px;
+
 }
 
 #subtitle {
@@ -45,6 +49,7 @@ font-size: 30px;
 margin: 0;
 text-align: center;
 line-height: 1.4;
+
 }
 
 .lang-wrapper {
@@ -53,6 +58,7 @@ right: 20px;
 top: 36px;
 display: flex;
 align-items: center;
+
 }
 
 #langSelect {
@@ -65,6 +71,7 @@ background-color: #161824;
 color: #EDEFF2;
 border: 1px solid #323750;
 border-radius: 6px;
+
 }
 
 /* カテゴリ切り替えボタン（New / Game / Else） */
@@ -76,6 +83,7 @@ flex-wrap: wrap;
 gap: 14px;
 margin: 24px auto 36px;
 padding: 0 16px;
+
 }
 
 .nav-btn {
@@ -92,6 +100,7 @@ letter-spacing: 0.05em;
 cursor: pointer;
 /* 色の変化速度を1.5倍速（0.2s -> 0.13s）に設定 */
 transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease, transform 0.13s ease, box-shadow 0.13s ease;
+
 }
 
 .nav-btn:hover,
@@ -101,10 +110,12 @@ background-color: #5A6B4E;
 border-color: #1A1A1A;
 color: #f4f7f0;
 box-shadow: 0 0 12px rgba(107, 142, 78, 0.4);
+
 }
 
 .nav-btn:active {
 transform: scale(0.98);
+
 }
 
 /* コンテンツ一覧グリッド */
@@ -116,6 +127,7 @@ gap: 24px 16px;
 max-width: 1120px;
 margin: 0 auto;
 padding: 0 16px;
+
 }
 
 .item-card {
@@ -126,10 +138,12 @@ align-items: center;
 text-align: center;
 font-size: 16px;
 line-height: 1.5;
+
 }
 
 .item-card.hidden {
 display: none;
+
 }
 
 .item-card img {
@@ -138,20 +152,24 @@ margin: 0 auto 10px;
 max-width: 100%;
 height: auto;
 transition: transform 0.2s ease;
+
 }
 
 .item-card a:hover img {
 transform: translateY(-3px);
+
 }
 
 .item-card a,
 .item-card a:visited {
 color: #EDEFF2;
 text-decoration: none;
+
 }
 
 .item-card a:hover {
 text-decoration: underline;
+
 }
 
 .item-note {
@@ -159,6 +177,7 @@ font-size: 12px;
 color: #b8bec9;
 margin-top: 6px;
 line-height: 1.4;
+
 }
 
 /* 著作権表記 */
@@ -170,6 +189,7 @@ color: #EDEFF2;
 font-size: 13px;
 opacity: 0.8;
 pointer-events: none;
+
 }
 
 /* スマホ・タブレット向けレスポンシブ調整 */
@@ -178,22 +198,26 @@ pointer-events: none;
 flex-direction: column;
 padding-top: 16px;
 gap: 14px;
+
 }
 
 .lang-wrapper {
 position: static;
 order: -1;
 align-self: flex-end;
+
 }
 
 #subtitle {
 font-size: 22px;
 padding: 0 8px;
+
 }
 
 .nav-buttons {
 gap: 10px;
 margin: 18px auto 28px;
+
 }
 
 .nav-btn {
@@ -201,16 +225,19 @@ width: calc(33.333% - 8px);
 max-width: 180px;
 min-width: 96px;
 font-size: 15px;
+
 }
 
 .items-container {
 gap: 20px 12px;
+
 }
 
 .item-card {
 width: calc(50% - 8px);
 max-width: 200px;
 font-size: 14px;
+
 }
 
 .copyright {
@@ -218,8 +245,11 @@ position: static;
 display: block;
 text-align: center;
 margin-top: 40px;
+
 }
+
 }
+
 </style>
 
 <!-- PC -->
@@ -227,51 +257,45 @@ margin-top: 40px;
 
 <!-- Smart Phone -->
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-</head>
 
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 </script>
+</head>
 
 <body>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5GP5DJC6"></script>
 <script src="contenttext.js"></script>
+<script src="sphere.js"></script>
 <script>
-let langn = 0;
-let lang = navigator.language.toLowerCase().slice(0, 2);
-let lang2 = navigator.language.toLowerCase().split(/[-_]/)[1] || "";
+function detectLangIndex() {
+const fullLang = navigator.language.toLowerCase();
+const lang = fullLang.slice(0, 2);
+const lang2 = fullLang.split(/[-_]/)[1] || "";
 
-if (lang == "ar") langn = 0;
-else if (lang == "bn") langn = 1;
-else if (lang == "zh") {
-if (lang2 == "cn" || lang2 == "sg" || lang2 == "my" || lang2 == "hans") langn = 2;
-else langn = 3;
+if (lang === "ar") return 0;
+if (lang === "bn") return 1;
+if (lang === "zh") {
+if (lang2 === "cn" || lang2 === "sg" || lang2 === "my" || lang2 === "hans") return 2;
+return 3;
 }
-else if (lang == "en") langn = 4;
-else if (lang == "fr") langn = 5;
-else if (lang == "de") langn = 6;
-else if (lang == "hi") langn = 7;
-else if (lang == "id") langn = 8;
-else if (lang == "ja") langn = 9;
-else if (lang == "ko") langn = 10;
-else if (lang == "pt") langn = 11;
-else if (lang == "ru") langn = 12;
-else if (lang == "es") langn = 13;
-else if (lang == "ur") langn = 14;
-else langn = 4;
+if (lang === "en") return 4;
+if (lang === "fr") return 5;
+if (lang === "de") return 6;
+if (lang === "hi") return 7;
+if (lang === "id") return 8;
+if (lang === "ja") return 9;
+if (lang === "ko") return 10;
+if (lang === "pt") return 11;
+if (lang === "ru") return 12;
+if (lang === "es") return 13;
+if (lang === "ur") return 14;
+return 4;
+}
 
-window.addEventListener("DOMContentLoaded", function() {
-const selectEl = document.getElementById("langSelect");
-if (selectEl) {
-selectEl.value = String(langn);
-}
-});
-
-if (typeof configtext !== "undefined" && configtext[langn]) {
-document.getElementById('title').textContent = configtext[langn].title;
-}
+let langn = detectLangIndex();
 </script>
 
 <!-- ヘッダー（サブタイトル + 言語選択） -->
@@ -315,6 +339,14 @@ document.getElementById('title').textContent = configtext[langn].title;
 <a href="https://noprururu.itch.io/himarimeimeivssuccubus/" id="himari">冥鳴ひまり VS サキュバス シューティングゲーム</a>
 </div>
 
+<!-- Saturator (New / Else) -->
+<div class="item-card" data-categories="new else">
+<a href="musicplugin/saturator/">
+<img src="image/saturator.png" alt="Saturator">
+</a>
+<a href="musicplugin/saturator/" id="Saturator">Saturator</a>
+</div>
+
 <!-- 開発ログ (New / Else) -->
 <div class="item-card" data-categories="new else">
 <a href="devlog/">
@@ -333,7 +365,7 @@ document.getElementById('title').textContent = configtext[langn].title;
 </div>
 
 <!-- OLD Site by FC2 (New / Else) -->
-<div class="item-card" data-categories="new else">
+<div class="item-card hidden" data-categories="else">
 <a href="https://ateliernop.web.fc2.com">
 <img src="image/oldsiteicon.png" alt="OLD Site by FC2">
 </a>
@@ -368,6 +400,7 @@ document.getElementById('title').textContent = configtext[langn].title;
 function filterCategory(category) {
 document.querySelectorAll('.nav-btn').forEach(btn => {
 btn.classList.toggle('active', btn.dataset.category === category);
+
 });
 
 document.querySelectorAll('.item-card').forEach(card => {
@@ -376,21 +409,34 @@ if (categories.includes(category)) {
 card.classList.remove('hidden');
 } else {
 card.classList.add('hidden');
+
 }
+
 });
+
 }
 
-function changelang(langn) {
-if (typeof configtext === "undefined" || !configtext[langn]) return;
-const data = configtext[langn];
-document.getElementById("subtitle").innerText = data.subtitle;
-document.getElementById("genen").innerText = data.genen;
-document.getElementById("himari").innerText = data.himari;
-document.getElementById("devlog").innerText = data.devlog;
-document.getElementById("oldsite").innerText = data.oldsite;
+function changelang(index) {
+if (typeof configtext === "undefined" || !configtext[index]) return;
+const data = configtext[index];
+if (data.title) document.getElementById("title").textContent = data.title;
+if (data.subtitle) document.getElementById("subtitle").innerText = data.subtitle;
+if (data.genen) document.getElementById("genen").innerText = data.genen;
+if (data.himari) document.getElementById("himari").innerText = data.himari;
+if (data.devlog) document.getElementById("devlog").innerText = data.devlog;
+if (data.oldsite) document.getElementById("oldsite").innerText = data.oldsite;
+
 }
 
+window.addEventListener("DOMContentLoaded", function() {
+const selectEl = document.getElementById("langSelect");
+if (selectEl) {
+selectEl.value = String(langn);
+
+}
 changelang(langn);
+
+});
 
 const canvas = document.getElementById('sphereCanvas');
 const ctx = canvas.getContext('2d');
@@ -398,106 +444,17 @@ const ctx = canvas.getContext('2d');
 function resize() {
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
+
 }
+
 window.addEventListener('resize', resize);
 resize();
 
-// --- クォータニオン（四元数）クラス ---
-class Quaternion {
-constructor(w = 1, x = 0, y = 0, z = 0) {
-this.w = w; this.x = x; this.y = y; this.z = z;
+if (typeof spherefunc === "function") {
+spherefunc(canvas, ctx);
+
 }
 
-multiply(q) {
-return new Quaternion(
-this.w * q.w - this.x * q.x - this.y * q.y - this.z * q.z,
-this.w * q.x + this.x * q.w + this.y * q.z - this.z * q.y,
-this.w * q.y - this.x * q.z + this.y * q.w + this.z * q.x,
-this.w * q.z + this.x * q.y - this.y * q.x + this.z * q.w
-);
-}
-
-static fromAxisAngle(axis, angle) {
-const halfAngle = angle / 2;
-const sin = Math.sin(halfAngle);
-const len = Math.hypot(axis.x, axis.y, axis.z);
-const ax = axis.x / len;
-const ay = axis.y / len;
-const az = axis.z / len;
-return new Quaternion(Math.cos(halfAngle), ax * sin, ay * sin, az * sin);
-}
-
-rotateVector(v) {
-const p = new Quaternion(0, v.x, v.y, v.z);
-const conj = new Quaternion(this.w, -this.x, -this.y, -this.z);
-const rotated = this.multiply(p).multiply(conj);
-return { x: rotated.x, y: rotated.y, z: rotated.z };
-}
-}
-
-// --- 球体の点を生成 ---
-const points = [];
-const numLatitudes = 25;
-const numLongitudes = 25;
-const radius = 220;
-
-for (let i = 0; i <= numLatitudes; i++) {
-const lat = (i * Math.PI) / numLatitudes - Math.PI / 2;
-const cosLat = Math.cos(lat);
-const sinLat = Math.sin(lat);
-
-for (let j = 0; j < numLongitudes; j++) {
-const lon = (j * 2 * Math.PI) / numLongitudes;
-const cosLon = Math.cos(lon);
-const sinLon = Math.sin(lon);
-
-points.push({
-x: radius * cosLat * cosLon,
-y: radius * sinLat,
-z: radius * cosLat * sinLon
-});
-}
-}
-
-// --- アニメーション設定 ---
-let currentRotation = new Quaternion(0, -1, 0, 0);
-const rotationAxis = { x: 0, y: 1, z: 0 };
-const rotationSpeed = 0.000849; // 1.5倍速（元の0.000566 × 1.5）
-const deltaRotation = Quaternion.fromAxisAngle(rotationAxis, rotationSpeed);
-
-function animate() {
-ctx.fillStyle = 'rgba(13, 14, 21, 0.2)';
-ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-const centerX = canvas.width / 2;
-const centerY = canvas.height / 2 + 188;
-const fov = 400;
-
-currentRotation = currentRotation.multiply(deltaRotation);
-
-points.forEach(p => {
-const rotated = currentRotation.rotateVector(p);
-const cameraZ = 500;
-const zPos = rotated.z + cameraZ;
-
-if (zPos > 0) {
-const scale = fov / zPos;
-const projX = centerX + rotated.x * scale;
-const projY = centerY + rotated.y * scale;
-const size = Math.max(0.5, scale * 1.2);
-const alpha = Math.min(1, Math.max(0.1, (rotated.z + radius) / (radius * 2)));
-
-ctx.beginPath();
-ctx.arc(projX, projY, size, 0, Math.PI * 2);
-ctx.fillStyle = `rgba(0, 120, 165, ${alpha * 0.8})`;
-ctx.fill();
-}
-});
-
-requestAnimationFrame(animate);
-}
-
-animate();
 </script>
 </body>
 </html>

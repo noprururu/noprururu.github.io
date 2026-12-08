@@ -5,480 +5,501 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Noprururu Saturator - Web & Mobile Edition</title>
 <style>
-  :root {
-    --bg-main: #0d0e15;
-    --bg-panel: #141620;
-    --text-main: #EDEFF2;
-    --gold: #D4AF37;
-    --lavender: #B19CD9;
-    --grid-line: #222534;
-  }
+:root {
+--bg-main: #0d0e15;
+--bg-panel: #141620;
+--text-main: #EDEFF2;
+--gold: #D4AF37;
+--lavender: #B19CD9;
+--grid-line: #222534;
+}
 
-  * {
-    box-sizing: border-box;
-    user-select: none;
-    -webkit-user-select: none;
-    margin: 0;
-    padding: 0;
-  }
+* {
+box-sizing: border-box;
+user-select: none;
+-webkit-user-select: none;
+margin: 0;
+padding: 0;
+}
 
-  body {
-    background-color: #07080c;
-    color: var(--text-main);
-    font-family: "Segoe UI", "Meiryo", sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    min-height: 100vh;
-    padding: 12px;
-  }
+body {
+background-color: #07080c;
+color: var(--text-main);
+font-family: "Segoe UI", "Meiryo", sans-serif;
+display: flex;
+justify-content: center;
+align-items: flex-start;
+min-height: 100vh;
+padding: 12px;
+}
 
-  .app-shell {
-    width: 100%;
-    max-width: 900px;
-    background-color: var(--bg-main);
-    border: 1px solid var(--grid-line);
-    border-radius: 10px;
-    padding: 14px 16px 16px 16px;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
-  }
+.app-shell {
+width: 100%;
+max-width: 900px;
+background-color: var(--bg-main);
+border: 1px solid var(--grid-line);
+border-radius: 10px;
+padding: 14px 16px 14px 16px;
+box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+}
 
-  .app-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-    padding: 0 2px;
-  }
+.app-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 6px;
+margin-bottom: 12px;
+padding: 0 2px;
+}
 
-  .app-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text-main);
-    letter-spacing: 0.4px;
-  }
+.app-title {
+font-size: 18px;
+font-weight: 700;
+color: var(--text-main);
+letter-spacing: 0.4px;
+}
 
-  .app-subtitle {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--lavender);
-    letter-spacing: 0.8px;
-  }
+.app-subtitle {
+font-size: 10.5px;
+font-weight: 700;
+color: var(--lavender);
+letter-spacing: 0.8px;
+}
 
-  /* ① 最上部: 大きなドロップ＆ファイル選択エリア */
-  .drop-zone {
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    min-height: 74px;
-    background-color: var(--bg-panel);
-    border: 1.5px dashed var(--lavender);
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    transition: background-color 0.15s, border-color 0.15s;
-    text-align: center;
-  }
+/* ① 最上部: 大きなドロップ＆ファイル選択エリア */
+.drop-zone {
+position: relative;
+overflow: hidden;
+width: 100%;
+min-height: 74px;
+background-color: var(--bg-panel);
+border: 1.5px dashed var(--lavender);
+border-radius: 8px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+gap: 8px;
+padding: 12px 14px;
+margin-bottom: 10px;
+transition: background-color 0.15s, border-color 0.15s;
+text-align: center;
+}
 
-  .drop-zone.drag-over {
-    background-color: rgba(177, 156, 217, 0.18);
-    border-color: var(--gold);
-  }
+.drop-zone.drag-over {
+background-color: rgba(177, 156, 217, 0.18);
+border-color: var(--gold);
+}
 
-  .file-overlay-input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
-    z-index: 10;
-  }
+.file-overlay-input {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+opacity: 0;
+cursor: pointer;
+z-index: 10;
+}
 
-  .drop-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    pointer-events: none;
-  }
+.drop-row {
+display: flex;
+align-items: center;
+justify-content: center;
+flex-wrap: wrap;
+gap: 10px;
+pointer-events: none;
+}
 
-  .drop-text {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--text-main);
-  }
+.drop-text {
+font-size: 13.5px;
+font-weight: 600;
+color: var(--text-main);
+}
 
-  .btn-select-file {
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    border: 1px solid var(--lavender);
-    border-radius: 5px;
-    padding: 7px 14px;
-    font-size: 12.5px;
-    font-weight: 700;
-  }
+.btn-select-file {
+background-color: var(--bg-main);
+color: var(--text-main);
+border: 1px solid var(--lavender);
+border-radius: 5px;
+padding: 7px 14px;
+font-size: 12.5px;
+font-weight: 700;
+}
 
-  .file-meta {
-    font-size: 11.5px;
-    color: var(--gold);
-    font-weight: 600;
-    word-break: break-all;
-    pointer-events: none;
-  }
+.file-meta {
+font-size: 11.5px;
+color: var(--gold);
+font-weight: 600;
+word-break: break-all;
+pointer-events: none;
+}
 
-  /* ② 二行構成の操作バー */
-  .transport-bar {
-    background-color: var(--bg-panel);
-    border: 1px solid var(--grid-line);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin-bottom: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+/* ② 二行構成の操作バー */
+.transport-bar {
+background-color: var(--bg-panel);
+border: 1px solid var(--grid-line);
+border-radius: 8px;
+padding: 10px 12px;
+margin-bottom: 12px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
 
-  .transport-row-1 {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+.transport-row-1 {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 8px;
+}
 
-  .transport-btns {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+.transport-btns {
+display: flex;
+align-items: center;
+gap: 8px;
+}
 
-  .btn-ctrl {
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    border: 1px solid var(--lavender);
-    border-radius: 5px;
-    padding: 7px 12px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s;
-  }
+.btn-ctrl {
+background-color: var(--bg-main);
+color: var(--text-main);
+border: 1px solid var(--lavender);
+border-radius: 5px;
+padding: 7px 12px;
+font-size: 12.5px;
+font-weight: 700;
+cursor: pointer;
+white-space: nowrap;
+transition: all 0.15s;
+}
 
-  .btn-ctrl:hover:not(:disabled) {
-    background-color: rgba(177, 156, 217, 0.25);
-  }
+.btn-ctrl:hover:not(:disabled) {
+background-color: rgba(177, 156, 217, 0.25);
+}
 
-  .btn-ctrl:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
+.btn-ctrl:disabled {
+opacity: 0.4;
+cursor: not-allowed;
+}
 
-  .btn-ctrl.active-play {
-    border-color: var(--gold);
-    color: var(--gold);
-    background-color: rgba(212, 175, 55, 0.14);
-  }
+.btn-ctrl.active-play {
+border-color: var(--gold);
+color: var(--gold);
+background-color: rgba(212, 175, 55, 0.14);
+}
 
-  .btn-ctrl.active-loop {
-    border-color: var(--gold);
-    color: var(--gold);
-    background-color: rgba(212, 175, 55, 0.16);
-  }
+.btn-ctrl.active-loop {
+border-color: var(--gold);
+color: var(--gold);
+background-color: rgba(212, 175, 55, 0.16);
+}
 
-  .seek-wrapper {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 180px;
-  }
+.seek-wrapper {
+flex: 1;
+display: flex;
+align-items: center;
+gap: 8px;
+min-width: 180px;
+}
 
-  .time-label {
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-main);
-    min-width: 40px;
-    text-align: center;
-  }
+.time-label {
+font-size: 12px;
+font-variant-numeric: tabular-nums;
+color: var(--text-main);
+min-width: 40px;
+text-align: center;
+}
 
-  input[type="range"].seek-slider {
-    flex: 1;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 8px;
-    background: var(--bg-main);
-    border: 1px solid var(--grid-line);
-    border-radius: 4px;
-    outline: none;
-    cursor: pointer;
-  }
+input[type="range"].seek-slider {
+flex: 1;
+-webkit-appearance: none;
+appearance: none;
+height: 8px;
+background: var(--bg-main);
+border: 1px solid var(--grid-line);
+border-radius: 4px;
+outline: none;
+cursor: pointer;
+}
 
-  input[type="range"].seek-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 3px;
-    background: var(--gold);
-    border: 1px solid var(--text-main);
-    cursor: pointer;
-  }
+input[type="range"].seek-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 16px;
+height: 16px;
+border-radius: 3px;
+background: var(--gold);
+border: 1px solid var(--text-main);
+cursor: pointer;
+}
 
-  .transport-row-2 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--grid-line);
-  }
+.transport-row-2 {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+gap: 8px;
+padding-top: 8px;
+border-top: 1px solid var(--grid-line);
+}
 
-  .export-selects {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+.export-selects {
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+gap: 8px;
+}
 
-  .select-group {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
+.select-group {
+display: flex;
+align-items: center;
+gap: 4px;
+}
 
-  .select-group label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--lavender);
-    white-space: nowrap;
-  }
+.select-group label {
+font-size: 11px;
+font-weight: 700;
+color: var(--lavender);
+white-space: nowrap;
+}
 
-  select.styled-select {
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    border: 1px solid var(--lavender);
-    border-radius: 4px;
-    padding: 6px 8px;
-    font-size: 12px;
-    font-weight: 600;
-    outline: none;
-    cursor: pointer;
-  }
+select.styled-select {
+background-color: var(--bg-main);
+color: var(--text-main);
+border: 1px solid var(--lavender);
+border-radius: 4px;
+padding: 6px 8px;
+font-size: 12px;
+font-weight: 600;
+outline: none;
+cursor: pointer;
+}
 
-  select.styled-select:focus {
-    border-color: var(--gold);
-  }
+select.styled-select:focus {
+border-color: var(--gold);
+}
 
-  select.styled-select:disabled {
-    opacity: 0.36;
-    cursor: not-allowed;
-  }
+select.styled-select:disabled {
+opacity: 0.36;
+cursor: not-allowed;
+}
 
-  select.styled-select option {
-    background-color: var(--bg-main);
-    color: var(--text-main);
-  }
+select.styled-select option {
+background-color: var(--bg-main);
+color: var(--text-main);
+}
 
-  .btn-download {
-    background-color: var(--bg-main);
-    color: var(--gold);
-    border: 1.5px solid var(--gold);
-    border-radius: 5px;
-    padding: 7px 16px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.15s;
-  }
+.btn-download {
+background-color: var(--bg-main);
+color: var(--gold);
+border: 1.5px solid var(--gold);
+border-radius: 5px;
+padding: 7px 16px;
+font-size: 12.5px;
+font-weight: 700;
+cursor: pointer;
+white-space: nowrap;
+transition: all 0.15s;
+}
 
-  .btn-download:hover:not(:disabled) {
-    background-color: rgba(212, 175, 55, 0.2);
-  }
+.btn-download:hover:not(:disabled) {
+background-color: rgba(212, 175, 55, 0.2);
+}
 
-  .btn-download:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
+.btn-download:disabled {
+opacity: 0.4;
+cursor: not-allowed;
+}
 
-  /* ③ Noprururu_Saturator 本体エリア */
-  .saturator-body {
-    display: grid;
-    grid-template-columns: 114px 1fr 114px;
-    grid-template-areas: "left center right";
-    gap: 10px;
-    align-items: stretch;
-  }
+/* ③ Noprururu_Saturator 本体エリア */
+.saturator-body {
+display: grid;
+grid-template-columns: 114px 1fr 114px;
+grid-template-areas: "left center right";
+gap: 10px;
+align-items: stretch;
+}
 
-  .channel-col.left-col  { grid-area: left; }
-  .center-col            { grid-area: center; }
-  .channel-col.right-col { grid-area: right; }
+.channel-col.left-col{ grid-area: left; }
+.center-col{ grid-area: center; }
+.channel-col.right-col { grid-area: right; }
 
-  .channel-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-bottom: 50px;
-  }
+.channel-col {
+display: flex;
+flex-direction: column;
+align-items: center;
+padding-bottom: 50px;
+}
 
-  .channel-label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 4px;
-  }
+.channel-label {
+font-size: 11.5px;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 4px;
+}
 
-  .fader-canvas {
-    width: 114px;
-    height: 330px;
-    display: block;
-    cursor: ns-resize;
-    touch-action: none;
-  }
+.fader-canvas {
+width: 114px;
+height: 330px;
+display: block;
+cursor: ns-resize;
+touch-action: none;
+}
 
-  .gain-readout {
-    width: 72px;
-    margin-top: 4px;
-    background-color: var(--bg-main);
-    border: 1px solid var(--grid-line);
-    color: var(--text-main);
-    font-size: 11.5px;
-    font-weight: 600;
-    text-align: center;
-    padding: 3px 4px;
-    border-radius: 3px;
-  }
+.gain-readout {
+width: 72px;
+margin-top: 4px;
+background-color: var(--bg-main);
+border: 1px solid var(--grid-line);
+color: var(--text-main);
+font-size: 11.5px;
+font-weight: 600;
+text-align: center;
+padding: 3px 4px;
+border-radius: 3px;
+}
 
-  .center-col {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 0;
-  }
+.center-col {
+display: flex;
+flex-direction: column;
+gap: 8px;
+min-width: 0;
+}
 
-  .main-canvas {
-    width: 100%;
-    height: 356px;
-    display: block;
-    border-radius: 8px;
-    cursor: crosshair;
-    touch-action: none;
-  }
+.main-canvas {
+width: 100%;
+height: 356px;
+display: block;
+border-radius: 8px;
+cursor: crosshair;
+touch-action: none;
+}
 
-  .bottom-controls {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
-    min-height: 44px;
-  }
+.bottom-controls {
+display: flex;
+align-items: flex-end;
+gap: 12px;
+min-height: 44px;
+}
 
-  .curve-control {
-    width: 145px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
+.curve-control {
+width: 145px;
+display: flex;
+flex-direction: column;
+gap: 3px;
+}
 
-  .curve-control label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-main);
-  }
+.curve-control label {
+font-size: 11px;
+font-weight: 700;
+color: var(--text-main);
+}
 
-  .sens-control {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+.sens-control {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
 
-  .sens-control label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--gold);
-  }
+.sens-control label {
+font-size: 11px;
+font-weight: 700;
+color: var(--gold);
+}
 
-  .sens-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+.sens-row {
+display: flex;
+align-items: center;
+gap: 8px;
+}
 
-  input[type="range"].sens-slider {
-    flex: 1;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 8px;
-    background: var(--bg-panel);
-    border: 1px solid var(--grid-line);
-    border-radius: 4px;
-    outline: none;
-    cursor: pointer;
-  }
+input[type="range"].sens-slider {
+flex: 1;
+-webkit-appearance: none;
+appearance: none;
+height: 8px;
+background: var(--bg-panel);
+border: 1px solid var(--grid-line);
+border-radius: 4px;
+outline: none;
+cursor: pointer;
+}
 
-  input[type="range"].sens-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 16px;
-    height: 18px;
-    border-radius: 3px;
-    background: var(--text-main);
-    border: 1px solid var(--gold);
-    cursor: pointer;
-  }
+input[type="range"].sens-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+width: 16px;
+height: 18px;
+border-radius: 3px;
+background: var(--text-main);
+border: 1px solid var(--gold);
+cursor: pointer;
+}
 
-  .sens-readout {
-    width: 48px;
-    background-color: var(--bg-panel);
-    border: 1px solid var(--grid-line);
-    color: var(--text-main);
-    font-size: 12px;
-    font-weight: 700;
-    text-align: center;
-    padding: 4px;
-    border-radius: 3px;
-  }
+.sens-readout {
+width: 48px;
+background-color: var(--bg-panel);
+border: 1px solid var(--grid-line);
+color: var(--text-main);
+font-size: 12px;
+font-weight: 700;
+text-align: center;
+padding: 4px;
+border-radius: 3px;
+}
 
-  .status-toast {
-    margin-top: 8px;
-    font-size: 11.5px;
-    color: var(--lavender);
-    text-align: right;
-    min-height: 16px;
-  }
+.app-footer {
+margin-top: 8px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+min-height: 16px;
+}
 
-  @media (max-width: 768px) {
-    body { padding: 6px; }
-    .app-shell { padding: 10px 10px 14px 10px; border-radius: 8px; }
-    .app-title { font-size: 16px; }
-    .app-subtitle { font-size: 9.5px; }
-    .seek-wrapper { order: 3; width: 100%; flex-basis: 100%; }
-    .transport-row-2 { flex-direction: column; align-items: stretch; }
-    .export-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .select-group { justify-content: space-between; background-color: rgba(13, 14, 21, 0.5); padding: 4px 6px; border-radius: 4px; }
-    .select-group select.styled-select { flex: 1; max-width: 115px; }
-    .btn-download { width: 100%; padding: 9px; text-align: center; }
-    .saturator-body {
-      grid-template-columns: 1fr 1fr;
-      grid-template-areas: "center center" "left right";
-      gap: 10px;
-    }
-    .main-canvas { height: 290px; }
-    .bottom-controls { flex-direction: column; align-items: stretch; height: auto; gap: 8px; }
-    .curve-control { width: 100%; }
-    .channel-col { padding-bottom: 4px; background-color: rgba(20, 22, 32, 0.45); border: 1px solid var(--grid-line); border-radius: 8px; padding-top: 8px; }
-    .fader-canvas { height: 240px; }
-  }
+.status-toast {
+font-size: 11.5px;
+color: var(--lavender);
+text-align: left;
+flex: 1;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+
+.copyright-notice {
+font-size: 11px;
+color: rgba(237, 239, 242, 0.38);
+text-align: right;
+white-space: nowrap;
+letter-spacing: 0.3px;
+}
+
+@media (max-width: 768px) {
+body { padding: 6px; }
+.app-shell { padding: 10px 10px 12px 10px; border-radius: 8px; }
+.app-title { font-size: 16px; }
+.app-subtitle { font-size: 9.5px; }
+.seek-wrapper { order: 3; width: 100%; flex-basis: 100%; }
+.transport-row-2 { flex-direction: column; align-items: stretch; }
+.export-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.select-group { justify-content: space-between; background-color: rgba(13, 14, 21, 0.5); padding: 4px 6px; border-radius: 4px; }
+.select-group select.styled-select { flex: 1; max-width: 115px; }
+.btn-download { width: 100%; padding: 9px; text-align: center; }
+.saturator-body {
+grid-template-columns: 1fr 1fr;
+grid-template-areas: "center center" "left right";
+gap: 10px;
+}
+.main-canvas { height: 290px; }
+.bottom-controls { flex-direction: column; align-items: stretch; height: auto; gap: 8px; }
+.curve-control { width: 100%; }
+.channel-col { padding-bottom: 4px; background-color: rgba(20, 22, 32, 0.45); border: 1px solid var(--grid-line); border-radius: 8px; padding-top: 8px; }
+.fader-canvas { height: 240px; }
+.app-footer { flex-direction: column; align-items: flex-end; gap: 4px; }
+.status-toast { width: 100%; text-align: right; }
+}
 </style>
 
 <!-- PC -->
@@ -491,1485 +512,1892 @@
 <body>
 
 <div class="app-shell">
-  <div class="app-header">
-    <div class="app-title">Noprururu Saturator</div>
-    <div class="app-subtitle">7TH-PIVOT 12-HARMONIC SATURATOR</div>
-  </div>
+<div class="app-header">
+<div class="app-title">Noprururu Saturator</div>
+<div class="app-subtitle">7TH-PIVOT 12-HARMONIC SATURATOR</div>
+</div>
 
-  <!-- ① 最上部: 大きなドロップ＆ファイル選択エリア -->
-  <div class="drop-zone" id="dropZone">
-    <input type="file" id="fileInput" class="file-overlay-input" accept="audio/*,video/mp4,.mp4">
-    <div class="drop-row">
-      <span class="drop-text">📂 ここに音声ファイルをドラッグ＆ドロップ</span>
-      <span class="btn-select-file">ファイルを選択</span>
-    </div>
-    <div class="file-meta" id="fileMeta">対応形式: WAV / MP3 / OGG / FLAC / M4A / MP4 (AAC・MP3)</div>
-  </div>
+<!-- ① 最上部: 大きなドロップ＆ファイル選択エリア -->
+<div class="drop-zone" id="dropZone">
+<input type="file" id="fileInput" class="file-overlay-input" accept="audio/*,audio/opus,.opus,video/mp4,.mp4">
+<div class="drop-row">
+<span class="drop-text">📂 ここに音声ファイルをドラッグ＆ドロップ</span>
+<span class="btn-select-file">ファイルを選択</span>
+</div>
+<div class="file-meta" id="fileMeta">対応形式: WAV / MP3 / OGG / OPUS / FLAC / M4A / MP4 (AAC・MP3)</div>
+</div>
 
-  <!-- ② 二行構成の操作バー -->
-  <div class="transport-bar">
-    <div class="transport-row-1">
-      <div class="transport-btns">
-        <button type="button" class="btn-ctrl" id="btnPlay" disabled>▶ 再生</button>
-        <button type="button" class="btn-ctrl" id="btnStop" disabled>■ 停止</button>
-      </div>
+<!-- ② 二行構成の操作バー -->
+<div class="transport-bar">
+<div class="transport-row-1">
+<div class="transport-btns">
+<button type="button" class="btn-ctrl" id="btnPlay" disabled>▶ 再生</button>
+<button type="button" class="btn-ctrl" id="btnStop" disabled>■ 停止</button>
+</div>
 
-      <div class="seek-wrapper">
-        <span class="time-label" id="timeCurrent">00:00</span>
-        <input type="range" class="seek-slider" id="seekBar" min="0" max="1000" value="0" disabled>
-        <span class="time-label" id="timeTotal">00:00</span>
-      </div>
+<div class="seek-wrapper">
+<span class="time-label" id="timeCurrent">00:00</span>
+<input type="range" class="seek-slider" id="seekBar" min="0" max="1000" value="0" disabled>
+<span class="time-label" id="timeTotal">00:00</span>
+</div>
 
-      <button type="button" class="btn-ctrl" id="btnLoop">🔁 ループ: OFF</button>
-    </div>
+<button type="button" class="btn-ctrl" id="btnLoop">🔁 ループ: OFF</button>
+</div>
 
-    <div class="transport-row-2">
-      <div class="export-selects">
-        <div class="select-group">
-          <label for="formatSelect">形式:</label>
-          <select id="formatSelect" class="styled-select">
-            <option value="mp3" selected>MP3</option>
-            <option value="wav">WAV</option>
-            <option value="flac">FLAC</option>
-            <option value="ogg">OGG</option>
-          </select>
-        </div>
+<div class="transport-row-2">
+<div class="export-selects">
+<div class="select-group">
+<label for="formatSelect">形式:</label>
+<select id="formatSelect" class="styled-select">
+<option value="mp3" selected>MP3</option>
+<option value="wav">WAV</option>
+<option value="flac">FLAC</option>
+<option value="ogg">OGG</option>
+<option value="opus">OPUS</option>
+</select>
+</div>
 
-        <div class="select-group">
-          <label for="sampleRateSelect">レート:</label>
-          <select id="sampleRateSelect" class="styled-select">
-            <option value="original" id="optOriginalRate" selected>元音声のまま</option>
-            <option value="44100">44.1 kHz</option>
-            <option value="48000">48 kHz</option>
-            <option value="96000">96 kHz</option>
-          </select>
-        </div>
+<div class="select-group">
+<label for="sampleRateSelect">レート:</label>
+<select id="sampleRateSelect" class="styled-select">
+<option value="original" id="optOriginalRate" selected>元音声のまま</option>
+<option value="44100">44.1 kHz</option>
+<option value="48000">48 kHz</option>
+<option value="96000">96 kHz</option>
+</select>
+</div>
 
-        <div class="select-group">
-          <label for="bitDepthSelect">bit数:</label>
-          <select id="bitDepthSelect" class="styled-select">
-            <option value="16" selected>16 bit</option>
-            <option value="24">24 bit</option>
-            <option value="32">32 bit</option>
-          </select>
-        </div>
+<div class="select-group">
+<label for="bitDepthSelect">bit数:</label>
+<select id="bitDepthSelect" class="styled-select">
+<option value="16" selected>16 bit</option>
+<option value="24">24 bit</option>
+<option value="32">32 bit</option>
+</select>
+</div>
 
-        <div class="select-group">
-          <label for="bitrateSelect">ビットレート:</label>
-          <select id="bitrateSelect" class="styled-select">
-            <option value="80">80 kbps</option>
-            <option value="96">96 kbps</option>
-            <option value="128">128 kbps</option>
-            <option value="192">192 kbps</option>
-            <option value="256">256 kbps</option>
-            <option value="320" selected>320 kbps</option>
-          </select>
-        </div>
-      </div>
+<div class="select-group">
+<label for="bitrateSelect">ビットレート:</label>
+<select id="bitrateSelect" class="styled-select">
+<option value="80">80 kbps</option>
+<option value="96">96 kbps</option>
+<option value="128">128 kbps</option>
+<option value="192">192 kbps</option>
+<option value="256">256 kbps</option>
+<option value="320" selected>320 kbps</option>
+</select>
+</div>
+</div>
 
-      <button type="button" class="btn-download" id="btnDownload" disabled>⬇ ダウンロード</button>
-    </div>
-  </div>
+<button type="button" class="btn-download" id="btnDownload" disabled>⬇ ダウンロード</button>
+</div>
+</div>
 
-  <!-- ③ Noprururu_Saturator 本体 -->
-  <div class="saturator-body">
-    <div class="channel-col left-col">
-      <div class="channel-label">IN (dB)</div>
-      <canvas id="inFaderCanvas" class="fader-canvas" width="114" height="330"></canvas>
-      <div class="gain-readout" id="inGainReadout">0.0 dB</div>
-    </div>
+<!-- ③ Noprururu_Saturator 本体 -->
+<div class="saturator-body">
+<div class="channel-col left-col">
+<div class="channel-label">IN (dB)</div>
+<canvas id="inFaderCanvas" class="fader-canvas" width="114" height="330"></canvas>
+<div class="gain-readout" id="inGainReadout">0.0 dB</div>
+</div>
 
-    <div class="center-col">
-      <canvas id="mainCanvas" class="main-canvas" width="600" height="356"></canvas>
+<div class="center-col">
+<canvas id="mainCanvas" class="main-canvas" width="600" height="356"></canvas>
 
-      <div class="bottom-controls">
-        <div class="curve-control">
-          <label for="curveSelect">CURVE</label>
-          <select id="curveSelect" class="styled-select">
-            <option value="0" selected>Straight</option>
-            <option value="1">Slow Curve</option>
-            <option value="2">Fast Curve</option>
-          </select>
-        </div>
+<div class="bottom-controls">
+<div class="curve-control">
+<label for="curveSelect">CURVE</label>
+<select id="curveSelect" class="styled-select">
+<option value="0" selected>Straight</option>
+<option value="1">Slow Curve</option>
+<option value="2">Fast Curve</option>
+</select>
+</div>
 
-        <div class="sens-control">
-          <label for="sensSlider">SENS (0-128)</label>
-          <div class="sens-row">
-            <input type="range" id="sensSlider" class="sens-slider" min="0" max="128" step="1" value="64">
-            <div class="sens-readout" id="sensReadout">64</div>
-          </div>
-        </div>
-      </div>
-    </div>
+<div class="sens-control">
+<label for="sensSlider">SENS (0-128)</label>
+<div class="sens-row">
+<input type="range" id="sensSlider" class="sens-slider" min="0" max="128" step="1" value="64">
+<div class="sens-readout" id="sensReadout">64</div>
+</div>
+</div>
+</div>
+</div>
 
-    <div class="channel-col right-col">
-      <div class="channel-label">OUT (dB)</div>
-      <canvas id="outFaderCanvas" class="fader-canvas" width="114" height="330"></canvas>
-      <div class="gain-readout" id="outGainReadout">0.0 dB</div>
-    </div>
-  </div>
+<div class="channel-col right-col">
+<div class="channel-label">OUT (dB)</div>
+<canvas id="outFaderCanvas" class="fader-canvas" width="114" height="330"></canvas>
+<div class="gain-readout" id="outGainReadout">0.0 dB</div>
+</div>
+</div>
 
-  <div class="status-toast" id="statusToast"></div>
+<div class="app-footer">
+<div class="status-toast" id="statusToast"></div>
+<div class="copyright-notice">(c) 2026 Noprururu</div>
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/ogg-vorbis-encoder-js@1.0.1/lib/OggVorbisEncoder.min.js"></script>
 <script>
 (() => {
-  const Palette = {
-    bgMain:   '#0d0e15',
-    bgPanel:  '#141620',
-    textMain: '#EDEFF2',
-    gold:     '#D4AF37',
-    lavender: '#B19CD9',
-    gridLine: '#222534'
-  };
-
-  const state = {
-    inGainDb:  0.0,
-    outGainDb: 0.0,
-    curveType: 0,
-    sens:      64,
-    harmonics: new Float32Array(13),
-    activeHarmonic: -1,
-    syncGlowFrames: 0,
-    isMouseOverPlot: false,
-    hoverPos: { x: 0, y: 0 },
-    exportFormat: 'mp3',
-    targetSampleRate: 'original',
-    bitDepth: 16,
-    bitrateKbps: 320
-  };
-
-  function dbToGain(db) { return Math.pow(10, db / 20); }
-  function gainToDb(gain, minDb = -60) {
-    if (gain <= 1e-6) return minDb;
-    return Math.max(minDb, 20 * Math.log10(gain));
-  }
-
-  function calculateCurve(x, curveType, sensVal) {
-    const tilt = (sensVal - 64.0) / 64.0;
-    const sign = x >= 0.0 ? 1.0 : -1.0;
-    const ax   = Math.min(1.0, Math.max(0.0, Math.abs(x)));
-    if (Math.abs(tilt) < 1e-4) return sign * ax;
-
-    if (curveType === 0) {
-      const slope = Math.pow(2.2, tilt);
-      return sign * Math.min(1.0, ax * slope);
-    } else if (curveType === 1) {
-      const power = Math.pow(2.0, -tilt);
-      return sign * Math.pow(ax, power);
-    } else if (curveType === 2) {
-      const k = 1.0 + Math.abs(tilt) * 6.5;
-      const curved = Math.atan(ax * k) / Math.atan(k);
-      return tilt >= 0.0 ? (sign * curved) : (sign * (2.0 * ax - curved));
-    }
-    return sign * ax;
-  }
-
-  function calculateHarmonicSensDbOffset(harmonicIndex, curveType, sensVal) {
-    const pos  = (harmonicIndex - 7) / 5.0;
-    const tilt = (sensVal - 64.0) / 64.0;
-    if (Math.abs(tilt) < 1e-4) return 0.0;
-
-    const absP = Math.abs(pos);
-    const sgnP = pos >= 0.0 ? 1.0 : -1.0;
-    let shapedPos = pos;
-
-    if (curveType === 1) shapedPos = sgnP * Math.pow(absP, 1.75);
-    else if (curveType === 2) shapedPos = sgnP * Math.pow(absP, 0.55);
-
-    return Math.max(-24.0, Math.min(24.0, tilt * shapedPos * 24.0));
-  }
-
-  function computeHarmonicWeights(harmonicsArr) {
-    const weights = new Float32Array(13);
-    let negativeCutSum = 0.0;
-
-    for (let h = 2; h <= 12; h++) {
-      const dbVal = harmonicsArr[h];
-      if (dbVal > 0.05) {
-        const posNorm = dbVal / 24.0;
-        const orderScale = 1.0 / Math.sqrt(h * 0.5);
-        weights[h] = Math.pow(posNorm, 1.7) * 0.22 * orderScale;
-      } else if (dbVal < -0.05) {
-        weights[h] = 0.0;
-        negativeCutSum += Math.abs(dbVal) / 24.0;
-      }
-    }
-    const smoothAlpha = Math.max(0.0, Math.min(0.65, (negativeCutSum / 11.0) * 0.65));
-    return { weights, smoothAlpha };
-  }
-
-  function applyHarmonics12(x, weights) {
-    const clamped = Math.max(-1.0, Math.min(1.0, x));
-    let T0 = 1.0;
-    let T1 = clamped;
-    let out = clamped;
-
-    for (let n = 2; n <= 12; n++) {
-      const Tn = 2.0 * clamped * T1 - T0;
-      if (weights[n] > 0.0) {
-        const dcOffset = (n % 2 === 0) ? ((n % 4 === 0) ? 1.0 : -1.0) : 0.0;
-        out += weights[n] * (Tn - dcOffset);
-      }
-      T0 = T1;
-      T1 = Tn;
-    }
-    return Math.max(-1.25, Math.min(1.25, out));
-  }
-
-  function getFormatSimulationParams(actualSampleRate) {
-    const fmt = state.exportFormat;
-    const targetSr = (state.targetSampleRate === 'original')
-      ? actualSampleRate
-      : Number(state.targetSampleRate);
-
-    const srRatio = Math.max(1.0, actualSampleRate / targetSr);
-    let effectiveBits = state.bitDepth;
-    let lpCutoffHz = targetSr * 0.48;
-
-    if (fmt === 'mp3' || fmt === 'ogg') {
-      const kbps = state.bitrateKbps;
-      if (kbps <= 80)       { lpCutoffHz = 11500; effectiveBits = 13; }
-      else if (kbps <= 96)  { lpCutoffHz = 13000; effectiveBits = 14; }
-      else if (kbps <= 128) { lpCutoffHz = 15500; effectiveBits = 15; }
-      else if (kbps <= 192) { lpCutoffHz = 17500; effectiveBits = 16; }
-      else if (kbps <= 256) { lpCutoffHz = 19000; effectiveBits = 16; }
-      else                  { lpCutoffHz = 20500; effectiveBits = 16; }
-      if (fmt === 'ogg') lpCutoffHz *= 1.05;
-    } else if (fmt === 'flac' && effectiveBits === 32) {
-      effectiveBits = 24;
-    }
-
-    const dt = 1.0 / actualSampleRate;
-    const rc = 1.0 / (2.0 * Math.PI * Math.min(lpCutoffHz, actualSampleRate * 0.49));
-    const lpAlpha = dt / (rc + dt);
-    const quantSteps = (effectiveBits >= 32) ? 0 : Math.pow(2, effectiveBits - 1);
-
-    return { srRatio, lpAlpha, quantSteps };
-  }
-
-  function applyFormatColoration(sample, chState, simParams) {
-    chState.lpState += simParams.lpAlpha * (sample - chState.lpState);
-    let out = chState.lpState;
-
-    if (simParams.srRatio > 1.01) {
-      chState.holdCounter += 1.0;
-      if (chState.holdCounter >= simParams.srRatio) {
-        chState.holdCounter -= simParams.srRatio;
-        chState.heldSample = out;
-      }
-      out = chState.heldSample;
-    }
-
-    if (simParams.quantSteps > 0) {
-      const clamped = Math.max(-1.0, Math.min(1.0, out));
-      out = Math.round(clamped * simParams.quantSteps) / simParams.quantSteps;
-    }
-    return out;
-  }
-
-  function processBufferWithNoprururuSaturator(inputBuffer, targetCtx) {
-    const numCh  = inputBuffer.numberOfChannels;
-    const length = inputBuffer.length;
-    const sr     = inputBuffer.sampleRate;
-    const outBuffer = targetCtx.createBuffer(numCh, length, sr);
-
-    const inGainLin  = dbToGain(state.inGainDb);
-    const outGainLin = dbToGain(state.outGainDb);
-    const { weights, smoothAlpha } = computeHarmonicWeights(state.harmonics);
-    const simParams = getFormatSimulationParams(sr);
-
-    for (let ch = 0; ch < numCh; ch++) {
-      const inData  = inputBuffer.getChannelData(ch);
-      const outData = outBuffer.getChannelData(ch);
-      let prevSample = length > 0 ? inData[0] * inGainLin : 0.0;
-      const chSimState = { lpState: 0.0, holdCounter: 0.0, heldSample: 0.0 };
-
-      for (let i = 0; i < length; i++) {
-        const curr = inData[i] * inGainLin;
-        const next = (i + 1 < length ? inData[i + 1] : inData[i]) * inGainLin;
-
-        let acc = 0.0;
-        for (let os = 0; os < 4; os++) {
-          const xOs = curr + (next - curr) * (os * 0.25);
-          let s = calculateCurve(xOs, state.curveType, state.sens);
-          s = applyHarmonics12(s, weights);
-
-          if (smoothAlpha > 0.001) {
-            s = prevSample * smoothAlpha + s * (1.0 - smoothAlpha);
-            prevSample = s;
-          }
-          acc += s;
-        }
-        let processed = (acc * 0.25) * outGainLin;
-        processed = applyFormatColoration(processed, chSimState, simParams);
-        outData[i] = processed;
-      }
-    }
-    return outBuffer;
-  }
-
-  function syncHarmonicsWithSensAndOut() {
-    state.syncGlowFrames = 30;
-    for (let h = 2; h <= 12; h++) {
-      const sensOffsetDb = calculateHarmonicSensDbOffset(h, state.curveType, state.sens);
-      state.harmonics[h] = Math.max(-24.0, Math.min(24.0, sensOffsetDb + state.outGainDb));
-    }
-    drawMainView();
-  }
-
-  let audioCtx = null;
-  let sourceAudioBuffer = null;
-  let loadedFileName = 'audio';
-  let isPlaying = false;
-  let isLooping = false;
-  let pauseOffset = 0;
-
-  let activeSourceNode = null;
-  let preAnalyser = null;
-  let postAnalyser = null;
-
-  const dropZone         = document.getElementById('dropZone');
-  const fileInput        = document.getElementById('fileInput');
-  const fileMeta         = document.getElementById('fileMeta');
-  const btnPlay          = document.getElementById('btnPlay');
-  const btnStop          = document.getElementById('btnStop');
-  const btnLoop          = document.getElementById('btnLoop');
-  const seekBar          = document.getElementById('seekBar');
-  const timeCurrent      = document.getElementById('timeCurrent');
-  const timeTotal        = document.getElementById('timeTotal');
-  const formatSelect     = document.getElementById('formatSelect');
-  const sampleRateSelect = document.getElementById('sampleRateSelect');
-  const optOriginalRate  = document.getElementById('optOriginalRate');
-  const bitDepthSelect   = document.getElementById('bitDepthSelect');
-  const bitrateSelect    = document.getElementById('bitrateSelect');
-  const btnDownload      = document.getElementById('btnDownload');
-  const statusToast      = document.getElementById('statusToast');
-
-  function formatTime(sec) {
-    if (!isFinite(sec) || sec < 0) sec = 0;
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-  }
-
-  function ensureAudioContext() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-  }
-
-  function syncExportSettingsAndPreview() {
-    const fmt = formatSelect.value;
-    state.exportFormat     = fmt;
-    state.targetSampleRate = sampleRateSelect.value;
-    state.bitDepth         = Number(bitDepthSelect.value);
-    state.bitrateKbps      = parseInt(bitrateSelect.value, 10) || 320;
-
-    if (fmt === 'wav') {
-      bitDepthSelect.disabled = false;
-      bitrateSelect.disabled  = true;
-    } else if (fmt === 'flac') {
-      bitDepthSelect.disabled = false;
-      if (bitDepthSelect.value === '32') {
-        bitDepthSelect.value = '24';
-        state.bitDepth = 24;
-      }
-      bitrateSelect.disabled = true;
-    } else {
-      bitDepthSelect.disabled = true;
-      bitrateSelect.disabled  = false;
-    }
-
-    const rateText = (state.targetSampleRate === 'original')
-      ? optOriginalRate.textContent
-      : `${(Number(state.targetSampleRate) / 1000).toFixed(state.targetSampleRate === '44100' ? 1 : 0)} kHz`;
-
-    const qualityText = (fmt === 'mp3' || fmt === 'ogg')
-      ? `${state.bitrateKbps} kbps`
-      : `${state.bitDepth} bit`;
-
-    statusToast.textContent = `出力設定: ${fmt.toUpperCase()} / ${qualityText} / ${rateText}`;
-    drawMainView();
-  }
-
-  formatSelect.addEventListener('change', syncExportSettingsAndPreview);
-  sampleRateSelect.addEventListener('change', syncExportSettingsAndPreview);
-  bitDepthSelect.addEventListener('change', syncExportSettingsAndPreview);
-  bitrateSelect.addEventListener('change', syncExportSettingsAndPreview);
-
-  async function handleAudioFile(file) {
-    if (!file) return;
-    stopPlayback(true);
-    fileMeta.textContent = `読み込み中: ${file.name} ...`;
-    statusToast.textContent = '音声ファイルをデコード中...';
-
-    try {
-      ensureAudioContext();
-      const arrayBuf = await file.arrayBuffer();
-      sourceAudioBuffer = await audioCtx.decodeAudioData(arrayBuf);
-      loadedFileName = file.name.replace(/\.[^/.]+$/, '');
-
-      const khz = (sourceAudioBuffer.sampleRate / 1000).toFixed(sourceAudioBuffer.sampleRate % 1000 === 0 ? 0 : 1);
-      optOriginalRate.textContent = `${khz} kHz (元)`;
-
-      fileMeta.textContent = `読込完了: ${file.name}  |  ${khz} kHz / ${sourceAudioBuffer.numberOfChannels}ch / ${formatTime(sourceAudioBuffer.duration)}`;
-
-      btnPlay.disabled     = false;
-      btnStop.disabled     = false;
-      seekBar.disabled     = false;
-      btnDownload.disabled = false;
-
-      pauseOffset = 0;
-      seekBar.value = 0;
-      timeCurrent.textContent = '00:00';
-      timeTotal.textContent   = formatTime(sourceAudioBuffer.duration);
-      syncExportSettingsAndPreview();
-    } catch (err) {
-      console.error(err);
-      fileMeta.textContent = `読込失敗: ${file.name}（未対応のフォーマットです）`;
-      statusToast.textContent = 'エラー: このファイルをデコードできませんでした';
-    } finally {
-      fileInput.value = '';
-    }
-  }
-
-  fileInput.addEventListener('change', (e) => {
-    if (e.target.files && e.target.files.length > 0) {
-      handleAudioFile(e.target.files[0]);
-    }
-  });
-
-  fileInput.addEventListener('dragenter', () => dropZone.classList.add('drag-over'));
-  fileInput.addEventListener('dragover',  () => dropZone.classList.add('drag-over'));
-  fileInput.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
-  fileInput.addEventListener('drop', (e) => {
-    dropZone.classList.remove('drag-over');
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      e.preventDefault();
-      handleAudioFile(e.dataTransfer.files[0]);
-    }
-  });
-
-  window.addEventListener('dragover', (e) => {
-    if (e.target !== fileInput) e.preventDefault();
-  });
-  window.addEventListener('drop', (e) => {
-    if (e.target !== fileInput) e.preventDefault();
-  });
-
-  function startPlayback() {
-    if (!sourceAudioBuffer) return;
-    ensureAudioContext();
-    stopPlayback(false);
-
-    const sr = sourceAudioBuffer.sampleRate;
-    const totalSamples = sourceAudioBuffer.length;
-    let playSampleCursor = Math.floor(pauseOffset * sr);
-    if (playSampleCursor >= totalSamples) playSampleCursor = 0;
-
-    preAnalyser  = audioCtx.createAnalyser();
-    postAnalyser = audioCtx.createAnalyser();
-    preAnalyser.fftSize  = 2048;
-    postAnalyser.fftSize = 2048;
-
-    const bufferSize = 2048;
-    const numCh = sourceAudioBuffer.numberOfChannels;
-    const scriptProcessorNode = audioCtx.createScriptProcessor(bufferSize, 0, numCh);
-
-    const prevSamples = new Float32Array(numCh);
-    const chSimStates = [];
-    for (let ch = 0; ch < numCh; ch++) {
-      prevSamples[ch] = playSampleCursor < totalSamples
-        ? sourceAudioBuffer.getChannelData(ch)[playSampleCursor] * dbToGain(state.inGainDb)
-        : 0.0;
-      chSimStates.push({ lpState: 0.0, holdCounter: 0.0, heldSample: 0.0 });
-    }
-
-    const preCaptureNode = audioCtx.createScriptProcessor(bufferSize, 0, 1);
-    let preCursor = playSampleCursor;
-    preCaptureNode.onaudioprocess = (ev) => {
-      const out = ev.outputBuffer.getChannelData(0);
-      const src = sourceAudioBuffer.getChannelData(0);
-      const inGain = dbToGain(state.inGainDb);
-      let peak = 0;
-      for (let i = 0; i < out.length; i++) {
-        if (preCursor >= totalSamples) {
-          if (isLooping) preCursor = 0;
-          else { out[i] = 0; continue; }
-        }
-        const v = src[preCursor++] * inGain;
-        out[i] = v;
-        if (Math.abs(v) > peak) peak = Math.abs(v);
-      }
-      inMeterState.updatePeak(peak);
-    };
-    preCaptureNode.connect(preAnalyser);
-
-    scriptProcessorNode.onaudioprocess = (ev) => {
-      const inGainLin  = dbToGain(state.inGainDb);
-      const outGainLin = dbToGain(state.outGainDb);
-      const { weights, smoothAlpha } = computeHarmonicWeights(state.harmonics);
-      const simParams = getFormatSimulationParams(sr);
-
-      const outLen = ev.outputBuffer.length;
-      let outPeak = 0;
-
-      for (let i = 0; i < outLen; i++) {
-        if (playSampleCursor >= totalSamples) {
-          if (isLooping) {
-            playSampleCursor = 0;
-          } else {
-            for (let ch = 0; ch < numCh; ch++) {
-              ev.outputBuffer.getChannelData(ch)[i] = 0;
-            }
-            continue;
-          }
-        }
-
-        for (let ch = 0; ch < numCh; ch++) {
-          const chData = sourceAudioBuffer.getChannelData(ch);
-          const curr = chData[playSampleCursor] * inGainLin;
-          const next = (playSampleCursor + 1 < totalSamples ? chData[playSampleCursor + 1] : chData[playSampleCursor]) * inGainLin;
-
-          let acc = 0.0;
-          for (let os = 0; os < 4; os++) {
-            const xOs = curr + (next - curr) * (os * 0.25);
-            let s = calculateCurve(xOs, state.curveType, state.sens);
-            s = applyHarmonics12(s, weights);
-            if (smoothAlpha > 0.001) {
-              s = prevSamples[ch] * smoothAlpha + s * (1.0 - smoothAlpha);
-              prevSamples[ch] = s;
-            }
-            acc += s;
-          }
-
-          let finalSample = (acc * 0.25) * outGainLin;
-          finalSample = applyFormatColoration(finalSample, chSimStates[ch], simParams);
-
-          ev.outputBuffer.getChannelData(ch)[i] = finalSample;
-          if (Math.abs(finalSample) > outPeak) outPeak = Math.abs(finalSample);
-        }
-
-        playSampleCursor++;
-      }
-
-      outMeterState.updatePeak(outPeak);
-      pauseOffset = playSampleCursor / sr;
-
-      if (!isLooping && playSampleCursor >= totalSamples) {
-        setTimeout(() => stopPlayback(true), 20);
-      }
-    };
-
-    scriptProcessorNode.connect(postAnalyser);
-    postAnalyser.connect(audioCtx.destination);
-
-    activeSourceNode = { scriptProcessorNode, preCaptureNode };
-    isPlaying = true;
-    btnPlay.textContent = '⏸ 一時停止';
-    btnPlay.classList.add('active-play');
-  }
-
-  function stopPlayback(resetToZero = true) {
-    if (activeSourceNode) {
-      try {
-        activeSourceNode.scriptProcessorNode.disconnect();
-        activeSourceNode.preCaptureNode.disconnect();
-      } catch (_) {}
-      activeSourceNode = null;
-    }
-    isPlaying = false;
-    btnPlay.textContent = '▶ 再生';
-    btnPlay.classList.remove('active-play');
-
-    if (resetToZero) {
-      pauseOffset = 0;
-      seekBar.value = 0;
-      timeCurrent.textContent = '00:00';
-    }
-  }
-
-  btnPlay.addEventListener('click', () => {
-    if (isPlaying) stopPlayback(false);
-    else startPlayback();
-  });
-
-  btnStop.addEventListener('click', () => stopPlayback(true));
-
-  btnLoop.addEventListener('click', () => {
-    isLooping = !isLooping;
-    btnLoop.textContent = isLooping ? '🔁 ループ: ON' : '🔁 ループ: OFF';
-    btnLoop.classList.toggle('active-loop', isLooping);
-  });
-
-  seekBar.addEventListener('input', () => {
-    if (!sourceAudioBuffer) return;
-    const ratio = Number(seekBar.value) / 1000;
-    pauseOffset = ratio * sourceAudioBuffer.duration;
-    timeCurrent.textContent = formatTime(pauseOffset);
-    if (isPlaying) startPlayback();
-  });
-
-  // =========================================================================
-  // 純正 WAV / FLAC / MP3 / OGG 一括エンコード＆ダウンロード
-  // =========================================================================
-  function encodeWavBlob(audioBuffer, bitDepth) {
-    const numCh = audioBuffer.numberOfChannels;
-    const sr    = audioBuffer.sampleRate;
-    const len   = audioBuffer.length;
-    const isFloat = (bitDepth === 32);
-    const bytesPerSample = bitDepth / 8;
-    const blockAlign = numCh * bytesPerSample;
-    const dataSize = len * blockAlign;
-    const buffer = new ArrayBuffer(44 + dataSize);
-    const view = new DataView(buffer);
-
-    const writeStr = (offset, str) => {
-      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-    };
-
-    writeStr(0, 'RIFF');
-    view.setUint32(4, 36 + dataSize, true);
-    writeStr(8, 'WAVE');
-    writeStr(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, isFloat ? 3 : 1, true);
-    view.setUint16(22, numCh, true);
-    view.setUint32(24, sr, true);
-    view.setUint32(28, sr * blockAlign, true);
-    view.setUint16(32, blockAlign, true);
-    view.setUint16(34, bitDepth, true);
-    writeStr(36, 'data');
-    view.setUint32(40, dataSize, true);
-
-    const chData = [];
-    for (let c = 0; c < numCh; c++) chData.push(audioBuffer.getChannelData(c));
-
-    let offset = 44;
-    for (let i = 0; i < len; i++) {
-      for (let c = 0; c < numCh; c++) {
-        const s = Math.max(-1, Math.min(1, chData[c][i]));
-        if (bitDepth === 32) {
-          view.setFloat32(offset, s, true);
-          offset += 4;
-        } else if (bitDepth === 24) {
-          const v = s < 0 ? Math.round(s * 0x800000) : Math.round(s * 0x7FFFFF);
-          view.setUint8(offset, v & 0xFF);
-          view.setUint8(offset + 1, (v >> 8) & 0xFF);
-          view.setUint8(offset + 2, (v >> 16) & 0xFF);
-          offset += 3;
-        } else {
-          const v = s < 0 ? Math.round(s * 0x8000) : Math.round(s * 0x7FFF);
-          view.setInt16(offset, v, true);
-          offset += 2;
-        }
-      }
-    }
-    return new Blob([buffer], { type: 'audio/wav' });
-  }
-
-  const CRC16_TABLE = new Uint16Array(256);
-  for (let i = 0; i < 256; i++) {
-    let crc = i << 8;
-    for (let j = 0; j < 8; j++) {
-      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x8005) : (crc << 1);
-    }
-    CRC16_TABLE[i] = crc & 0xFFFF;
-  }
-
-  function encodeFlacBlob(audioBuffer, bitDepth) {
-    const numCh = audioBuffer.numberOfChannels;
-    const sr    = audioBuffer.sampleRate;
-    const len   = audioBuffer.length;
-    const bps   = (bitDepth === 24) ? 24 : 16;
-    const scale = Math.pow(2, bps - 1);
-
-    const chunks = [new Uint8Array([0x66, 0x4C, 0x61, 0x43])];
-    const streamInfo = new Uint8Array(38);
-    streamInfo[0] = 0x80; streamInfo[3] = 0x22;
-    const dv = new DataView(streamInfo.buffer, 4);
-    const blockSize = 4096;
-    dv.setUint16(0, blockSize);
-    dv.setUint16(2, blockSize);
-    dv.setUint32(10, (sr << 12) | ((numCh - 1) << 9) | ((bps - 1) << 4) | Math.floor(len / 0x100000000));
-    dv.setUint32(14, len >>> 0);
-    chunks.push(streamInfo);
-
-    const chData = [];
-    for (let c = 0; c < numCh; c++) chData.push(audioBuffer.getChannelData(c));
-
-    let frameIdx = 0;
-    for (let pos = 0; pos < len; pos += blockSize) {
-      const curBlock = Math.min(blockSize, len - pos);
-      const headerBytes = [0xFF, 0xF8, 0x70, ((numCh === 2) ? 0x10 : ((numCh - 1) << 4)) | ((bps === 24) ? 0x0C : 0x08)];
-
-      let fn = frameIdx++;
-      if (fn < 0x80) headerBytes.push(fn);
-      else if (fn < 0x800) headerBytes.push(0xC0 | (fn >> 6), 0x80 | (fn & 0x3F));
-      else headerBytes.push(0xE0 | (fn >> 12), 0x80 | ((fn >> 6) & 0x3F), 0x80 | (fn & 0x3F));
-
-      const bsMinus1 = curBlock - 1;
-      headerBytes.push((bsMinus1 >> 8) & 0xFF, bsMinus1 & 0xFF);
-
-      let crc8 = 0;
-      for (let b of headerBytes) {
-        crc8 ^= b;
-        for (let k = 0; k < 8; k++) crc8 = (crc8 & 0x80) ? ((crc8 << 1) ^ 0x07) & 0xFF : (crc8 << 1) & 0xFF;
-      }
-      headerBytes.push(crc8);
-
-      const bytesPerSample = bps / 8;
-      const frameBuf = new Uint8Array(headerBytes.length + numCh * (1 + curBlock * bytesPerSample) + 2);
-      frameBuf.set(headerBytes, 0);
-      let ptr = headerBytes.length;
-
-      for (let c = 0; c < numCh; c++) {
-        frameBuf[ptr++] = 0x02;
-        const arr = chData[c];
-        for (let i = 0; i < curBlock; i++) {
-          const s = Math.max(-1, Math.min(1, arr[pos + i]));
-          const v = s < 0 ? Math.round(s * scale) : Math.round(s * (scale - 1));
-          if (bps === 24) {
-            frameBuf[ptr++] = (v >> 16) & 0xFF;
-            frameBuf[ptr++] = (v >> 8) & 0xFF;
-            frameBuf[ptr++] = v & 0xFF;
-          } else {
-            frameBuf[ptr++] = (v >> 8) & 0xFF;
-            frameBuf[ptr++] = v & 0xFF;
-          }
-        }
-      }
-
-      let crc16 = 0;
-      for (let i = 0; i < ptr; i++) {
-        crc16 = ((crc16 << 8) ^ CRC16_TABLE[((crc16 >> 8) ^ frameBuf[i]) & 0xFF]) & 0xFFFF;
-      }
-      frameBuf[ptr++] = (crc16 >> 8) & 0xFF;
-      frameBuf[ptr++] = crc16 & 0xFF;
-      chunks.push(frameBuf);
-    }
-    return new Blob(chunks, { type: 'audio/flac' });
-  }
-
-  async function encodeMp3Blob(audioBuffer, kbps, onProgress) {
-    if (typeof lamejs === 'undefined') throw new Error('MP3エンコーダが未読込です');
-    const numCh = Math.min(2, audioBuffer.numberOfChannels);
-    const sr    = audioBuffer.sampleRate;
-    const len   = audioBuffer.length;
-    const targetBitrate = Number(kbps) || 320;
-
-    const encoder = new lamejs.Mp3Encoder(numCh, sr, targetBitrate);
-    const mp3Data = [];
-
-    const floatToInt16 = (floatArr) => {
-      const int16 = new Int16Array(floatArr.length);
-      for (let i = 0; i < floatArr.length; i++) {
-        const s = Math.max(-1, Math.min(1, floatArr[i]));
-        int16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
-      }
-      return int16;
-    };
-
-    const left  = floatToInt16(audioBuffer.getChannelData(0));
-    const right = (numCh === 2) ? floatToInt16(audioBuffer.getChannelData(1)) : left;
-    const blockSize = 1152;
-    const blocksPerYield = 200;
-
-    for (let i = 0, bCount = 0; i < len; i += blockSize, bCount++) {
-      const lChunk = left.subarray(i, i + blockSize);
-      const rChunk = right.subarray(i, i + blockSize);
-      const buf = (numCh === 2) ? encoder.encodeBuffer(lChunk, rChunk) : encoder.encodeBuffer(lChunk);
-      if (buf.length > 0) mp3Data.push(buf);
-
-      if (bCount % blocksPerYield === 0) {
-        if (onProgress) onProgress(Math.round((i / len) * 100));
-        await new Promise(r => setTimeout(r, 0));
-      }
-    }
-    const endBuf = encoder.flush();
-    if (endBuf.length > 0) mp3Data.push(endBuf);
-    return new Blob(mp3Data, { type: 'audio/mpeg' });
-  }
-
-  function encodeOggBlob(audioBuffer, kbps) {
-    if (typeof OggVorbisEncoder === 'undefined') {
-      throw new Error('OGGエンコーダが読み込まれていません');
-    }
-    const numCh = audioBuffer.numberOfChannels;
-    const sr    = audioBuffer.sampleRate;
-    const quality = Math.max(0.0, Math.min(1.0, (kbps - 64) / 256));
-    const encoder = new OggVorbisEncoder(sr, numCh, quality);
-
-    const channels = [];
-    for (let c = 0; c < numCh; c++) channels.push(audioBuffer.getChannelData(c));
-    encoder.encode(channels);
-    return encoder.finish('audio/ogg');
-  }
-
-  btnDownload.addEventListener('click', async () => {
-    if (!sourceAudioBuffer) return;
-
-    // ダウンロードボタンを押した時に再生を一時停止
-    if (isPlaying) {
-      stopPlayback(false);
-    }
-
-    btnDownload.disabled = true;
-    syncExportSettingsAndPreview();
-
-    const fmt      = state.exportFormat;
-    const bitDepth = state.bitDepth;
-    const kbps     = parseInt(bitrateSelect.value, 10) || 320;
-    let targetSr   = state.targetSampleRate === 'original'
-                      ? sourceAudioBuffer.sampleRate
-                      : Number(state.targetSampleRate);
-
-    if (fmt === 'mp3' && targetSr > 48000) {
-      targetSr = 48000;
-    }
-
-    const khzTag = Math.round(targetSr / 1000) + 'k';
-    const specLabel = (fmt === 'mp3' || fmt === 'ogg') ? `${kbps}kbps` : `${bitDepth}bit`;
-    statusToast.textContent = `${fmt.toUpperCase()} (${specLabel} / ${khzTag}) エンコード中...`;
-    await new Promise(r => setTimeout(r, 25));
-
-    try {
-      const targetLen = Math.ceil(sourceAudioBuffer.duration * targetSr);
-      const offlineCtx = new OfflineAudioContext(sourceAudioBuffer.numberOfChannels, targetLen, targetSr);
-
-      const srcNode = offlineCtx.createBufferSource();
-      srcNode.buffer = sourceAudioBuffer;
-      srcNode.connect(offlineCtx.destination);
-      srcNode.start(0);
-      const resampledBuffer = await offlineCtx.startRendering();
-
-      const saturatedBuffer = processBufferWithNoprururuSaturator(resampledBuffer, offlineCtx);
-
-      let blob;
-      let filename = '';
-
-      if (fmt === 'mp3') {
-        blob = await encodeMp3Blob(saturatedBuffer, kbps, (pct) => {
-          statusToast.textContent = `MP3 (${kbps}kbps) エンコード中... ${pct}%`;
-        });
-        filename = `${loadedFileName}_saturated_${kbps}kbps_${khzTag}.mp3`;
-      } else if (fmt === 'ogg') {
-        blob = await Promise.resolve(encodeOggBlob(saturatedBuffer, kbps));
-        filename = `${loadedFileName}_saturated_${kbps}kbps_${khzTag}.ogg`;
-      } else if (fmt === 'flac') {
-        const flacBit = (bitDepth === 32) ? 24 : bitDepth;
-        blob = encodeFlacBlob(saturatedBuffer, flacBit);
-        filename = `${loadedFileName}_saturated_${flacBit}bit_${khzTag}.flac`;
-      } else {
-        blob = encodeWavBlob(saturatedBuffer, bitDepth);
-        filename = `${loadedFileName}_saturated_${bitDepth}bit_${khzTag}.wav`;
-      }
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-
-      statusToast.textContent = `書き出し完了: ${filename}`;
-    } catch (err) {
-      console.error(err);
-      statusToast.textContent = `エラー: ${err.message || '書き出しに失敗しました'}`;
-    } finally {
-      btnDownload.disabled = false;
-    }
-  });
-
-  // =========================================================================
-  // 左右 虹色LEDミキサーメーター＋フェーダー描画
-  // =========================================================================
-  class FaderController {
-    constructor(canvasId, readoutId, isLeft, getDbFn, setDbFn) {
-      this.canvas   = document.getElementById(canvasId);
-      this.ctx      = this.canvas.getContext('2d');
-      this.readout  = document.getElementById(readoutId);
-      this.isLeft   = isLeft;
-      this.getDb    = getDbFn;
-      this.setDb    = setDbFn;
-      this.smoothedDb   = -60.0;
-      this.peakHoldDb   = -60.0;
-      this.peakHoldCnt  = 0;
-      this.isDragging   = false;
-      this.lastTapTime  = 0;
-
-      this.bindEvents();
-      this.draw();
-    }
-
-    updatePeak(peakLin) {
-      let db = Math.max(-60.0, Math.min(12.0, gainToDb(peakLin, -60.0)));
-      if (db >= this.smoothedDb) this.smoothedDb = db;
-      else this.smoothedDb = Math.max(db, this.smoothedDb - 2.2);
-
-      if (db >= this.peakHoldDb) {
-        this.peakHoldDb = db;
-        this.peakHoldCnt = 35;
-      } else if (this.peakHoldCnt > 0) {
-        this.peakHoldCnt--;
-      } else {
-        this.peakHoldDb = Math.max(this.smoothedDb, this.peakHoldDb - 1.5);
-      }
-    }
-
-    resetToZero() {
-      this.setDb(0.0);
-      this.readout.textContent = '0.0 dB';
-      this.draw();
-    }
-
-    updateFromPointerY(clientY) {
-      const rect = this.canvas.getBoundingClientRect();
-      const scaleY = this.canvas.height / rect.height;
-      const y = (clientY - rect.top) * scaleY;
-      const topY = 12;
-      const botY = this.canvas.height - 12;
-      const norm = 1.0 - Math.max(0.0, Math.min(1.0, (y - topY) / (botY - topY)));
-      const db = Math.round(((norm * 48.0) - 24.0) * 10) / 10;
-      this.setDb(db);
-      this.readout.textContent = (db > 0 ? '+' : '') + db.toFixed(1) + ' dB';
-      this.draw();
-    }
-
-    bindEvents() {
-      this.canvas.addEventListener('pointerdown', (e) => {
-        const now = Date.now();
-        if (now - this.lastTapTime < 280) {
-          this.resetToZero();
-          this.lastTapTime = 0;
-          return;
-        }
-        this.lastTapTime = now;
-
-        this.isDragging = true;
-        this.canvas.setPointerCapture(e.pointerId);
-        this.updateFromPointerY(e.clientY);
-      });
-      this.canvas.addEventListener('pointermove', (e) => {
-        if (this.isDragging) this.updateFromPointerY(e.clientY);
-      });
-      this.canvas.addEventListener('pointerup', (e) => {
-        this.isDragging = false;
-        try { this.canvas.releasePointerCapture(e.pointerId); } catch (_) {}
-      });
-    }
-
-    draw() {
-      const ctx = this.ctx;
-      const w = this.canvas.width;
-      const h = this.canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const dbColW = 30;
-      const housingX = this.isLeft ? dbColW + 2 : 2;
-      const housingW = w - dbColW - 4;
-      const housingY = 2;
-      const housingH = h - 4;
-
-      ctx.fillStyle = Palette.bgPanel;
-      ctx.fillRect(housingX, housingY, housingW, housingH);
-      ctx.strokeStyle = Palette.gridLine;
-      ctx.lineWidth = 1;
-      ctx.strokeRect(housingX + 0.5, housingY + 0.5, housingW - 1, housingH - 1);
-
-      const slotX = housingX + 14;
-      const slotY = housingY + 10;
-      const slotW = housingW - 28;
-      const slotH = housingH - 20;
-
-      const labels = ['+24', '+12', '0dB', '-12', '-24'];
-      ctx.font = 'bold 9.5px sans-serif';
-      ctx.textBaseline = 'middle';
-
-      for (let i = 0; i < 5; i++) {
-        const y = slotY + slotH * (i / 4);
-        const isZero = (i === 2);
-
-        ctx.fillStyle = isZero ? Palette.gold : 'rgba(237, 239, 242, 0.72)';
-        ctx.textAlign = this.isLeft ? 'right' : 'left';
-        const tx = this.isLeft ? dbColW - 2 : housingX + housingW + 4;
-        ctx.fillText(labels[i], tx, y);
-
-        ctx.strokeStyle = isZero ? 'rgba(212, 175, 55, 0.75)' : '#2e3246';
-        ctx.beginPath();
-        ctx.moveTo(housingX + 3, Math.round(y) + 0.5);
-        ctx.lineTo(housingX + housingW - 3, Math.round(y) + 0.5);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = Palette.bgMain;
-      ctx.fillRect(slotX, slotY, slotW, slotH);
-      ctx.strokeStyle = '#282c3d';
-      ctx.strokeRect(slotX + 0.5, slotY + 0.5, slotW - 1, slotH - 1);
-
-      const normLevel = Math.max(0, Math.min(1, (this.smoothedDb + 60) / 66));
-      const normPeak  = Math.max(0, Math.min(1, (this.peakHoldDb + 60) / 66));
-
-      const ledX = slotX + 2;
-      const ledY = slotY + 2;
-      const ledW = slotW - 4;
-      const ledH = slotH - 4;
-      const numSegs = 28;
-      const gap = 1.5;
-      const segH = (ledH - gap * (numSegs - 1)) / numSegs;
-
-      for (let s = 0; s < numSegs; s++) {
-        const prop = s / (numSegs - 1);
-        const sy = ledY + ledH - (s + 1) * segH - s * gap;
-        const hue = (1.0 - prop) * 260;
-        const isLit = (prop <= normLevel && this.smoothedDb > -59.0);
-        ctx.fillStyle = isLit ? `hsla(${hue}, 85%, 56%, 1)` : `hsla(${hue}, 85%, 56%, 0.10)`;
-        ctx.fillRect(ledX, sy, ledW, segH);
-      }
-
-      if (this.peakHoldDb > -58.0) {
-        const py = ledY + ledH - normPeak * ledH;
-        const pHue = (1.0 - normPeak) * 260;
-        ctx.fillStyle = `hsl(${pHue}, 85%, 60%)`;
-        ctx.fillRect(ledX, py - 1.5, ledW, 2);
-      }
-
-      const normPos = (this.getDb() + 24.0) / 48.0;
-      const thumbY  = slotY + slotH - normPos * slotH;
-      const capW    = housingW - 6;
-      const capH    = 14;
-      const capX    = housingX + 3;
-      const capY    = thumbY - capH * 0.5;
-
-      ctx.fillStyle = 'rgba(13, 14, 21, 0.90)';
-      ctx.fillRect(capX, capY, capW, capH);
-      ctx.strokeStyle = '#3c4159';
-      ctx.strokeRect(capX + 0.5, capY + 0.5, capW - 1, capH - 1);
-
-      ctx.fillStyle = this.isLeft ? Palette.lavender : Palette.gold;
-      ctx.fillRect(capX + 1, thumbY - 3, capW - 2, 6);
-
-      ctx.fillStyle = Palette.textMain;
-      ctx.fillRect(capX + 4, thumbY - 0.5, capW - 8, 1);
-    }
-  }
-
-  const inMeterState = new FaderController(
-    'inFaderCanvas', 'inGainReadout', true,
-    () => state.inGainDb,
-    (v) => { state.inGainDb = v; }
-  );
-
-  const outMeterState = new FaderController(
-    'outFaderCanvas', 'outGainReadout', false,
-    () => state.outGainDb,
-    (v) => { state.outGainDb = v; syncHarmonicsWithSensAndOut(); }
-  );
-
-  const mainCanvas = document.getElementById('mainCanvas');
-  const mCtx = mainCanvas.getContext('2d');
-  const preSpec  = new Float32Array(256);
-  const postSpec = new Float32Array(256);
-  const fftByteBuf = new Uint8Array(1024);
-
-  function getPlotBounds() {
-    const w = mainCanvas.width;
-    const h = mainCanvas.height;
-    return { x: 42, y: 25, w: w - 52, h: h - 35 };
-  }
-
-  function getHarmonicZone() {
-    const p = getPlotBounds();
-    const hzH = p.h * 0.46;
-    return { x: p.x, y: p.y + p.h - hzH, w: p.w, h: hzH };
-  }
-
-  function updateSpectrumFromAnalyser(analyser, targetArr) {
-    if (!analyser || !isPlaying) {
-      for (let i = 0; i < targetArr.length; i++) targetArr[i] *= 0.85;
-      return;
-    }
-    analyser.getByteFrequencyData(fftByteBuf);
-    const numBins = fftByteBuf.length;
-    for (let i = 0; i < targetArr.length; i++) {
-      const normX = i / targetArr.length;
-      const skewed = 1.0 - Math.exp(Math.log(1.0 - normX) * 0.22);
-      const binIdx = Math.max(1, Math.min(numBins - 1, Math.floor(skewed * numBins)));
-      const level = fftByteBuf[binIdx] / 255.0;
-      targetArr[i] = Math.max(level, targetArr[i] * 0.82);
-    }
-  }
-
-  function drawMainView() {
-    const w = mainCanvas.width;
-    const h = mainCanvas.height;
-    mCtx.clearRect(0, 0, w, h);
-
-    mCtx.fillStyle = Palette.bgPanel;
-    mCtx.beginPath();
-    mCtx.roundRect(0, 0, w, h, 8);
-    mCtx.fill();
-    mCtx.strokeStyle = Palette.gridLine;
-    mCtx.lineWidth = 1.2;
-    mCtx.stroke();
-
-    const plot = getPlotBounds();
-    const zeroDbY = plot.y + plot.h * 0.5;
-
-    const dbLabels = ['+24dB', '+12dB', '0dB', '-12dB', '-24dB'];
-    mCtx.font = '9.5px sans-serif';
-    mCtx.textAlign = 'right';
-    mCtx.textBaseline = 'middle';
-
-    for (let i = 0; i < 5; i++) {
-      const y = plot.y + plot.h * (i / 4);
-      mCtx.strokeStyle = (i === 2) ? 'rgba(212, 175, 55, 0.42)' : Palette.gridLine;
-      mCtx.beginPath();
-      mCtx.moveTo(plot.x, Math.round(y) + 0.5);
-      mCtx.lineTo(plot.x + plot.w, Math.round(y) + 0.5);
-      mCtx.stroke();
-
-      mCtx.fillStyle = (i === 2) ? Palette.gold : 'rgba(237, 239, 242, 0.75)';
-      mCtx.fillText(dbLabels[i], plot.x - 5, y);
-    }
-
-    const freqMarks = [
-      { hz: 50, label: '50' }, { hz: 100, label: '100' }, { hz: 200, label: '200' },
-      { hz: 500, label: '500' }, { hz: 1000, label: '1k' }, { hz: 2000, label: '2k' },
-      { hz: 5000, label: '5k' }, { hz: 10000, label: '10k' }, { hz: 20000, label: '20k' }
-    ];
-    const baseSr = sourceAudioBuffer ? sourceAudioBuffer.sampleRate : 44100;
-    const nyquist = baseSr * 0.5;
-    mCtx.textAlign = 'center';
-
-    for (const m of freqMarks) {
-      if (m.hz >= nyquist) continue;
-      const skewed = Math.min(0.9999, m.hz / nyquist);
-      const normX  = 1.0 - Math.pow(1.0 - skewed, 1.0 / 0.22);
-      const x = plot.x + normX * plot.w;
-      const isMajor = (m.hz === 100 || m.hz === 1000 || m.hz === 10000);
-
-      mCtx.strokeStyle = isMajor ? 'rgba(212, 175, 55, 0.28)' : Palette.gridLine;
-      mCtx.beginPath();
-      mCtx.moveTo(Math.round(x) + 0.5, plot.y);
-      mCtx.lineTo(Math.round(x) + 0.5, plot.y + plot.h);
-      mCtx.stroke();
-
-      mCtx.fillStyle = isMajor ? Palette.gold : 'rgba(237, 239, 242, 0.72)';
-      mCtx.fillText(m.label, x, 14);
-    }
-
-    const renderSpec = (arr, strokeCol, fillCol) => {
-      mCtx.beginPath();
-      for (let i = 0; i < arr.length; i++) {
-        const x = plot.x + (i / (arr.length - 1)) * plot.w;
-        const y = plot.y + plot.h - Math.min(1, arr[i]) * plot.h;
-        if (i === 0) mCtx.moveTo(x, y);
-        else mCtx.lineTo(x, y);
-      }
-      mCtx.strokeStyle = strokeCol;
-      mCtx.lineWidth = 1.4;
-      mCtx.stroke();
-
-      mCtx.lineTo(plot.x + plot.w, plot.y + plot.h);
-      mCtx.lineTo(plot.x, plot.y + plot.h);
-      mCtx.closePath();
-      mCtx.fillStyle = fillCol;
-      mCtx.fill();
-    };
-
-    renderSpec(preSpec,  Palette.lavender, 'rgba(177, 156, 217, 0.16)');
-    renderSpec(postSpec, Palette.gold,     'rgba(212, 175, 55, 0.16)');
-
-    const harmZone = getHarmonicZone();
-    mCtx.fillStyle = 'rgba(13, 14, 21, 0.28)';
-    mCtx.beginPath();
-    mCtx.roundRect(harmZone.x, harmZone.y, harmZone.w, harmZone.h, 5);
-    mCtx.fill();
-
-    const numHarm = 11;
-    const colW = harmZone.w / numHarm;
-    const harmCenterX = new Float32Array(13);
-
-    for (let i = 0; i < numHarm; i++) {
-      const hIdx = i + 2;
-      const dbVal = state.harmonics[hIdx];
-      const bx = harmZone.x + i * colW + 3.5;
-      const by = harmZone.y + 2;
-      const bw = colW - 7;
-      const bh = harmZone.h - 18;
-      const midY = by + bh * 0.5;
-
-      harmCenterX[hIdx] = bx + bw * 0.5;
-
-      mCtx.fillStyle = 'rgba(13, 14, 21, 0.36)';
-      mCtx.beginPath();
-      mCtx.roundRect(bx, by, bw, bh, 2.5);
-      mCtx.fill();
-
-      mCtx.strokeStyle = 'rgba(237, 239, 242, 0.25)';
-      mCtx.beginPath();
-      mCtx.moveTo(bx + 1, Math.round(midY) + 0.5);
-      mCtx.lineTo(bx + bw - 1, Math.round(midY) + 0.5);
-      mCtx.stroke();
-
-      mCtx.strokeStyle = 'rgba(34, 37, 52, 0.65)';
-      mCtx.lineWidth = 0.8;
-      mCtx.strokeRect(bx, by, bw, bh);
-
-      const normSigned = Math.max(-1, Math.min(1, dbVal / 24.0));
-      const targetY = midY - normSigned * (bh * 0.5);
-      const isAct = (state.activeHarmonic === hIdx) || (state.syncGlowFrames > 0);
-
-      mCtx.fillStyle = isAct ? 'rgba(212, 175, 55, 0.60)' : 'rgba(177, 156, 217, 0.42)';
-      mCtx.fillRect(bx, Math.min(midY, targetY), bw, Math.abs(targetY - midY));
-
-      mCtx.fillStyle = 'rgba(237, 239, 242, 0.90)';
-      mCtx.fillRect(bx, targetY - 1, bw, 2);
-
-      mCtx.fillStyle = 'rgba(237, 239, 242, 0.85)';
-      mCtx.font = '9.5px sans-serif';
-      mCtx.textAlign = 'center';
-      mCtx.fillText(String(hIdx), harmCenterX[hIdx], by + bh + 9);
-
-      if (Math.abs(dbVal) >= 0.5 || state.activeHarmonic === hIdx) {
-        mCtx.fillStyle = Palette.textMain;
-        mCtx.font = '8.5px sans-serif';
-        const txt = (dbVal > 0 ? '+' : '') + Math.round(dbVal);
-        mCtx.fillText(txt, harmCenterX[hIdx], by + 7);
-      }
-    }
-
-    let sumXY = 0, sumXX = 0;
-    for (let hIdx = 2; hIdx <= 12; hIdx++) {
-      const pos = (hIdx - 7) / 5.0;
-      sumXY += pos * (state.harmonics[hIdx] - state.outGainDb);
-      sumXX += pos * pos;
-    }
-    const derivedSlopeDb = sumXX > 0 ? (sumXY / sumXX) : 0;
-
-    mCtx.beginPath();
-    const pts = 160;
-    const maxSwingY = plot.h * 0.5;
-    const seventhX = harmCenterX[7];
-
-    for (let i = 0; i <= pts; i++) {
-      const normX = i / pts;
-      const px = plot.x + normX * plot.w;
-      const relPos = Math.max(-1, Math.min(1, (px - seventhX) / (plot.w * 0.5)));
-      const absP = Math.abs(relPos);
-      const sgnP = relPos >= 0 ? 1 : -1;
-
-      let shapedPos = relPos;
-      if (state.curveType === 1) shapedPos = sgnP * Math.pow(absP, 1.75);
-      else if (state.curveType === 2) shapedPos = sgnP * Math.pow(absP, 0.55);
-
-      const baseCurveDb = (derivedSlopeDb / 24.0) * shapedPos * 24.0;
-      let residualDb = 0;
-
-      if (px <= harmCenterX[2]) {
-        residualDb = (state.harmonics[2] - state.outGainDb) - (-derivedSlopeDb);
-      } else if (px >= harmCenterX[12]) {
-        residualDb = (state.harmonics[12] - state.outGainDb) - derivedSlopeDb;
-      } else {
-        for (let hIdx = 2; hIdx < 12; hIdx++) {
-          if (px >= harmCenterX[hIdx] && px <= harmCenterX[hIdx + 1]) {
-            const frac = (px - harmCenterX[hIdx]) / (harmCenterX[hIdx + 1] - harmCenterX[hIdx]);
-            const smooth = 0.5 * (1.0 - Math.cos(frac * Math.PI));
-            const resA = (state.harmonics[hIdx] - state.outGainDb) - derivedSlopeDb * ((hIdx - 7) / 5.0);
-            const resB = (state.harmonics[hIdx + 1] - state.outGainDb) - derivedSlopeDb * ((hIdx + 1 - 7) / 5.0);
-            residualDb = resA + (resB - resA) * smooth;
-            break;
-          }
-        }
-      }
-
-      const totalDb = Math.max(-24, Math.min(24, state.outGainDb + baseCurveDb + residualDb));
-      const py = Math.max(plot.y, Math.min(plot.y + plot.h, zeroDbY - (totalDb / 24.0) * maxSwingY));
-
-      if (i === 0) mCtx.moveTo(px, py);
-      else mCtx.lineTo(px, py);
-    }
-    mCtx.strokeStyle = Palette.gold;
-    mCtx.lineWidth = 2.1;
-    mCtx.stroke();
-
-    mCtx.font = 'bold 9px sans-serif';
-    mCtx.textAlign = 'right';
-    mCtx.fillStyle = Palette.lavender;
-    mCtx.fillText('PRE FFT', plot.x + plot.w - 72, plot.y + 10);
-    mCtx.fillStyle = Palette.gold;
-    mCtx.fillText('POST / CURVE', plot.x + plot.w - 4, plot.y + 10);
-
-    if (state.isMouseOverPlot && state.activeHarmonic === -1) {
-      const hx = state.hoverPos.x;
-      const hy = state.hoverPos.y;
-      if (hx >= plot.x && hx <= plot.x + plot.w && hy >= plot.y && hy <= harmZone.y) {
-        const normX = Math.min(0.9999, Math.max(0, (hx - plot.x) / plot.w));
-        const normY = Math.min(1, Math.max(0, 1.0 - (hy - plot.y) / plot.h));
-        const skewed = 1.0 - Math.exp(Math.log(1.0 - normX) * 0.22);
-        const freqHz = skewed * nyquist;
-        const freqStr = freqHz >= 1000 ? (freqHz / 1000).toFixed(2) + ' kHz' : Math.round(freqHz) + ' Hz';
-        const dbVal = -24.0 + normY * 48.0;
-        const dbStr = (dbVal > 0.05 ? '+' : '') + dbVal.toFixed(1) + ' dB';
-
-        mCtx.strokeStyle = 'rgba(237, 239, 242, 0.35)';
-        mCtx.lineWidth = 1;
-        mCtx.beginPath();
-        mCtx.moveTo(hx, plot.y); mCtx.lineTo(hx, harmZone.y);
-        mCtx.moveTo(plot.x, hy); mCtx.lineTo(plot.x + plot.w, hy);
-        mCtx.stroke();
-
-        mCtx.fillStyle = Palette.gold;
-        mCtx.beginPath();
-        mCtx.arc(hx, hy, 3, 0, Math.PI * 2);
-        mCtx.fill();
-
-        const tipW = 118, tipH = 22;
-        let tipX = hx + 10;
-        let tipY = hy - tipH - 6;
-        if (tipX + tipW > plot.x + plot.w - 4) tipX = hx - tipW - 10;
-        if (tipY < plot.y + 4) tipY = hy + 10;
-
-        mCtx.fillStyle = 'rgba(13, 14, 21, 0.94)';
-        mCtx.beginPath();
-        mCtx.roundRect(tipX, tipY, tipW, tipH, 4);
-        mCtx.fill();
-        mCtx.strokeStyle = Palette.gold;
-        mCtx.stroke();
-
-        mCtx.fillStyle = Palette.textMain;
-        mCtx.font = 'bold 10.5px sans-serif';
-        mCtx.textAlign = 'center';
-        mCtx.fillText(`${freqStr}  |  ${dbStr}`, tipX + tipW * 0.5, tipY + tipH * 0.5);
-      }
-    }
-  }
-
-  let lastHarmTapTime = 0;
-  function updateHarmonicFromPointer(clientX, clientY) {
-    const rect = mainCanvas.getBoundingClientRect();
-    const scaleX = mainCanvas.width / rect.width;
-    const scaleY = mainCanvas.height / rect.height;
-    const x = (clientX - rect.left) * scaleX;
-    const y = (clientY - rect.top) * scaleY;
-
-    const hz = getHarmonicZone();
-    if (state.activeHarmonic === -1) {
-      if (x < hz.x || x > hz.x + hz.w || y < hz.y || y > hz.y + hz.h) return;
-      const colW = hz.w / 11;
-      const idx = Math.max(0, Math.min(10, Math.floor((x - hz.x) / colW)));
-      state.activeHarmonic = idx + 2;
-    }
-
-    if (state.activeHarmonic >= 2 && state.activeHarmonic <= 12) {
-      const topY = hz.y + 2;
-      const botY = hz.y + hz.h - 16;
-      const norm = 1.0 - Math.max(0, Math.min(1, (y - topY) / (botY - topY)));
-      state.harmonics[state.activeHarmonic] = Math.round(((norm * 48.0) - 24.0) * 10) / 10;
-      drawMainView();
-    }
-  }
-
-  mainCanvas.addEventListener('pointerdown', (e) => {
-    const rect = mainCanvas.getBoundingClientRect();
-    const x = (e.clientX - rect.left) * (mainCanvas.width / rect.width);
-    const y = (e.clientY - rect.top) * (mainCanvas.height / rect.height);
-    const hz = getHarmonicZone();
-
-    const now = Date.now();
-    if (now - lastHarmTapTime < 280 && x >= hz.x && x <= hz.x + hz.w && y >= hz.y && y <= hz.y + hz.h) {
-      const colW = hz.w / 11;
-      const hIdx = Math.max(0, Math.min(10, Math.floor((x - hz.x) / colW))) + 2;
-      state.harmonics[hIdx] = 0.0;
-      drawMainView();
-      lastHarmTapTime = 0;
-      return;
-    }
-    lastHarmTapTime = now;
-
-    mainCanvas.setPointerCapture(e.pointerId);
-    updateHarmonicFromPointer(e.clientX, e.clientY);
-  });
-
-  mainCanvas.addEventListener('pointermove', (e) => {
-    const rect = mainCanvas.getBoundingClientRect();
-    state.hoverPos.x = (e.clientX - rect.left) * (mainCanvas.width / rect.width);
-    state.hoverPos.y = (e.clientY - rect.top) * (mainCanvas.height / rect.height);
-    state.isMouseOverPlot = (e.pointerType === 'mouse');
-
-    if (state.activeHarmonic !== -1) {
-      updateHarmonicFromPointer(e.clientX, e.clientY);
-    } else {
-      drawMainView();
-    }
-  });
-
-  mainCanvas.addEventListener('pointerup', (e) => {
-    state.activeHarmonic = -1;
-    try { mainCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
-    drawMainView();
-  });
-
-  mainCanvas.addEventListener('pointerleave', () => {
-    state.isMouseOverPlot = false;
-    drawMainView();
-  });
-
-  const curveSelect = document.getElementById('curveSelect');
-  const sensSlider  = document.getElementById('sensSlider');
-  const sensReadout = document.getElementById('sensReadout');
-
-  curveSelect.addEventListener('change', () => {
-    state.curveType = Number(curveSelect.value);
-    syncHarmonicsWithSensAndOut();
-  });
-
-  sensSlider.addEventListener('input', () => {
-    state.sens = Number(sensSlider.value);
-    sensReadout.textContent = String(state.sens);
-    syncHarmonicsWithSensAndOut();
-  });
-
-  sensSlider.addEventListener('dblclick', () => {
-    state.sens = 64;
-    sensSlider.value = '64';
-    sensReadout.textContent = '64';
-    syncHarmonicsWithSensAndOut();
-  });
-
-  function animationLoop() {
-    if (state.syncGlowFrames > 0) state.syncGlowFrames--;
-
-    if (isPlaying && sourceAudioBuffer) {
-      const ratio = Math.min(1, pauseOffset / sourceAudioBuffer.duration);
-      seekBar.value = Math.round(ratio * 1000);
-      timeCurrent.textContent = formatTime(pauseOffset);
-    } else {
-      inMeterState.updatePeak(0);
-      outMeterState.updatePeak(0);
-    }
-
-    updateSpectrumFromAnalyser(preAnalyser, preSpec);
-    updateSpectrumFromAnalyser(postAnalyser, postSpec);
-
-    inMeterState.draw();
-    outMeterState.draw();
-    drawMainView();
-
-    requestAnimationFrame(animationLoop);
-  }
-
-  syncExportSettingsAndPreview();
-  requestAnimationFrame(animationLoop);
+const Palette = {
+bgMain: '#0d0e15',
+bgPanel:'#141620',
+textMain: '#EDEFF2',
+gold: '#D4AF37',
+lavender: '#B19CD9',
+gridLine: '#222534'
+};
+
+const BITRATE_PRESETS = {
+standard: [
+{ value: '80',label: '80 kbps' },
+{ value: '96',label: '96 kbps' },
+{ value: '128', label: '128 kbps' },
+{ value: '192', label: '192 kbps' },
+{ value: '256', label: '256 kbps' },
+{ value: '320', label: '320 kbps' }
+],
+opus: [
+{ value: '64',label: '64 kbps' },
+{ value: '96',label: '96 kbps' },
+{ value: '128', label: '128 kbps' },
+{ value: '160', label: '160 kbps' },
+{ value: '256', label: '256 kbps' }
+]
+};
+
+const state = {
+inGainDb:0.0,
+outGainDb: 0.0,
+curveType: 0,
+sens:64,
+harmonics: new Float32Array(13),
+activeHarmonic: -1,
+syncGlowFrames: 0,
+isMouseOverPlot: false,
+hoverPos: { x: 0, y: 0 },
+exportFormat: 'mp3',
+targetSampleRate: 'original',
+bitDepth: 16,
+bitrateKbps: 320,
+detectedPitchHz: 0,
+detectedNote: '--',
+detectedCents: 0
+};
+
+function dbToGain(db) { return Math.pow(10, db / 20); }
+function gainToDb(gain, minDb = -60) {
+if (gain <= 1e-6) return minDb;
+return Math.max(minDb, 20 * Math.log10(gain));
+}
+
+// =========================================================================
+// 軽量版リアルタイム・ピッチ検出 (2サンプルステップ自己相関法 + パラボラ補間)
+// =========================================================================
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const corrScratch = new Float32Array(1200);
+
+function freqToNoteInfo(freq) {
+if (!freq || freq <= 0) return { note: '--', cents: 0 };
+const midiFloat = 69 + 12 * Math.log2(freq / 440.0);
+const midiRound = Math.round(midiFloat);
+const cents = Math.round((midiFloat - midiRound) * 100);
+const noteIdx = ((midiRound % 12) + 12) % 12;
+const octave = Math.floor(midiRound / 12) - 1;
+return {
+note: `${NOTE_NAMES[noteIdx]}${octave}`,
+cents
+};
+}
+
+function detectPitchAutocorrelationFast(buf, sampleRate) {
+const size = buf.length;
+let rms = 0;
+for (let i = 0; i < size; i += 2) {
+rms += buf[i] * buf[i];
+}
+rms = Math.sqrt(rms / (size * 0.5));
+if (rms < 0.012) return -1;
+
+const minLag = Math.max(2, Math.floor(sampleRate / 1400));
+const maxLag = Math.min(Math.floor(size * 0.5), Math.floor(sampleRate / 45), corrScratch.length - 2);
+
+let bestLag = -1;
+let bestCorr = 0;
+let foundFirstDip = false;
+
+for (let lag = minLag; lag <= maxLag; lag++) {
+let sum = 0;
+let normA = 0;
+let normB = 0;
+// 2サンプル飛ばしで演算量を約1/2に削減
+for (let i = 0; i < maxLag; i += 2) {
+const a = buf[i];
+const b = buf[i + lag];
+sum += a * b;
+normA += a * a;
+normB += b * b;
+}
+const denom = Math.sqrt(normA * normB);
+const corr = denom > 1e-9 ? sum / denom : 0;
+corrScratch[lag] = corr;
+
+if (!foundFirstDip && corr < 0.35) {
+foundFirstDip = true;
+}
+
+if (foundFirstDip && corr > bestCorr && corr > 0.72) {
+bestCorr = corr;
+bestLag = lag;
+} else if (foundFirstDip && bestLag !== -1 && corr < bestCorr * 0.85) {
+break;
+}
+}
+
+if (bestLag <= minLag || bestLag >= maxLag) return -1;
+
+const y1 = corrScratch[bestLag - 1];
+const y2 = corrScratch[bestLag];
+const y3 = corrScratch[bestLag + 1];
+const denom = 2 * (2 * y2 - y1 - y3);
+const delta = Math.abs(denom) > 1e-9 ? (y1 - y3) / denom : 0;
+const refinedLag = bestLag + Math.max(-0.5, Math.min(0.5, delta));
+
+return sampleRate / refinedLag;
+}
+
+function calculateCurve(x, curveType, sensVal) {
+const tilt = (sensVal - 64.0) / 64.0;
+const sign = x >= 0.0 ? 1.0 : -1.0;
+const ax = Math.min(1.0, Math.max(0.0, Math.abs(x)));
+if (Math.abs(tilt) < 1e-4) return sign * ax;
+
+if (curveType === 0) {
+const slope = Math.pow(2.2, tilt);
+return sign * Math.min(1.0, ax * slope);
+} else if (curveType === 1) {
+const power = Math.pow(2.0, -tilt);
+return sign * Math.pow(ax, power);
+} else if (curveType === 2) {
+const k = 1.0 + Math.abs(tilt) * 6.5;
+const curved = Math.atan(ax * k) / Math.atan(k);
+return tilt >= 0.0 ? (sign * curved) : (sign * (2.0 * ax - curved));
+}
+return sign * ax;
+}
+
+function calculateHarmonicSensDbOffset(harmonicIndex, curveType, sensVal) {
+const pos= (harmonicIndex - 7) / 5.0;
+const tilt = (sensVal - 64.0) / 64.0;
+if (Math.abs(tilt) < 1e-4) return 0.0;
+
+const absP = Math.abs(pos);
+const sgnP = pos >= 0.0 ? 1.0 : -1.0;
+let shapedPos = pos;
+
+if (curveType === 1) shapedPos = sgnP * Math.pow(absP, 1.75);
+else if (curveType === 2) shapedPos = sgnP * Math.pow(absP, 0.55);
+
+return Math.max(-24.0, Math.min(24.0, tilt * shapedPos * 24.0));
+}
+
+function computeHarmonicWeights(harmonicsArr) {
+const weights = new Float32Array(13);
+let negativeCutSum = 0.0;
+
+for (let h = 2; h <= 12; h++) {
+const dbVal = harmonicsArr[h];
+if (dbVal > 0.05) {
+const posNorm = dbVal / 24.0;
+const orderScale = 1.0 / Math.sqrt(h * 0.5);
+weights[h] = Math.pow(posNorm, 1.7) * 0.22 * orderScale;
+} else if (dbVal < -0.05) {
+weights[h] = 0.0;
+negativeCutSum += Math.abs(dbVal) / 24.0;
+}
+}
+const smoothAlpha = Math.max(0.0, Math.min(0.65, (negativeCutSum / 11.0) * 0.65));
+return { weights, smoothAlpha };
+}
+
+function applyHarmonics12(x, weights) {
+const clamped = Math.max(-1.0, Math.min(1.0, x));
+let T0 = 1.0;
+let T1 = clamped;
+let out = clamped;
+
+for (let n = 2; n <= 12; n++) {
+const Tn = 2.0 * clamped * T1 - T0;
+if (weights[n] > 0.0) {
+const dcOffset = (n % 2 === 0) ? ((n % 4 === 0) ? 1.0 : -1.0) : 0.0;
+out += weights[n] * (Tn - dcOffset);
+}
+T0 = T1;
+T1 = Tn;
+}
+return Math.max(-1.25, Math.min(1.25, out));
+}
+
+function getFormatSimulationParams(actualSampleRate) {
+const fmt = state.exportFormat;
+const targetSr = (state.targetSampleRate === 'original')
+? actualSampleRate
+: Number(state.targetSampleRate);
+
+const srRatio = Math.max(1.0, actualSampleRate / targetSr);
+let effectiveBits = state.bitDepth;
+let lpCutoffHz = targetSr * 0.48;
+
+if (fmt === 'mp3' || fmt === 'ogg' || fmt === 'opus') {
+const kbps = state.bitrateKbps;
+if (kbps <= 64) { lpCutoffHz = 12000; effectiveBits = 14; }
+else if (kbps <= 80){ lpCutoffHz = 13500; effectiveBits = 14; }
+else if (kbps <= 96){ lpCutoffHz = 15000; effectiveBits = 15; }
+else if (kbps <= 128) { lpCutoffHz = 17500; effectiveBits = 16; }
+else if (kbps <= 160) { lpCutoffHz = 19000; effectiveBits = 16; }
+else if (kbps <= 192) { lpCutoffHz = 19500; effectiveBits = 16; }
+else if (kbps <= 256) { lpCutoffHz = 20200; effectiveBits = 16; }
+else{ lpCutoffHz = 20500; effectiveBits = 16; }
+
+if (fmt === 'ogg')lpCutoffHz *= 1.04;
+if (fmt === 'opus') lpCutoffHz = Math.min(20000, lpCutoffHz * 1.12);
+} else if (fmt === 'flac' && effectiveBits === 32) {
+effectiveBits = 24;
+}
+
+const dt = 1.0 / actualSampleRate;
+const rc = 1.0 / (2.0 * Math.PI * Math.min(lpCutoffHz, actualSampleRate * 0.49));
+const lpAlpha = dt / (rc + dt);
+const quantSteps = (effectiveBits >= 32) ? 0 : Math.pow(2, effectiveBits - 1);
+
+return { srRatio, lpAlpha, quantSteps };
+}
+
+function applyFormatColoration(sample, chState, simParams) {
+chState.lpState += simParams.lpAlpha * (sample - chState.lpState);
+let out = chState.lpState;
+
+if (simParams.srRatio > 1.01) {
+chState.holdCounter += 1.0;
+if (chState.holdCounter >= simParams.srRatio) {
+chState.holdCounter -= simParams.srRatio;
+chState.heldSample = out;
+}
+out = chState.heldSample;
+}
+
+if (simParams.quantSteps > 0) {
+const clamped = Math.max(-1.0, Math.min(1.0, out));
+out = Math.round(clamped * simParams.quantSteps) / simParams.quantSteps;
+}
+return out;
+}
+
+function processBufferWithNoprururuSaturator(inputBuffer, targetCtx) {
+const numCh= inputBuffer.numberOfChannels;
+const length = inputBuffer.length;
+const sr = inputBuffer.sampleRate;
+const outBuffer = targetCtx.createBuffer(numCh, length, sr);
+
+const inGainLin= dbToGain(state.inGainDb);
+const outGainLin = dbToGain(state.outGainDb);
+const { weights, smoothAlpha } = computeHarmonicWeights(state.harmonics);
+const simParams = getFormatSimulationParams(sr);
+
+for (let ch = 0; ch < numCh; ch++) {
+const inData= inputBuffer.getChannelData(ch);
+const outData = outBuffer.getChannelData(ch);
+let prevSample = length > 0 ? inData[0] * inGainLin : 0.0;
+const chSimState = { lpState: 0.0, holdCounter: 0.0, heldSample: 0.0 };
+
+for (let i = 0; i < length; i++) {
+const curr = inData[i] * inGainLin;
+const next = (i + 1 < length ? inData[i + 1] : inData[i]) * inGainLin;
+
+let acc = 0.0;
+for (let os = 0; os < 4; os++) {
+const xOs = curr + (next - curr) * (os * 0.25);
+let s = calculateCurve(xOs, state.curveType, state.sens);
+s = applyHarmonics12(s, weights);
+
+if (smoothAlpha > 0.001) {
+s = prevSample * smoothAlpha + s * (1.0 - smoothAlpha);
+prevSample = s;
+}
+acc += s;
+}
+let processed = (acc * 0.25) * outGainLin;
+processed = applyFormatColoration(processed, chSimState, simParams);
+outData[i] = processed;
+}
+}
+return outBuffer;
+}
+
+function syncHarmonicsWithSensAndOut() {
+state.syncGlowFrames = 30;
+for (let h = 2; h <= 12; h++) {
+const sensOffsetDb = calculateHarmonicSensDbOffset(h, state.curveType, state.sens);
+state.harmonics[h] = Math.max(-24.0, Math.min(24.0, sensOffsetDb + state.outGainDb));
+}
+drawMainView();
+}
+
+let audioCtx = null;
+let sourceAudioBuffer = null;
+let loadedFileName = 'audio';
+let isPlaying = false;
+let isLooping = false;
+let pauseOffset = 0;
+
+let activeSourceNode = null;
+let preAnalyser = null;
+let postAnalyser = null;
+let preGainNode = null;
+
+const dropZone = document.getElementById('dropZone');
+const fileInput= document.getElementById('fileInput');
+const fileMeta = document.getElementById('fileMeta');
+const btnPlay= document.getElementById('btnPlay');
+const btnStop= document.getElementById('btnStop');
+const btnLoop= document.getElementById('btnLoop');
+const seekBar= document.getElementById('seekBar');
+const timeCurrent= document.getElementById('timeCurrent');
+const timeTotal= document.getElementById('timeTotal');
+const formatSelect = document.getElementById('formatSelect');
+const sampleRateSelect = document.getElementById('sampleRateSelect');
+const optOriginalRate= document.getElementById('optOriginalRate');
+const bitDepthSelect = document.getElementById('bitDepthSelect');
+const bitrateSelect= document.getElementById('bitrateSelect');
+const btnDownload= document.getElementById('btnDownload');
+const statusToast= document.getElementById('statusToast');
+
+function formatTime(sec) {
+if (!isFinite(sec) || sec < 0) sec = 0;
+const m = Math.floor(sec / 60);
+const s = Math.floor(sec % 60);
+return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function ensureAudioContext() {
+if (!audioCtx) {
+audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+if (audioCtx.state === 'suspended') {
+audioCtx.resume();
+}
+}
+
+let lastPresetGroup = 'standard';
+
+function updateBitrateOptionsForFormat(fmt) {
+const targetGroup = (fmt === 'opus') ? 'opus' : 'standard';
+if (targetGroup === lastPresetGroup) return;
+
+const prevVal = bitrateSelect.value;
+const list = BITRATE_PRESETS[targetGroup];
+bitrateSelect.innerHTML = '';
+for (const item of list) {
+const opt = document.createElement('option');
+opt.value = item.value;
+opt.textContent = item.label;
+bitrateSelect.appendChild(opt);
+}
+
+if (targetGroup === 'opus') {
+bitrateSelect.value = list.some(i => i.value === prevVal) ? prevVal : '128';
+} else {
+bitrateSelect.value = list.some(i => i.value === prevVal) ? prevVal : '320';
+}
+lastPresetGroup = targetGroup;
+}
+
+function syncExportSettingsAndPreview() {
+const fmt = formatSelect.value;
+updateBitrateOptionsForFormat(fmt);
+
+state.exportFormat = fmt;
+state.targetSampleRate = sampleRateSelect.value;
+state.bitDepth = Number(bitDepthSelect.value);
+state.bitrateKbps= parseInt(bitrateSelect.value, 10) || 128;
+
+if (fmt === 'wav') {
+bitDepthSelect.disabled = false;
+bitrateSelect.disabled= true;
+} else if (fmt === 'flac') {
+bitDepthSelect.disabled = false;
+if (bitDepthSelect.value === '32') {
+bitDepthSelect.value = '24';
+state.bitDepth = 24;
+}
+bitrateSelect.disabled = true;
+} else {
+bitDepthSelect.disabled = true;
+bitrateSelect.disabled= false;
+}
+
+const rateText = (state.targetSampleRate === 'original')
+? optOriginalRate.textContent
+: `${(Number(state.targetSampleRate) / 1000).toFixed(state.targetSampleRate === '44100' ? 1 : 0)} kHz`;
+
+const qualityText = (fmt === 'mp3' || fmt === 'ogg' || fmt === 'opus')
+? `${state.bitrateKbps} kbps`
+: `${state.bitDepth} bit`;
+
+statusToast.textContent = `出力設定: ${fmt.toUpperCase()} / ${qualityText} / ${rateText}`;
+drawMainView();
+}
+
+formatSelect.addEventListener('change', syncExportSettingsAndPreview);
+sampleRateSelect.addEventListener('change', syncExportSettingsAndPreview);
+bitDepthSelect.addEventListener('change', syncExportSettingsAndPreview);
+bitrateSelect.addEventListener('change', syncExportSettingsAndPreview);
+
+async function handleAudioFile(file) {
+if (!file) return;
+stopPlayback(true);
+fileMeta.textContent = `読み込み中: ${file.name} ...`;
+statusToast.textContent = '音声ファイルをデコード中...';
+
+try {
+ensureAudioContext();
+const arrayBuf = await file.arrayBuffer();
+sourceAudioBuffer = await audioCtx.decodeAudioData(arrayBuf);
+loadedFileName = file.name.replace(/\.[^/.]+$/, '');
+
+const khz = (sourceAudioBuffer.sampleRate / 1000).toFixed(sourceAudioBuffer.sampleRate % 1000 === 0 ? 0 : 1);
+optOriginalRate.textContent = `${khz} kHz (元)`;
+
+fileMeta.textContent = `読込完了: ${file.name}|${khz} kHz / ${sourceAudioBuffer.numberOfChannels}ch / ${formatTime(sourceAudioBuffer.duration)}`;
+
+btnPlay.disabled = false;
+btnStop.disabled = false;
+seekBar.disabled = false;
+btnDownload.disabled = false;
+
+pauseOffset = 0;
+seekBar.value = 0;
+timeCurrent.textContent = '00:00';
+timeTotal.textContent = formatTime(sourceAudioBuffer.duration);
+syncExportSettingsAndPreview();
+} catch (err) {
+console.error(err);
+fileMeta.textContent = `読込失敗: ${file.name}（未対応のフォーマットです）`;
+statusToast.textContent = 'エラー: このファイルをデコードできませんでした';
+} finally {
+fileInput.value = '';
+}
+}
+
+fileInput.addEventListener('change', (e) => {
+if (e.target.files && e.target.files.length > 0) {
+handleAudioFile(e.target.files[0]);
+}
+});
+
+fileInput.addEventListener('dragenter', () => dropZone.classList.add('drag-over'));
+fileInput.addEventListener('dragover',() => dropZone.classList.add('drag-over'));
+fileInput.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+fileInput.addEventListener('drop', (e) => {
+dropZone.classList.remove('drag-over');
+if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+e.preventDefault();
+handleAudioFile(e.dataTransfer.files[0]);
+}
+});
+
+window.addEventListener('dragover', (e) => {
+if (e.target !== fileInput) e.preventDefault();
+});
+window.addEventListener('drop', (e) => {
+if (e.target !== fileInput) e.preventDefault();
+});
+
+// =========================================================================
+// 統合版リアルタイム再生エンジン (単一 ScriptProcessor 4096 + スムージング)
+// =========================================================================
+function startPlayback() {
+if (!sourceAudioBuffer) return;
+ensureAudioContext();
+stopPlayback(false);
+
+const sr = sourceAudioBuffer.sampleRate;
+const totalSamples = sourceAudioBuffer.length;
+let playSampleCursor = Math.floor(pauseOffset * sr);
+if (playSampleCursor >= totalSamples) playSampleCursor = 0;
+
+// 入力側FFTは軽量なBufferSource + GainNodeで並列供給 (ScriptProcessor二重稼働を解消)
+preAnalyser= audioCtx.createAnalyser();
+postAnalyser = audioCtx.createAnalyser();
+preAnalyser.fftSize= 2048;
+postAnalyser.fftSize = 2048;
+
+preGainNode = audioCtx.createGain();
+preGainNode.gain.value = dbToGain(state.inGainDb);
+
+// サイレントゲイン経由でWebAudioグラフに接続し、preAnalyserを駆動
+const silentSink = audioCtx.createGain();
+silentSink.gain.value = 0.0;
+
+const preBufferSource = audioCtx.createBufferSource();
+preBufferSource.buffer = sourceAudioBuffer;
+preBufferSource.loop = isLooping;
+preBufferSource.connect(preGainNode);
+preGainNode.connect(preAnalyser);
+preAnalyser.connect(silentSink);
+silentSink.connect(audioCtx.destination);
+preBufferSource.start(0, pauseOffset);
+
+// バッファサイズを 4096 に拡大しメインスレッド描画負荷による音切れを防止
+const bufferSize = 4096;
+const numCh = sourceAudioBuffer.numberOfChannels;
+const scriptProcessorNode = audioCtx.createScriptProcessor(bufferSize, 0, numCh);
+
+const prevSamples = new Float32Array(numCh);
+const chSimStates = [];
+for (let ch = 0; ch < numCh; ch++) {
+prevSamples[ch] = playSampleCursor < totalSamples
+? sourceAudioBuffer.getChannelData(ch)[playSampleCursor] * dbToGain(state.inGainDb)
+: 0.0;
+chSimStates.push({ lpState: 0.0, holdCounter: 0.0, heldSample: 0.0 });
+}
+
+// パラメータスムージング用の現在値 (クリックノイズ防止)
+let smoothedInGain = dbToGain(state.inGainDb);
+let smoothedOutGain= dbToGain(state.outGainDb);
+let smoothedSens = state.sens;
+const smoothedWeights = new Float32Array(13);
+const initWeightsObj = computeHarmonicWeights(state.harmonics);
+smoothedWeights.set(initWeightsObj.weights);
+let smoothedAlpha= initWeightsObj.smoothAlpha;
+
+// 再生開始・ループ折り返し時のマイクロフェード (約5ms = 240サンプル)
+const fadeLen = Math.max(64, Math.floor(sr * 0.005));
+let fadeSamplesRemaining = fadeLen;
+
+const paramSmoothCoeff = 0.0025; // サンプルごとの追従係数
+
+scriptProcessorNode.onaudioprocess = (ev) => {
+const targetInGain= dbToGain(state.inGainDb);
+const targetOutGain = dbToGain(state.outGainDb);
+const targetSens= state.sens;
+const { weights: targetWeights, smoothAlpha: targetSmoothAlpha } = computeHarmonicWeights(state.harmonics);
+const simParams = getFormatSimulationParams(sr);
+
+const outLen = ev.outputBuffer.length;
+let inPeak= 0;
+let outPeak = 0;
+
+for (let i = 0; i < outLen; i++) {
+if (playSampleCursor >= totalSamples) {
+if (isLooping) {
+playSampleCursor = 0;
+fadeSamplesRemaining = fadeLen;
+} else {
+for (let ch = 0; ch < numCh; ch++) {
+ev.outputBuffer.getChannelData(ch)[i] = 0;
+}
+continue;
+}
+}
+
+// サンプル単位のワンポール・スムージング
+smoothedInGain+= (targetInGain - smoothedInGain) * paramSmoothCoeff;
+smoothedOutGain += (targetOutGain - smoothedOutGain) * paramSmoothCoeff;
+smoothedSens+= (targetSens - smoothedSens) * paramSmoothCoeff;
+smoothedAlpha += (targetSmoothAlpha - smoothedAlpha) * paramSmoothCoeff;
+
+for (let h = 2; h <= 12; h++) {
+smoothedWeights[h] += (targetWeights[h] - smoothedWeights[h]) * paramSmoothCoeff;
+}
+
+// マイクロフェード係数
+let env = 1.0;
+if (fadeSamplesRemaining > 0) {
+env = 1.0 - (fadeSamplesRemaining / fadeLen);
+fadeSamplesRemaining--;
+}
+
+for (let ch = 0; ch < numCh; ch++) {
+const chData = sourceAudioBuffer.getChannelData(ch);
+const curr = chData[playSampleCursor] * smoothedInGain;
+const next = (playSampleCursor + 1 < totalSamples ? chData[playSampleCursor + 1] : chData[playSampleCursor]) * smoothedInGain;
+
+if (ch === 0) {
+const absIn = Math.abs(curr);
+if (absIn > inPeak) inPeak = absIn;
+}
+
+let acc = 0.0;
+for (let os = 0; os < 4; os++) {
+const xOs = curr + (next - curr) * (os * 0.25);
+let s = calculateCurve(xOs, state.curveType, smoothedSens);
+s = applyHarmonics12(s, smoothedWeights);
+if (smoothedAlpha > 0.001) {
+s = prevSamples[ch] * smoothedAlpha + s * (1.0 - smoothedAlpha);
+prevSamples[ch] = s;
+}
+acc += s;
+}
+
+let finalSample = (acc * 0.25) * smoothedOutGain * env;
+finalSample = applyFormatColoration(finalSample, chSimStates[ch], simParams);
+
+ev.outputBuffer.getChannelData(ch)[i] = finalSample;
+const absOut = Math.abs(finalSample);
+if (absOut > outPeak) outPeak = absOut;
+}
+
+playSampleCursor++;
+}
+
+inMeterState.updatePeak(inPeak);
+outMeterState.updatePeak(outPeak);
+pauseOffset = playSampleCursor / sr;
+
+if (!isLooping && playSampleCursor >= totalSamples) {
+setTimeout(() => stopPlayback(true), 20);
+}
+};
+
+scriptProcessorNode.connect(postAnalyser);
+postAnalyser.connect(audioCtx.destination);
+
+activeSourceNode = { scriptProcessorNode, preBufferSource, silentSink };
+isPlaying = true;
+btnPlay.textContent = '⏸ 一時停止';
+btnPlay.classList.add('active-play');
+}
+
+function stopPlayback(resetToZero = true) {
+if (activeSourceNode) {
+try {
+activeSourceNode.preBufferSource.stop();
+activeSourceNode.preBufferSource.disconnect();
+activeSourceNode.scriptProcessorNode.disconnect();
+activeSourceNode.silentSink.disconnect();
+} catch (_) {}
+activeSourceNode = null;
+}
+preGainNode = null;
+isPlaying = false;
+state.detectedPitchHz = 0;
+state.detectedNote = '--';
+state.detectedCents = 0;
+btnPlay.textContent = '▶ 再生';
+btnPlay.classList.remove('active-play');
+
+if (resetToZero) {
+pauseOffset = 0;
+seekBar.value = 0;
+timeCurrent.textContent = '00:00';
+}
+}
+
+btnPlay.addEventListener('click', () => {
+if (isPlaying) stopPlayback(false);
+else startPlayback();
+});
+
+btnStop.addEventListener('click', () => stopPlayback(true));
+
+btnLoop.addEventListener('click', () => {
+isLooping = !isLooping;
+btnLoop.textContent = isLooping ? '🔁 ループ: ON' : '🔁 ループ: OFF';
+btnLoop.classList.toggle('active-loop', isLooping);
+if (activeSourceNode && activeSourceNode.preBufferSource) {
+activeSourceNode.preBufferSource.loop = isLooping;
+}
+});
+
+seekBar.addEventListener('input', () => {
+if (!sourceAudioBuffer) return;
+const ratio = Number(seekBar.value) / 1000;
+pauseOffset = ratio * sourceAudioBuffer.duration;
+timeCurrent.textContent = formatTime(pauseOffset);
+if (isPlaying) startPlayback();
+});
+
+// =========================================================================
+// 純正 WAV / FLAC / MP3 / OGG / OPUS 一括エンコード＆ダウンロード
+// =========================================================================
+function encodeWavBlob(audioBuffer, bitDepth) {
+const numCh = audioBuffer.numberOfChannels;
+const sr= audioBuffer.sampleRate;
+const len = audioBuffer.length;
+const isFloat = (bitDepth === 32);
+const bytesPerSample = bitDepth / 8;
+const blockAlign = numCh * bytesPerSample;
+const dataSize = len * blockAlign;
+const buffer = new ArrayBuffer(44 + dataSize);
+const view = new DataView(buffer);
+
+const writeStr = (offset, str) => {
+for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+};
+
+writeStr(0, 'RIFF');
+view.setUint32(4, 36 + dataSize, true);
+writeStr(8, 'WAVE');
+writeStr(12, 'fmt ');
+view.setUint32(16, 16, true);
+view.setUint16(20, isFloat ? 3 : 1, true);
+view.setUint16(22, numCh, true);
+view.setUint32(24, sr, true);
+view.setUint32(28, sr * blockAlign, true);
+view.setUint16(32, blockAlign, true);
+view.setUint16(34, bitDepth, true);
+writeStr(36, 'data');
+view.setUint32(40, dataSize, true);
+
+const chData = [];
+for (let c = 0; c < numCh; c++) chData.push(audioBuffer.getChannelData(c));
+
+let offset = 44;
+for (let i = 0; i < len; i++) {
+for (let c = 0; c < numCh; c++) {
+const s = Math.max(-1, Math.min(1, chData[c][i]));
+if (bitDepth === 32) {
+view.setFloat32(offset, s, true);
+offset += 4;
+} else if (bitDepth === 24) {
+const v = s < 0 ? Math.round(s * 0x800000) : Math.round(s * 0x7FFFFF);
+view.setUint8(offset, v & 0xFF);
+view.setUint8(offset + 1, (v >> 8) & 0xFF);
+view.setUint8(offset + 2, (v >> 16) & 0xFF);
+offset += 3;
+} else {
+const v = s < 0 ? Math.round(s * 0x8000) : Math.round(s * 0x7FFF);
+view.setInt16(offset, v, true);
+offset += 2;
+}
+}
+}
+return new Blob([buffer], { type: 'audio/wav' });
+}
+
+const CRC16_TABLE = new Uint16Array(256);
+for (let i = 0; i < 256; i++) {
+let crc = i << 8;
+for (let j = 0; j < 8; j++) {
+crc = (crc & 0x8000) ? ((crc << 1) ^ 0x8005) : (crc << 1);
+}
+CRC16_TABLE[i] = crc & 0xFFFF;
+}
+
+function encodeFlacBlob(audioBuffer, bitDepth) {
+const numCh = audioBuffer.numberOfChannels;
+const sr= audioBuffer.sampleRate;
+const len = audioBuffer.length;
+const bps = (bitDepth === 24) ? 24 : 16;
+const scale = Math.pow(2, bps - 1);
+
+const chunks = [new Uint8Array([0x66, 0x4C, 0x61, 0x43])];
+const streamInfo = new Uint8Array(38);
+streamInfo[0] = 0x80; streamInfo[3] = 0x22;
+const dv = new DataView(streamInfo.buffer, 4);
+const blockSize = 4096;
+dv.setUint16(0, blockSize);
+dv.setUint16(2, blockSize);
+dv.setUint32(10, (sr << 12) | ((numCh - 1) << 9) | ((bps - 1) << 4) | Math.floor(len / 0x100000000));
+dv.setUint32(14, len >>> 0);
+chunks.push(streamInfo);
+
+const chData = [];
+for (let c = 0; c < numCh; c++) chData.push(audioBuffer.getChannelData(c));
+
+let frameIdx = 0;
+for (let pos = 0; pos < len; pos += blockSize) {
+const curBlock = Math.min(blockSize, len - pos);
+const headerBytes = [0xFF, 0xF8, 0x70, ((numCh === 2) ? 0x10 : ((numCh - 1) << 4)) | ((bps === 24) ? 0x0C : 0x08)];
+
+let fn = frameIdx++;
+if (fn < 0x80) headerBytes.push(fn);
+else if (fn < 0x800) headerBytes.push(0xC0 | (fn >> 6), 0x80 | (fn & 0x3F));
+else headerBytes.push(0xE0 | (fn >> 12), 0x80 | ((fn >> 6) & 0x3F), 0x80 | (fn & 0x3F));
+
+const bsMinus1 = curBlock - 1;
+headerBytes.push((bsMinus1 >> 8) & 0xFF, bsMinus1 & 0xFF);
+
+let crc8 = 0;
+for (let b of headerBytes) {
+crc8 ^= b;
+for (let k = 0; k < 8; k++) crc8 = (crc8 & 0x80) ? ((crc8 << 1) ^ 0x07) & 0xFF : (crc8 << 1) & 0xFF;
+}
+headerBytes.push(crc8);
+
+const bytesPerSample = bps / 8;
+const frameBuf = new Uint8Array(headerBytes.length + numCh * (1 + curBlock * bytesPerSample) + 2);
+frameBuf.set(headerBytes, 0);
+let ptr = headerBytes.length;
+
+for (let c = 0; c < numCh; c++) {
+frameBuf[ptr++] = 0x02;
+const arr = chData[c];
+for (let i = 0; i < curBlock; i++) {
+const s = Math.max(-1, Math.min(1, arr[pos + i]));
+const v = s < 0 ? Math.round(s * scale) : Math.round(s * (scale - 1));
+if (bps === 24) {
+frameBuf[ptr++] = (v >> 16) & 0xFF;
+frameBuf[ptr++] = (v >> 8) & 0xFF;
+frameBuf[ptr++] = v & 0xFF;
+} else {
+frameBuf[ptr++] = (v >> 8) & 0xFF;
+frameBuf[ptr++] = v & 0xFF;
+}
+}
+}
+
+let crc16 = 0;
+for (let i = 0; i < ptr; i++) {
+crc16 = ((crc16 << 8) ^ CRC16_TABLE[((crc16 >> 8) ^ frameBuf[i]) & 0xFF]) & 0xFFFF;
+}
+frameBuf[ptr++] = (crc16 >> 8) & 0xFF;
+frameBuf[ptr++] = crc16 & 0xFF;
+chunks.push(frameBuf);
+}
+return new Blob(chunks, { type: 'audio/flac' });
+}
+
+async function encodeMp3Blob(audioBuffer, kbps, onProgress) {
+if (typeof lamejs === 'undefined') throw new Error('MP3エンコーダが未読込です');
+const numCh = Math.min(2, audioBuffer.numberOfChannels);
+const sr= audioBuffer.sampleRate;
+const len = audioBuffer.length;
+const targetBitrate = Number(kbps) || 320;
+
+const encoder = new lamejs.Mp3Encoder(numCh, sr, targetBitrate);
+const mp3Data = [];
+
+const floatToInt16 = (floatArr) => {
+const int16 = new Int16Array(floatArr.length);
+for (let i = 0; i < floatArr.length; i++) {
+const s = Math.max(-1, Math.min(1, floatArr[i]));
+int16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+}
+return int16;
+};
+
+const left= floatToInt16(audioBuffer.getChannelData(0));
+const right = (numCh === 2) ? floatToInt16(audioBuffer.getChannelData(1)) : left;
+const blockSize = 1152;
+const blocksPerYield = 200;
+
+for (let i = 0, bCount = 0; i < len; i += blockSize, bCount++) {
+const lChunk = left.subarray(i, i + blockSize);
+const rChunk = right.subarray(i, i + blockSize);
+const buf = (numCh === 2) ? encoder.encodeBuffer(lChunk, rChunk) : encoder.encodeBuffer(lChunk);
+if (buf.length > 0) mp3Data.push(buf);
+
+if (bCount % blocksPerYield === 0) {
+if (onProgress) onProgress(Math.round((i / len) * 100));
+await new Promise(r => setTimeout(r, 0));
+}
+}
+const endBuf = encoder.flush();
+if (endBuf.length > 0) mp3Data.push(endBuf);
+return new Blob(mp3Data, { type: 'audio/mpeg' });
+}
+
+function encodeOggBlob(audioBuffer, kbps) {
+if (typeof OggVorbisEncoder === 'undefined') {
+throw new Error('OGGエンコーダが読み込まれていません');
+}
+const numCh = audioBuffer.numberOfChannels;
+const sr= audioBuffer.sampleRate;
+const quality = Math.max(0.0, Math.min(1.0, (kbps - 64) / 256));
+const encoder = new OggVorbisEncoder(sr, numCh, quality);
+
+const channels = [];
+for (let c = 0; c < numCh; c++) channels.push(audioBuffer.getChannelData(c));
+encoder.encode(channels);
+return encoder.finish('audio/ogg');
+}
+
+async function encodeOpusBlob(audioBuffer, kbps, onProgress) {
+if (typeof AudioEncoder === 'undefined') {
+throw new Error('お使いのブラウザは高速Opusエンコード(WebCodecs)に未対応です');
+}
+
+const numCh = Math.min(2, audioBuffer.numberOfChannels);
+const opusSr = 48000;
+let targetBuffer = audioBuffer;
+if (audioBuffer.sampleRate !== opusSr) {
+const targetLen = Math.ceil(audioBuffer.duration * opusSr);
+const offCtx = new OfflineAudioContext(numCh, targetLen, opusSr);
+const src = offCtx.createBufferSource();
+src.buffer = audioBuffer;
+src.connect(offCtx.destination);
+src.start(0);
+targetBuffer = await offCtx.startRendering();
+}
+
+const packets = [];
+let encoderError = null;
+
+const encoder = new AudioEncoder({
+output: (chunk) => {
+const data = new Uint8Array(chunk.byteLength);
+chunk.copyTo(data);
+packets.push({
+data,
+durationSamples: Math.round((chunk.duration || 20000) * opusSr / 1_000_000)
+});
+},
+error: (err) => {
+encoderError = err;
+}
+});
+
+encoder.configure({
+codec: 'opus',
+sampleRate: opusSr,
+numberOfChannels: numCh,
+bitrate: (Number(kbps) || 128) * 1000
+});
+
+const totalFrames = targetBuffer.length;
+const chunkFrames = 960 * 10;
+const ch0 = targetBuffer.getChannelData(0);
+const ch1 = numCh === 2 ? targetBuffer.getChannelData(1) : ch0;
+
+for (let offset = 0, step = 0; offset < totalFrames; offset += chunkFrames, step++) {
+if (encoderError) throw encoderError;
+const frames = Math.min(chunkFrames, totalFrames - offset);
+const planar = new Float32Array(frames * numCh);
+planar.set(ch0.subarray(offset, offset + frames), 0);
+if (numCh === 2) {
+planar.set(ch1.subarray(offset, offset + frames), frames);
+}
+
+const audioData = new AudioData({
+format: 'f32-planar',
+sampleRate: opusSr,
+numberOfFrames: frames,
+numberOfChannels: numCh,
+timestamp: Math.round((offset / opusSr) * 1_000_000),
+data: planar
+});
+encoder.encode(audioData);
+audioData.close();
+
+if (step % 15 === 0) {
+if (onProgress) onProgress(Math.round((offset / totalFrames) * 100));
+await new Promise(r => setTimeout(r, 0));
+}
+}
+
+await encoder.flush();
+encoder.close();
+if (encoderError) throw encoderError;
+
+const oggCrcTable = new Uint32Array(256);
+for (let i = 0; i < 256; i++) {
+let r = i << 24;
+for (let j = 0; j < 8; j++) {
+r = (r & 0x80000000) ? ((r << 1) ^ 0x04c11db7) : (r << 1);
+}
+oggCrcTable[i] = r >>> 0;
+}
+
+const serial = (Math.random() * 0xFFFFFFFF) >>> 0;
+let pageSeq = 0;
+
+function buildOggPage(headerType, granulePos, packetList) {
+const segTable = [];
+let bodyLen = 0;
+for (const pkt of packetList) {
+let rem = pkt.length;
+while (rem >= 255) {
+segTable.push(255);
+rem -= 255;
+}
+segTable.push(rem);
+bodyLen += pkt.length;
+}
+
+const headerLen = 27 + segTable.length;
+const page = new Uint8Array(headerLen + bodyLen);
+const dv = new DataView(page.buffer);
+
+page.set([0x4F, 0x67, 0x67, 0x53], 0);
+page[4] = 0;
+page[5] = headerType;
+dv.setUint32(6, granulePos >>> 0, true);
+dv.setUint32(10, Math.floor(granulePos / 0x100000000) >>> 0, true);
+dv.setUint32(14, serial, true);
+dv.setUint32(18, pageSeq++, true);
+dv.setUint32(22, 0, true);
+page[26] = segTable.length;
+page.set(segTable, 27);
+
+let ptr = headerLen;
+for (const pkt of packetList) {
+page.set(pkt, ptr);
+ptr += pkt.length;
+}
+
+let crc = 0;
+for (let i = 0; i < page.length; i++) {
+crc = ((crc << 8) ^ oggCrcTable[((crc >>> 24) ^ page[i]) & 0xFF]) >>> 0;
+}
+dv.setUint32(22, crc, true);
+return page;
+}
+
+const oggPages = [];
+
+const opusHead = new Uint8Array(19);
+const headDv = new DataView(opusHead.buffer);
+opusHead.set([0x4F, 0x70, 0x75, 0x73, 0x48, 0x65, 0x61, 0x64], 0);
+opusHead[8] = 1;
+opusHead[9] = numCh;
+headDv.setUint16(10, 312, true);
+headDv.setUint32(12, audioBuffer.sampleRate, true);
+headDv.setInt16(16, 0, true);
+opusHead[18] = 0;
+oggPages.push(buildOggPage(0x02, 0, [opusHead]));
+
+const vendor = new TextEncoder().encode('Noprururu Saturator');
+const opusTags = new Uint8Array(16 + vendor.length);
+const tagDv = new DataView(opusTags.buffer);
+opusTags.set([0x4F, 0x70, 0x75, 0x73, 0x54, 0x61, 0x67, 0x73], 0);
+tagDv.setUint32(8, vendor.length, true);
+opusTags.set(vendor, 12);
+tagDv.setUint32(12 + vendor.length, 0, true);
+oggPages.push(buildOggPage(0x00, 0, [opusTags]));
+
+let granule = 312;
+const batchSize = 25;
+for (let i = 0; i < packets.length; i += batchSize) {
+const slice = packets.slice(i, i + batchSize);
+for (const p of slice) granule += (p.durationSamples || 960);
+const isLast = (i + batchSize >= packets.length);
+oggPages.push(buildOggPage(isLast ? 0x04 : 0x00, granule, slice.map(p => p.data)));
+}
+
+return new Blob(oggPages, { type: 'audio/opus' });
+}
+
+btnDownload.addEventListener('click', async () => {
+if (!sourceAudioBuffer) return;
+
+if (isPlaying) {
+stopPlayback(false);
+}
+
+btnDownload.disabled = true;
+syncExportSettingsAndPreview();
+
+const fmt= state.exportFormat;
+const bitDepth = state.bitDepth;
+const kbps = parseInt(bitrateSelect.value, 10) || 128;
+let targetSr = state.targetSampleRate === 'original'
+? sourceAudioBuffer.sampleRate
+: Number(state.targetSampleRate);
+
+if (fmt === 'mp3' && targetSr > 48000) {
+targetSr = 48000;
+}
+
+const khzTag = Math.round(targetSr / 1000) + 'k';
+const specLabel = (fmt === 'mp3' || fmt === 'ogg' || fmt === 'opus') ? `${kbps}kbps` : `${bitDepth}bit`;
+statusToast.textContent = `${fmt.toUpperCase()} (${specLabel} / ${khzTag}) エンコード中...`;
+await new Promise(r => setTimeout(r, 25));
+
+try {
+const targetLen = Math.ceil(sourceAudioBuffer.duration * targetSr);
+const offlineCtx = new OfflineAudioContext(sourceAudioBuffer.numberOfChannels, targetLen, targetSr);
+
+const srcNode = offlineCtx.createBufferSource();
+srcNode.buffer = sourceAudioBuffer;
+srcNode.connect(offlineCtx.destination);
+srcNode.start(0);
+const resampledBuffer = await offlineCtx.startRendering();
+
+const saturatedBuffer = processBufferWithNoprururuSaturator(resampledBuffer, offlineCtx);
+
+let blob;
+let filename = '';
+
+if (fmt === 'mp3') {
+blob = await encodeMp3Blob(saturatedBuffer, kbps, (pct) => {
+statusToast.textContent = `MP3 (${kbps}kbps) エンコード中... ${pct}%`;
+});
+filename = `${loadedFileName}_saturated_${kbps}kbps_${khzTag}.mp3`;
+} else if (fmt === 'ogg') {
+blob = await Promise.resolve(encodeOggBlob(saturatedBuffer, kbps));
+filename = `${loadedFileName}_saturated_${kbps}kbps_${khzTag}.ogg`;
+} else if (fmt === 'opus') {
+blob = await encodeOpusBlob(saturatedBuffer, kbps, (pct) => {
+statusToast.textContent = `OPUS (${kbps}kbps) エンコード中... ${pct}%`;
+});
+filename = `${loadedFileName}_saturated_${kbps}kbps_${khzTag}.opus`;
+} else if (fmt === 'flac') {
+const flacBit = (bitDepth === 32) ? 24 : bitDepth;
+blob = encodeFlacBlob(saturatedBuffer, flacBit);
+filename = `${loadedFileName}_saturated_${flacBit}bit_${khzTag}.flac`;
+} else {
+blob = encodeWavBlob(saturatedBuffer, bitDepth);
+filename = `${loadedFileName}_saturated_${bitDepth}bit_${khzTag}.wav`;
+}
+
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = filename;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+statusToast.textContent = `書き出し完了: ${filename}`;
+} catch (err) {
+console.error(err);
+statusToast.textContent = `エラー: ${err.message || '書き出しに失敗しました'}`;
+} finally {
+btnDownload.disabled = false;
+}
+});
+
+// =========================================================================
+// 左右 虹色LEDミキサーメーター＋フェーダー描画
+// =========================================================================
+class FaderController {
+constructor(canvasId, readoutId, isLeft, getDbFn, setDbFn) {
+this.canvas = document.getElementById(canvasId);
+this.ctx= this.canvas.getContext('2d');
+this.readout= document.getElementById(readoutId);
+this.isLeft = isLeft;
+this.getDb= getDbFn;
+this.setDb= setDbFn;
+this.smoothedDb = -60.0;
+this.peakHoldDb = -60.0;
+this.peakHoldCnt= 0;
+this.isDragging = false;
+this.lastTapTime= 0;
+
+this.bindEvents();
+this.draw();
+}
+
+updatePeak(peakLin) {
+let db = Math.max(-60.0, Math.min(12.0, gainToDb(peakLin, -60.0)));
+if (db >= this.smoothedDb) this.smoothedDb = db;
+else this.smoothedDb = Math.max(db, this.smoothedDb - 2.2);
+
+if (db >= this.peakHoldDb) {
+this.peakHoldDb = db;
+this.peakHoldCnt = 35;
+} else if (this.peakHoldCnt > 0) {
+this.peakHoldCnt--;
+} else {
+this.peakHoldDb = Math.max(this.smoothedDb, this.peakHoldDb - 1.5);
+}
+}
+
+resetToZero() {
+this.setDb(0.0);
+this.readout.textContent = '0.0 dB';
+this.draw();
+}
+
+updateFromPointerY(clientY) {
+const rect = this.canvas.getBoundingClientRect();
+const scaleY = this.canvas.height / rect.height;
+const y = (clientY - rect.top) * scaleY;
+const topY = 12;
+const botY = this.canvas.height - 12;
+const norm = 1.0 - Math.max(0.0, Math.min(1.0, (y - topY) / (botY - topY)));
+const db = Math.round(((norm * 48.0) - 24.0) * 10) / 10;
+this.setDb(db);
+this.readout.textContent = (db > 0 ? '+' : '') + db.toFixed(1) + ' dB';
+this.draw();
+}
+
+bindEvents() {
+this.canvas.addEventListener('pointerdown', (e) => {
+const now = Date.now();
+if (now - this.lastTapTime < 280) {
+this.resetToZero();
+this.lastTapTime = 0;
+return;
+}
+this.lastTapTime = now;
+
+this.isDragging = true;
+this.canvas.setPointerCapture(e.pointerId);
+this.updateFromPointerY(e.clientY);
+});
+this.canvas.addEventListener('pointermove', (e) => {
+if (this.isDragging) this.updateFromPointerY(e.clientY);
+});
+this.canvas.addEventListener('pointerup', (e) => {
+this.isDragging = false;
+try { this.canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+});
+}
+
+draw() {
+const ctx = this.ctx;
+const w = this.canvas.width;
+const h = this.canvas.height;
+ctx.clearRect(0, 0, w, h);
+
+const dbColW = 30;
+const housingX = this.isLeft ? dbColW + 2 : 2;
+const housingW = w - dbColW - 4;
+const housingY = 2;
+const housingH = h - 4;
+
+ctx.fillStyle = Palette.bgPanel;
+ctx.fillRect(housingX, housingY, housingW, housingH);
+ctx.strokeStyle = Palette.gridLine;
+ctx.lineWidth = 1;
+ctx.strokeRect(housingX + 0.5, housingY + 0.5, housingW - 1, housingH - 1);
+
+const slotX = housingX + 14;
+const slotY = housingY + 10;
+const slotW = housingW - 28;
+const slotH = housingH - 20;
+
+const labels = ['+24', '+12', '0dB', '-12', '-24'];
+ctx.font = 'bold 9.5px sans-serif';
+ctx.textBaseline = 'middle';
+
+for (let i = 0; i < 5; i++) {
+const y = slotY + slotH * (i / 4);
+const isZero = (i === 2);
+
+ctx.fillStyle = isZero ? Palette.gold : 'rgba(237, 239, 242, 0.72)';
+ctx.textAlign = this.isLeft ? 'right' : 'left';
+const tx = this.isLeft ? dbColW - 2 : housingX + housingW + 4;
+ctx.fillText(labels[i], tx, y);
+
+ctx.strokeStyle = isZero ? 'rgba(212, 175, 55, 0.75)' : '#2e3246';
+ctx.beginPath();
+ctx.moveTo(housingX + 3, Math.round(y) + 0.5);
+ctx.lineTo(housingX + housingW - 3, Math.round(y) + 0.5);
+ctx.stroke();
+}
+
+ctx.fillStyle = Palette.bgMain;
+ctx.fillRect(slotX, slotY, slotW, slotH);
+ctx.strokeStyle = '#282c3d';
+ctx.strokeRect(slotX + 0.5, slotY + 0.5, slotW - 1, slotH - 1);
+
+const normLevel = Math.max(0, Math.min(1, (this.smoothedDb + 60) / 66));
+const normPeak= Math.max(0, Math.min(1, (this.peakHoldDb + 60) / 66));
+
+const ledX = slotX + 2;
+const ledY = slotY + 2;
+const ledW = slotW - 4;
+const ledH = slotH - 4;
+const numSegs = 28;
+const gap = 1.5;
+const segH = (ledH - gap * (numSegs - 1)) / numSegs;
+
+for (let s = 0; s < numSegs; s++) {
+const prop = s / (numSegs - 1);
+const sy = ledY + ledH - (s + 1) * segH - s * gap;
+const hue = (1.0 - prop) * 260;
+const isLit = (prop <= normLevel && this.smoothedDb > -59.0);
+ctx.fillStyle = isLit ? `hsla(${hue}, 85%, 56%, 1)` : `hsla(${hue}, 85%, 56%, 0.10)`;
+ctx.fillRect(ledX, sy, ledW, segH);
+}
+
+if (this.peakHoldDb > -58.0) {
+const py = ledY + ledH - normPeak * ledH;
+const pHue = (1.0 - normPeak) * 260;
+ctx.fillStyle = `hsl(${pHue}, 85%, 60%)`;
+ctx.fillRect(ledX, py - 1.5, ledW, 2);
+}
+
+const normPos = (this.getDb() + 24.0) / 48.0;
+const thumbY= slotY + slotH - normPos * slotH;
+const capW= housingW - 6;
+const capH= 14;
+const capX= housingX + 3;
+const capY= thumbY - capH * 0.5;
+
+ctx.fillStyle = 'rgba(13, 14, 21, 0.90)';
+ctx.fillRect(capX, capY, capW, capH);
+ctx.strokeStyle = '#3c4159';
+ctx.strokeRect(capX + 0.5, capY + 0.5, capW - 1, capH - 1);
+
+ctx.fillStyle = this.isLeft ? Palette.lavender : Palette.gold;
+ctx.fillRect(capX + 1, thumbY - 3, capW - 2, 6);
+
+ctx.fillStyle = Palette.textMain;
+ctx.fillRect(capX + 4, thumbY - 0.5, capW - 8, 1);
+}
+}
+
+const inMeterState = new FaderController(
+'inFaderCanvas', 'inGainReadout', true,
+() => state.inGainDb,
+(v) => {
+state.inGainDb = v;
+if (preGainNode && audioCtx) {
+preGainNode.gain.setTargetAtTime(dbToGain(v), audioCtx.currentTime, 0.015);
+}
+}
+);
+
+const outMeterState = new FaderController(
+'outFaderCanvas', 'outGainReadout', false,
+() => state.outGainDb,
+(v) => { state.outGainDb = v; syncHarmonicsWithSensAndOut(); }
+);
+
+const mainCanvas = document.getElementById('mainCanvas');
+const mCtx = mainCanvas.getContext('2d');
+const preSpec= new Float32Array(256);
+const postSpec = new Float32Array(256);
+const fftByteBuf = new Uint8Array(1024);
+const pitchTimeBuf = new Float32Array(2048);
+
+function getPlotBounds() {
+const w = mainCanvas.width;
+const h = mainCanvas.height;
+return { x: 42, y: 25, w: w - 52, h: h - 35 };
+}
+
+function getHarmonicZone() {
+const p = getPlotBounds();
+const hzH = p.h * 0.46;
+return { x: p.x, y: p.y + p.h - hzH, w: p.w, h: hzH };
+}
+
+function updateSpectrumFromAnalyser(analyser, targetArr) {
+if (!analyser || !isPlaying) {
+for (let i = 0; i < targetArr.length; i++) targetArr[i] *= 0.85;
+return;
+}
+analyser.getByteFrequencyData(fftByteBuf);
+const numBins = fftByteBuf.length;
+for (let i = 0; i < targetArr.length; i++) {
+const normX = i / targetArr.length;
+const skewed = 1.0 - Math.exp(Math.log(1.0 - normX) * 0.22);
+const binIdx = Math.max(1, Math.min(numBins - 1, Math.floor(skewed * numBins)));
+const level = fftByteBuf[binIdx] / 255.0;
+targetArr[i] = Math.max(level, targetArr[i] * 0.82);
+}
+}
+
+// ピッチ検出を5フレームに1回（約12fps）に間引きしてCPU負荷を軽減
+let pitchFrameCounter = 0;
+function updateRealtimePitch() {
+if (!postAnalyser || !isPlaying || !audioCtx) {
+state.detectedPitchHz = 0;
+state.detectedNote = '--';
+state.detectedCents = 0;
+return;
+}
+
+pitchFrameCounter++;
+if (pitchFrameCounter < 5) return;
+pitchFrameCounter = 0;
+
+postAnalyser.getFloatTimeDomainData(pitchTimeBuf);
+const hz = detectPitchAutocorrelationFast(pitchTimeBuf, audioCtx.sampleRate);
+if (hz > 0) {
+state.detectedPitchHz = state.detectedPitchHz > 0
+? (state.detectedPitchHz * 0.45 + hz * 0.55)
+: hz;
+const info = freqToNoteInfo(state.detectedPitchHz);
+state.detectedNote = info.note;
+state.detectedCents = info.cents;
+} else {
+state.detectedPitchHz = 0;
+state.detectedNote = '--';
+state.detectedCents = 0;
+}
+}
+
+function drawMainView() {
+const w = mainCanvas.width;
+const h = mainCanvas.height;
+mCtx.clearRect(0, 0, w, h);
+
+mCtx.fillStyle = Palette.bgPanel;
+mCtx.beginPath();
+mCtx.roundRect(0, 0, w, h, 8);
+mCtx.fill();
+mCtx.strokeStyle = Palette.gridLine;
+mCtx.lineWidth = 1.2;
+mCtx.stroke();
+
+const plot = getPlotBounds();
+const zeroDbY = plot.y + plot.h * 0.5;
+
+const dbLabels = ['+24dB', '+12dB', '0dB', '-12dB', '-24dB'];
+mCtx.font = '9.5px sans-serif';
+mCtx.textAlign = 'right';
+mCtx.textBaseline = 'middle';
+
+for (let i = 0; i < 5; i++) {
+const y = plot.y + plot.h * (i / 4);
+mCtx.strokeStyle = (i === 2) ? 'rgba(212, 175, 55, 0.42)' : Palette.gridLine;
+mCtx.beginPath();
+mCtx.moveTo(plot.x, Math.round(y) + 0.5);
+mCtx.lineTo(plot.x + plot.w, Math.round(y) + 0.5);
+mCtx.stroke();
+
+mCtx.fillStyle = (i === 2) ? Palette.gold : 'rgba(237, 239, 242, 0.75)';
+mCtx.fillText(dbLabels[i], plot.x - 5, y);
+}
+
+const freqMarks = [
+{ hz: 50, label: '50' }, { hz: 100, label: '100' }, { hz: 200, label: '200' },
+{ hz: 500, label: '500' }, { hz: 1000, label: '1k' }, { hz: 2000, label: '2k' },
+{ hz: 5000, label: '5k' }, { hz: 10000, label: '10k' }, { hz: 20000, label: '20k' }
+];
+const baseSr = sourceAudioBuffer ? sourceAudioBuffer.sampleRate : 44100;
+const nyquist = baseSr * 0.5;
+mCtx.textAlign = 'center';
+
+for (const m of freqMarks) {
+if (m.hz >= nyquist) continue;
+const skewed = Math.min(0.9999, m.hz / nyquist);
+const normX= 1.0 - Math.pow(1.0 - skewed, 1.0 / 0.22);
+const x = plot.x + normX * plot.w;
+const isMajor = (m.hz === 100 || m.hz === 1000 || m.hz === 10000);
+
+mCtx.strokeStyle = isMajor ? 'rgba(212, 175, 55, 0.28)' : Palette.gridLine;
+mCtx.beginPath();
+mCtx.moveTo(Math.round(x) + 0.5, plot.y);
+mCtx.lineTo(Math.round(x) + 0.5, plot.y + plot.h);
+mCtx.stroke();
+
+mCtx.fillStyle = isMajor ? Palette.gold : 'rgba(237, 239, 242, 0.72)';
+mCtx.fillText(m.label, x, 14);
+}
+
+const renderSpec = (arr, strokeCol, fillCol) => {
+mCtx.beginPath();
+for (let i = 0; i < arr.length; i++) {
+const x = plot.x + (i / (arr.length - 1)) * plot.w;
+const y = plot.y + plot.h - Math.min(1, arr[i]) * plot.h;
+if (i === 0) mCtx.moveTo(x, y);
+else mCtx.lineTo(x, y);
+}
+mCtx.strokeStyle = strokeCol;
+mCtx.lineWidth = 1.4;
+mCtx.stroke();
+
+mCtx.lineTo(plot.x + plot.w, plot.y + plot.h);
+mCtx.lineTo(plot.x, plot.y + plot.h);
+mCtx.closePath();
+mCtx.fillStyle = fillCol;
+mCtx.fill();
+};
+
+renderSpec(preSpec,Palette.lavender, 'rgba(177, 156, 217, 0.16)');
+renderSpec(postSpec, Palette.gold, 'rgba(212, 175, 55, 0.16)');
+
+const harmZone = getHarmonicZone();
+mCtx.fillStyle = 'rgba(13, 14, 21, 0.28)';
+mCtx.beginPath();
+mCtx.roundRect(harmZone.x, harmZone.y, harmZone.w, harmZone.h, 5);
+mCtx.fill();
+
+const numHarm = 11;
+const colW = harmZone.w / numHarm;
+const harmCenterX = new Float32Array(13);
+
+for (let i = 0; i < numHarm; i++) {
+const hIdx = i + 2;
+const dbVal = state.harmonics[hIdx];
+const bx = harmZone.x + i * colW + 3.5;
+const by = harmZone.y + 2;
+const bw = colW - 7;
+const bh = harmZone.h - 18;
+const midY = by + bh * 0.5;
+
+harmCenterX[hIdx] = bx + bw * 0.5;
+
+mCtx.fillStyle = 'rgba(13, 14, 21, 0.36)';
+mCtx.beginPath();
+mCtx.roundRect(bx, by, bw, bh, 2.5);
+mCtx.fill();
+
+mCtx.strokeStyle = 'rgba(237, 239, 242, 0.25)';
+mCtx.beginPath();
+mCtx.moveTo(bx + 1, Math.round(midY) + 0.5);
+mCtx.lineTo(bx + bw - 1, Math.round(midY) + 0.5);
+mCtx.stroke();
+
+mCtx.strokeStyle = 'rgba(34, 37, 52, 0.65)';
+mCtx.lineWidth = 0.8;
+mCtx.strokeRect(bx, by, bw, bh);
+
+const normSigned = Math.max(-1, Math.min(1, dbVal / 24.0));
+const targetY = midY - normSigned * (bh * 0.5);
+const isAct = (state.activeHarmonic === hIdx) || (state.syncGlowFrames > 0);
+
+mCtx.fillStyle = isAct ? 'rgba(212, 175, 55, 0.60)' : 'rgba(177, 156, 217, 0.42)';
+mCtx.fillRect(bx, Math.min(midY, targetY), bw, Math.abs(targetY - midY));
+
+mCtx.fillStyle = 'rgba(237, 239, 242, 0.90)';
+mCtx.fillRect(bx, targetY - 1, bw, 2);
+
+mCtx.fillStyle = 'rgba(237, 239, 242, 0.85)';
+mCtx.font = '9.5px sans-serif';
+mCtx.textAlign = 'center';
+mCtx.fillText(String(hIdx), harmCenterX[hIdx], by + bh + 9);
+
+if (Math.abs(dbVal) >= 0.5 || state.activeHarmonic === hIdx) {
+mCtx.fillStyle = Palette.textMain;
+mCtx.font = '8.5px sans-serif';
+const txt = (dbVal > 0 ? '+' : '') + Math.round(dbVal);
+mCtx.fillText(txt, harmCenterX[hIdx], by + 7);
+}
+}
+
+let sumXY = 0, sumXX = 0;
+for (let hIdx = 2; hIdx <= 12; hIdx++) {
+const pos = (hIdx - 7) / 5.0;
+sumXY += pos * (state.harmonics[hIdx] - state.outGainDb);
+sumXX += pos * pos;
+}
+const derivedSlopeDb = sumXX > 0 ? (sumXY / sumXX) : 0;
+
+mCtx.beginPath();
+const pts = 160;
+const maxSwingY = plot.h * 0.5;
+const seventhX = harmCenterX[7];
+
+for (let i = 0; i <= pts; i++) {
+const normX = i / pts;
+const px = plot.x + normX * plot.w;
+const relPos = Math.max(-1, Math.min(1, (px - seventhX) / (plot.w * 0.5)));
+const absP = Math.abs(relPos);
+const sgnP = relPos >= 0 ? 1 : -1;
+
+let shapedPos = relPos;
+if (state.curveType === 1) shapedPos = sgnP * Math.pow(absP, 1.75);
+else if (state.curveType === 2) shapedPos = sgnP * Math.pow(absP, 0.55);
+
+const baseCurveDb = (derivedSlopeDb / 24.0) * shapedPos * 24.0;
+let residualDb = 0;
+
+if (px <= harmCenterX[2]) {
+residualDb = (state.harmonics[2] - state.outGainDb) - (-derivedSlopeDb);
+} else if (px >= harmCenterX[12]) {
+residualDb = (state.harmonics[12] - state.outGainDb) - derivedSlopeDb;
+} else {
+for (let hIdx = 2; hIdx < 12; hIdx++) {
+if (px >= harmCenterX[hIdx] && px <= harmCenterX[hIdx + 1]) {
+const frac = (px - harmCenterX[hIdx]) / (harmCenterX[hIdx + 1] - harmCenterX[hIdx]);
+const smooth = 0.5 * (1.0 - Math.cos(frac * Math.PI));
+const resA = (state.harmonics[hIdx] - state.outGainDb) - derivedSlopeDb * ((hIdx - 7) / 5.0);
+const resB = (state.harmonics[hIdx + 1] - state.outGainDb) - derivedSlopeDb * ((hIdx + 1 - 7) / 5.0);
+residualDb = resA + (resB - resA) * smooth;
+break;
+}
+}
+}
+
+const totalDb = Math.max(-24, Math.min(24, state.outGainDb + baseCurveDb + residualDb));
+const py = Math.max(plot.y, Math.min(plot.y + plot.h, zeroDbY - (totalDb / 24.0) * maxSwingY));
+
+if (i === 0) mCtx.moveTo(px, py);
+else mCtx.lineTo(px, py);
+}
+mCtx.strokeStyle = Palette.gold;
+mCtx.lineWidth = 2.1;
+mCtx.stroke();
+
+// 左上: リアルタイムピッチ表示
+mCtx.font = 'bold 9.5px sans-serif';
+mCtx.textAlign = 'left';
+mCtx.textBaseline = 'middle';
+const pitchLabel = state.detectedPitchHz > 0
+? `PITCH: ${state.detectedPitchHz.toFixed(1)} Hz (${state.detectedNote})`
+: 'PITCH: -- Hz';
+mCtx.fillStyle = state.detectedPitchHz > 0 ? Palette.gold : 'rgba(237, 239, 242, 0.55)';
+mCtx.fillText(pitchLabel, plot.x + 6, plot.y + 10);
+
+// 右上: PRE FFT と POST / CURVE を常に同一の固定間隔 (20px) で配置
+mCtx.font = 'bold 9px sans-serif';
+mCtx.textAlign = 'right';
+const rightEdgeX = plot.x + plot.w - 4;
+const postLabel = 'POST / CURVE';
+const preLabel= 'PRE FFT';
+const postWidth = mCtx.measureText(postLabel).width;
+const fixedGap= 8;
+
+mCtx.fillStyle = Palette.gold;
+mCtx.fillText(postLabel, rightEdgeX, plot.y + 10);
+
+mCtx.fillStyle = Palette.lavender;
+mCtx.fillText(preLabel, rightEdgeX - postWidth - fixedGap, plot.y + 10);
+
+if (state.isMouseOverPlot && state.activeHarmonic === -1) {
+const hx = state.hoverPos.x;
+const hy = state.hoverPos.y;
+if (hx >= plot.x && hx <= plot.x + plot.w && hy >= plot.y && hy <= harmZone.y) {
+const normX = Math.min(0.9999, Math.max(0, (hx - plot.x) / plot.w));
+const normY = Math.min(1, Math.max(0, 1.0 - (hy - plot.y) / plot.h));
+const skewed = 1.0 - Math.exp(Math.log(1.0 - normX) * 0.22);
+const freqHz = skewed * nyquist;
+const freqStr = freqHz >= 1000 ? (freqHz / 1000).toFixed(2) + ' kHz' : Math.round(freqHz) + ' Hz';
+const dbVal = -24.0 + normY * 48.0;
+const dbStr = (dbVal > 0.05 ? '+' : '') + dbVal.toFixed(1) + ' dB';
+
+mCtx.strokeStyle = 'rgba(237, 239, 242, 0.35)';
+mCtx.lineWidth = 1;
+mCtx.beginPath();
+mCtx.moveTo(hx, plot.y); mCtx.lineTo(hx, harmZone.y);
+mCtx.moveTo(plot.x, hy); mCtx.lineTo(plot.x + plot.w, hy);
+mCtx.stroke();
+
+mCtx.fillStyle = Palette.gold;
+mCtx.beginPath();
+mCtx.arc(hx, hy, 3, 0, Math.PI * 2);
+mCtx.fill();
+
+const tipW = 118, tipH = 22;
+let tipX = hx + 10;
+let tipY = hy - tipH - 6;
+if (tipX + tipW > plot.x + plot.w - 4) tipX = hx - tipW - 10;
+if (tipY < plot.y + 4) tipY = hy + 10;
+
+mCtx.fillStyle = 'rgba(13, 14, 21, 0.94)';
+mCtx.beginPath();
+mCtx.roundRect(tipX, tipY, tipW, tipH, 4);
+mCtx.fill();
+mCtx.strokeStyle = Palette.gold;
+mCtx.stroke();
+
+mCtx.fillStyle = Palette.textMain;
+mCtx.font = 'bold 10.5px sans-serif';
+mCtx.textAlign = 'center';
+mCtx.fillText(`${freqStr}|${dbStr}`, tipX + tipW * 0.5, tipY + tipH * 0.5);
+}
+}
+}
+
+let lastHarmTapTime = 0;
+function updateHarmonicFromPointer(clientX, clientY) {
+const rect = mainCanvas.getBoundingClientRect();
+const scaleX = mainCanvas.width / rect.width;
+const scaleY = mainCanvas.height / rect.height;
+const x = (clientX - rect.left) * scaleX;
+const y = (clientY - rect.top) * scaleY;
+
+const hz = getHarmonicZone();
+if (state.activeHarmonic === -1) {
+if (x < hz.x || x > hz.x + hz.w || y < hz.y || y > hz.y + hz.h) return;
+const colW = hz.w / 11;
+const idx = Math.max(0, Math.min(10, Math.floor((x - hz.x) / colW)));
+state.activeHarmonic = idx + 2;
+}
+
+if (state.activeHarmonic >= 2 && state.activeHarmonic <= 12) {
+const topY = hz.y + 2;
+const botY = hz.y + hz.h - 16;
+const norm = 1.0 - Math.max(0, Math.min(1, (y - topY) / (botY - topY)));
+state.harmonics[state.activeHarmonic] = Math.round(((norm * 48.0) - 24.0) * 10) / 10;
+drawMainView();
+}
+}
+
+mainCanvas.addEventListener('pointerdown', (e) => {
+const rect = mainCanvas.getBoundingClientRect();
+const x = (e.clientX - rect.left) * (mainCanvas.width / rect.width);
+const y = (e.clientY - rect.top) * (mainCanvas.height / rect.height);
+const hz = getHarmonicZone();
+
+const now = Date.now();
+if (now - lastHarmTapTime < 280 && x >= hz.x && x <= hz.x + hz.w && y >= hz.y && y <= hz.y + hz.h) {
+const colW = hz.w / 11;
+const hIdx = Math.max(0, Math.min(10, Math.floor((x - hz.x) / colW))) + 2;
+state.harmonics[hIdx] = 0.0;
+drawMainView();
+lastHarmTapTime = 0;
+return;
+}
+lastHarmTapTime = now;
+
+mainCanvas.setPointerCapture(e.pointerId);
+updateHarmonicFromPointer(e.clientX, e.clientY);
+});
+
+mainCanvas.addEventListener('pointermove', (e) => {
+const rect = mainCanvas.getBoundingClientRect();
+state.hoverPos.x = (e.clientX - rect.left) * (mainCanvas.width / rect.width);
+state.hoverPos.y = (e.clientY - rect.top) * (mainCanvas.height / rect.height);
+state.isMouseOverPlot = (e.pointerType === 'mouse');
+
+if (state.activeHarmonic !== -1) {
+updateHarmonicFromPointer(e.clientX, e.clientY);
+} else {
+drawMainView();
+}
+});
+
+mainCanvas.addEventListener('pointerup', (e) => {
+state.activeHarmonic = -1;
+try { mainCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+drawMainView();
+});
+
+mainCanvas.addEventListener('pointerleave', () => {
+state.isMouseOverPlot = false;
+drawMainView();
+});
+
+const curveSelect = document.getElementById('curveSelect');
+const sensSlider= document.getElementById('sensSlider');
+const sensReadout = document.getElementById('sensReadout');
+
+curveSelect.addEventListener('change', () => {
+state.curveType = Number(curveSelect.value);
+syncHarmonicsWithSensAndOut();
+});
+
+sensSlider.addEventListener('input', () => {
+state.sens = Number(sensSlider.value);
+sensReadout.textContent = String(state.sens);
+syncHarmonicsWithSensAndOut();
+});
+
+sensSlider.addEventListener('dblclick', () => {
+state.sens = 64;
+sensSlider.value = '64';
+sensReadout.textContent = '64';
+syncHarmonicsWithSensAndOut();
+});
+
+function animationLoop() {
+if (state.syncGlowFrames > 0) state.syncGlowFrames--;
+
+if (isPlaying && sourceAudioBuffer) {
+const ratio = Math.min(1, pauseOffset / sourceAudioBuffer.duration);
+seekBar.value = Math.round(ratio * 1000);
+timeCurrent.textContent = formatTime(pauseOffset);
+} else {
+inMeterState.updatePeak(0);
+outMeterState.updatePeak(0);
+}
+
+updateSpectrumFromAnalyser(preAnalyser, preSpec);
+updateSpectrumFromAnalyser(postAnalyser, postSpec);
+updateRealtimePitch();
+
+inMeterState.draw();
+outMeterState.draw();
+drawMainView();
+
+requestAnimationFrame(animationLoop);
+}
+
+syncExportSettingsAndPreview();
+requestAnimationFrame(animationLoop);
 })();
 </script>
 </body>

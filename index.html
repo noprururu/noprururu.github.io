@@ -90,7 +90,7 @@ padding: 0 16px;
 width: 180px;
 height: 40px;
 /* 彩度を落とした暗めのグリーン */
-background-color: #2F3D35;
+background-color: #284C38;
 color: #EDEFF2;
 border: 1px solid #1A1A1A;
 border-radius: 8px;
@@ -106,7 +106,7 @@ transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ea
 .nav-btn:hover,
 .nav-btn.active {
 /* 選択中・ホバー時は彩度を落とした黄緑色 */
-background-color: #5A6B4E;
+background-color: #9DB28D;
 border-color: #1A1A1A;
 color: #f4f7f0;
 box-shadow: 0 0 12px rgba(107, 142, 78, 0.4);
@@ -174,7 +174,7 @@ text-decoration: underline;
 
 .item-note {
 font-size: 12px;
-color: #b8bec9;
+color: #9DB28D;
 margin-top: 6px;
 line-height: 1.4;
 
@@ -326,12 +326,13 @@ let langn = detectLangIndex();
 <nav class="nav-buttons" aria-label="コンテンツ切り替え">
 <button type="button" class="nav-btn active" data-category="new" onmouseenter="filterCategory('new')" onclick="filterCategory('new')">New</button>
 <button type="button" class="nav-btn" data-category="game" onmouseenter="filterCategory('game')" onclick="filterCategory('game')">Game</button>
+<button type="button" class="nav-btn" data-category="tools" onmouseenter="filterCategory('tools')" onclick="filterCategory('tools')">Tools</button>
 <button type="button" class="nav-btn" data-category="else" onmouseenter="filterCategory('else')" onclick="filterCategory('else')">Else</button>
 </nav>
 
 <!-- コンテンツ一覧 -->
 <main class="items-container">
-<!-- 冥鳴ひまり VS サキュバス (New / Game) -->
+<!-- 冥鳴ひまり VS サキュバス (Game) -->
 <div class="item-card" data-categories="new game">
 <a href="https://noprururu.itch.io/himarimeimeivssuccubus/">
 <img src="image/himarivsicon.png" alt="冥鳴ひまり VS サキュバス">
@@ -339,15 +340,43 @@ let langn = detectLangIndex();
 <a href="https://noprururu.itch.io/himarimeimeivssuccubus/" id="himari">冥鳴ひまり VS サキュバス シューティングゲーム</a>
 </div>
 
-<!-- Saturator (New / Else) -->
-<div class="item-card" data-categories="new else">
+<!-- X 15分タイマー (Tools) -->
+<div class="item-card" data-categories="new tools">
+<a href="tools/x15mins/">
+<img src="image/x15mins.png" alt="X 15分 タイマー">
+</a>
+<a href="tools/x15mins/" id="x15mins">X 15分 タイマー</a>
+<div class="item-note">Web API</div>
+</div>
+
+<!-- Easy Focus Timer (Tools) -->
+<div class="item-card" data-categories="new tools">
+<a href="tools/easyfocustimer/">
+<img src="image/easyfocustimer.png" alt="簡単 / 集中 タイマー">
+</a>
+<a href="tools/easyfocustimer/" id="easyfocustimer">簡単 / 集中 タイマー</a>
+<div class="item-note">Web API</div>
+</div>
+
+<!-- Basic Reverb (Tools) -->
+<div class="item-card" data-categories="new tools">
+<a href="app/musicplugin/basicreverb/">
+<img src="image/basicreverb.png" alt="Basic Reverb">
+</a>
+<a href="app/musicplugin/basicreverb/" id="basicreverb">Basic Reverb</a>
+<div class="item-note">Web API</div>
+</div>
+
+<!-- Saturator (Tools) -->
+<div class="item-card hidden" data-categories="tools">
 <a href="app/musicplugin/saturator/">
 <img src="image/saturator.png" alt="Saturator">
 </a>
-<a href="app/musicplugin/saturator/" id="Saturator">Saturator</a>
+<a href="app/musicplugin/saturator/" id="saturator">Saturator</a>
+<div class="item-note">Web API</div>
 </div>
 
-<!-- 開発ログ (New / Else) -->
+<!-- 開発ログ (Else) -->
 <div class="item-card" data-categories="new else">
 <a href="devlog/">
 <img src="image/devlog.png" alt="開発ログ">
@@ -355,16 +384,7 @@ let langn = detectLangIndex();
 <a href="devlog/" id="devlog">開発ログ</a>
 </div>
 
-<!-- ゆる～く 減煙は禁煙 (Else) -->
-<div class="item-card hidden" data-categories="else">
-<a href="app/yurukugenenhakinnen/">
-<img src="app/yurukugenenhakinnen/image/yurukugenenicon.png" alt="ゆる～く減煙は禁煙">
-</a>
-<a href="app/yurukugenenhakinnen/" id="genen">ゆる～く減煙は禁煙</a>
-<div class="item-note">Web API</div>
-</div>
-
-<!-- OLD Site by FC2 (New / Else) -->
+<!-- OLD Site by FC2 (Else) -->
 <div class="item-card hidden" data-categories="else">
 <a href="https://ateliernop.web.fc2.com">
 <img src="image/oldsiteicon.png" alt="OLD Site by FC2">
@@ -373,21 +393,40 @@ let langn = detectLangIndex();
 <div id="oldsite" class="item-note">※見れない国もございます。ご不便おかけします。</div>
 </div>
 
-<!-- X (New / Else) -->
-<div class="item-card" data-categories="new else">
+<!-- X (Else) -->
+<div class="item-card hidden" data-categories="else">
 <a href="https://x.com/Noprururu">
 <img src="image/xicon.png" alt="X">
 </a>
 <a href="https://x.com/Noprururu">X</a>
 </div>
 
-<!-- Youtube (New / Else) -->
-<div class="item-card" data-categories="new else">
+<!-- YOUTUBE (Else) -->
+<div class="item-card hidden" data-categories="else">
 <a href="https://www.youtube.com/@Noprururu">
-<img src="image/youtubeicon.png" alt="Youtube">
+<img src="image/youtubeicon.png" alt="YOUTUBE">
 </a>
-<a href="https://www.youtube.com/@Noprururu">Youtube</a>
+<a href="https://www.youtube.com/@Noprururu">YOUTUBE</a>
 </div>
+
+<!-- Genen2 (Else) -->
+<div class="item-card hidden" data-categories="else">
+<a href="tools/genen2/">
+<img src="image/genen2.png" alt="減煙 2">
+</a>
+<a href="tools/genen2/" id="genen2">減煙 2</a>
+<div class="item-note">Web API</div>
+</div>
+
+<!-- ゆる～く 減煙は禁煙 (Else) -->
+<div class="item-card hidden" data-categories="else">
+<a href="app/yurukugenenhakinnen/">
+<img src="image/yurukugenenicon.png" alt="ゆる～く減煙は禁煙">
+</a>
+<a href="app/yurukugenenhakinnen/" id="genen">ゆる～く減煙は禁煙</a>
+<div class="item-note">Web API</div>
+</div>
+
 </main>
 
 <!-- 著作権テキスト -->
@@ -421,6 +460,11 @@ if (typeof configtext === "undefined" || !configtext[index]) return;
 const data = configtext[index];
 if (data.title) document.getElementById("title").textContent = data.title;
 if (data.subtitle) document.getElementById("subtitle").innerText = data.subtitle;
+if (data.easyfocustimer) document.getElementById("easyfocustimer").innerText = data.easyfocustimer;
+if (data.x15mins) document.getElementById("x15mins").innerText = data.x15mins;
+if (data.basicreverb) document.getElementById("basicreverb").innerText = data.basicreverb;
+if (data.saturator) document.getElementById("saturator").innerText = data.saturator;
+if (data.genen2) document.getElementById("genen2").innerText = data.genen2;
 if (data.genen) document.getElementById("genen").innerText = data.genen;
 if (data.himari) document.getElementById("himari").innerText = data.himari;
 if (data.devlog) document.getElementById("devlog").innerText = data.devlog;

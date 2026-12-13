@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noprururu Basic Reverb</title>
+<style>
+:root {
+--bg-main: #161824;
+--bg-panel: #1E2130;
+--bg-card: #191B28;
+--border-color: #2B2F44;
+--text-main: #EDEFF2;
+--text-muted: #8C92A4;
+--color-lavender: #B19CD9;
+--color-gold: #D4AF37;
+--color-gold-dim: rgba(212, 175, 55, 0.18);
+--color-lavender-dim: rgba(177, 156, 217, 0.18);
+
+}
+
+* {
+box-sizing: border-box;
+user-select: none;
+
+}
+
+body {
+margin: 0;
+padding: 20px;
+background-color: var(--bg-main);
+color: var(--text-main);
+font-family: "Segoe UI", "Meiryo", system-ui, -apple-system, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+
+}
+
+.app-container {
+width: 100%;
+max-width: 960px;
+background-color: var(--bg-panel);
+border: 1px solid var(--border-color);
+border-radius: 12px;
+padding: 20px 24px 16px;
+box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+position: relative;
+
+}
+
+.app-container.drag-over {
+outline: 2px dashed var(--color-gold);
+outline-offset: -4px;
+
+}
+
+/* Header */
+.header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-bottom: 16px;
+border-bottom: 1px solid var(--border-color);
+flex-wrap: wrap;
+gap: 12px;
+
+}
+
+.title {
+margin: 0;
+font-size: 1.35rem;
+font-weight: 700;
+letter-spacing: 0.04em;
+color: var(--color-gold);
+
+}
+
+.mode-group {
+display: flex;
+gap: 8px;
+background: var(--bg-card);
+padding: 4px;
+border-radius: 8px;
+border: 1px solid var(--border-color);
+
+}
+
+.mode-btn {
+background: transparent;
+border: 1px solid transparent;
+color: var(--text-muted);
+padding: 7px 16px;
+border-radius: 6px;
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.06em;
+cursor: pointer;
+transition: all 0.15s ease;
+}
+
+.mode-btn:hover {
+color: var(--text-main);
+
+}
+
+.mode-btn.active {
+background: var(--color-gold-dim);
+border-color: var(--color-gold);
+color: var(--color-gold);
+
+}
+
+/* Transport & Export Bar */
+.transport-panel {
+margin-top: 16px;
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: 8px;
+padding: 12px 16px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+
+}
+
+.transport-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+flex-wrap: wrap;
+
+}
+
+.file-controls {
+display: flex;
+align-items: center;
+gap: 10px;
+flex: 1;
+min-width: 220px;
+
+}
+
+.btn {
+background: var(--bg-panel);
+border: 1px solid var(--border-color);
+color: var(--text-main);
+padding: 6px 14px;
+border-radius: 6px;
+font-size: 0.82rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.15s ease;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+white-space: nowrap;
+
+}
+
+.btn:hover:not(:disabled) {
+border-color: var(--color-lavender);
+color: var(--color-lavender);
+
+}
+
+.btn:disabled {
+opacity: 0.45;
+cursor: not-allowed;
+
+}
+
+.btn-gold {
+border-color: var(--color-gold);
+color: var(--color-gold);
+background: var(--color-gold-dim);
+
+}
+
+.btn-gold:hover:not(:disabled) {
+background: var(--color-gold);
+color: var(--bg-main);
+
+}
+
+.btn.active-toggle {
+border-color: var(--color-lavender);
+background: var(--color-lavender-dim);
+color: var(--color-lavender);
+
+}
+
+.file-name {
+font-size: 0.82rem;
+color: var(--text-muted);
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+max-width: 340px;
+
+}
+
+.playback-controls {
+display: flex;
+align-items: center;
+gap: 8px;
+
+}
+
+.seek-row {
+display: flex;
+align-items: center;
+gap: 12px;
+
+}
+
+input[type="range"].seek-bar {
+flex: 1;
+accent-color: var(--color-lavender);
+height: 5px;
+background: var(--border-color);
+border-radius: 4px;
+cursor: pointer;
+
+}
+
+.time-display {
+font-size: 0.78rem;
+font-variant-numeric: tabular-nums;
+color: var(--text-muted);
+min-width: 88px;
+text-align: right;
+
+}
+
+.export-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding-top: 8px;
+border-top: 1px solid var(--border-color);
+gap: 10px;
+flex-wrap: wrap;
+
+}
+
+.supported-hint {
+font-size: 0.74rem;
+color: var(--text-muted);
+
+}
+
+.export-controls {
+display: flex;
+align-items: center;
+gap: 8px;
+flex-wrap: wrap;
+
+}
+
+.select-group {
+display: flex;
+align-items: center;
+gap: 5px;
+font-size: 0.76rem;
+color: var(--text-muted);
+
+}
+
+select {
+background: var(--bg-panel);
+border: 1px solid var(--border-color);
+color: var(--text-main);
+padding: 5px 8px;
+border-radius: 5px;
+font-size: 0.78rem;
+outline: none;
+cursor: pointer;
+
+}
+
+select:focus {
+border-color: var(--color-gold);
+
+}
+
+/* Visualizer */
+.visualizer-wrapper {
+margin-top: 16px;
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: 8px;
+position: relative;
+height: 170px;
+overflow: hidden;
+
+}
+
+canvas#visualizer {
+width: 100%;
+height: 100%;
+display: block;
+
+}
+
+.gate-badge {
+position: absolute;
+top: 12px;
+right: 14px;
+padding: 4px 10px;
+border-radius: 4px;
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.06em;
+background: rgba(22, 24, 36, 0.85);
+border: 1px solid var(--border-color);
+color: var(--text-muted);
+display: none;
+align-items: center;
+gap: 6px;
+
+}
+
+.gate-badge.visible {
+display: inline-flex;
+
+}
+
+.gate-led {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: #484E66;
+transition: background 0.06s ease, box-shadow 0.06s ease;
+
+}
+
+.gate-badge.open {
+border-color: var(--color-gold);
+color: var(--color-gold);
+
+}
+
+.gate-badge.open .gate-led {
+background: var(--color-gold);
+box-shadow: 0 0 8px var(--color-gold);
+
+}
+
+/* Knobs Panel */
+.knobs-panel {
+margin-top: 16px;
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: 8px;
+padding: 18px 16px;
+display: flex;
+flex-direction: column;
+gap: 18px;
+
+}
+
+.knob-row {
+display: grid;
+gap: 10px;
+
+}
+
+.knob-row-top {
+grid-template-columns: repeat(5, 1fr);
+
+}
+
+.knob-row-bottom {
+grid-template-columns: repeat(6, 1fr);
+padding-top: 14px;
+border-top: 1px solid var(--border-color);
+
+}
+
+.knob-unit {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 6px;
+transition: opacity 0.2s ease;
+
+}
+
+.knob-unit.disabled {
+opacity: 0.28;
+pointer-events: none;
+
+}
+
+.knob-label {
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.06em;
+color: var(--text-main);
+text-align: center;
+
+}
+
+.knob-canvas {
+width: 58px;
+height: 58px;
+cursor: ns-resize;
+
+}
+
+.knob-value {
+font-size: 0.76rem;
+font-variant-numeric: tabular-nums;
+color: var(--text-muted);
+background: var(--bg-panel);
+padding: 2px 8px;
+border-radius: 4px;
+border: 1px solid var(--border-color);
+min-width: 64px;
+text-align: center;
+
+}
+
+/* Status & Footer */
+.footer {
+margin-top: 12px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-size: 0.75rem;
+color: var(--text-muted);
+
+}
+
+.status-text {
+color: var(--color-lavender);
+
+}
+
+.copyright {
+color: var(--text-muted);
+letter-spacing: 0.03em;
+
+}
+
+@media (max-width: 720px) {
+.knob-row-top { grid-template-columns: repeat(3, 1fr); }
+.knob-row-bottom { grid-template-columns: repeat(3, 1fr); }
+
+}
+
+</style>
+
+<!-- PC -->
+<link rel="icon" href="favicon.ico">
+
+<!-- Smart Phone -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+</head>
+<body>
+
+<div class="app-container" id="dropZone">
+<!-- Header -->
+<header class="header">
+<h1 class="title">Noprururu Basic Reverb</h1>
+<div class="mode-group" id="modeGroup">
+<button class="mode-btn active" data-mode="0">TRUEVERB</button>
+<button class="mode-btn" data-mode="1">RVERB</button>
+<button class="mode-btn" data-mode="2">GATED</button>
+</div>
+</header>
+
+<!-- Transport & Export -->
+<section class="transport-panel">
+<div class="transport-row">
+<div class="file-controls">
+<input type="file" id="fileInput" accept=".wav,.mp3,.aac,.m4a,.ogg,.opus,.flac,.mp4,audio/*,video/mp4" hidden>
+<button class="btn" id="btnSelectFile">ファイル選択 / ドロップ</button>
+<span class="file-name" id="fileName">音声ファイルをドロップまたは選択してください</span>
+</div>
+<div class="playback-controls">
+<button class="btn btn-gold" id="btnPlayPause" disabled>▶ 再生</button>
+<button class="btn active-toggle" id="btnLoop">↻ ループ</button>
+</div>
+</div>
+
+<div class="seek-row">
+<input type="range" class="seek-bar" id="seekBar" min="0" max="1000" value="0" disabled>
+<span class="time-display" id="timeDisplay">00:00 / 00:00</span>
+</div>
+
+<div class="export-row">
+<span class="supported-hint">入力対応: WAV, MP3, AAC, OGG, FLAC, MP4 (MP3/AAC/Opus)</span>
+<div class="export-controls">
+<label class="select-group">形式:
+<select id="exportFormat">
+<option value="wav" selected>WAV</option>
+<option value="mp3">MP3</option>
+<option value="opus">OPUS</option>
+<option value="flac">FLAC</option>
+<option value="ogg">OGG</option>
+<option value="aac">AAC</option>
+</select>
+</label>
+<label class="select-group">音質:
+<select id="exportQuality"></select>
+</label>
+<label class="select-group">レート:
+<select id="exportSampleRate">
+<option value="original" selected>Original</option>
+<option value="44100">44.1 kHz</option>
+<option value="48000">48 kHz</option>
+<option value="88200">88.2 kHz</option>
+<option value="96000">96 kHz</option>
+</select>
+</label>
+<button class="btn btn-gold" id="btnExport" disabled>↓ 保存</button>
+</div>
+</div>
+</section>
+
+<!-- Spatial Visualizer -->
+<section class="visualizer-wrapper">
+<canvas id="visualizer"></canvas>
+<div class="gate-badge" id="gateBadge">
+<span class="gate-led"></span>
+<span id="gateText">GATE CLOSED</span>
+</div>
+</section>
+
+<!-- Rotary Knobs -->
+<section class="knobs-panel">
+<div class="knob-row knob-row-top" id="knobRowTop"></div>
+<div class="knob-row knob-row-bottom" id="knobRowBottom"></div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+<span class="status-text" id="statusText">Ready</span>
+<span class="copyright">(c) 2026 Noprururu</span>
+</footer>
+</div>
+
+<script>
+// ============================================================================
+// 1. Parameter Definitions & State
+// ============================================================================
+const PARAMS = [
+{ id: 'roomSize',label: 'ROOM SIZE',row: 'top',color: '#B19CD9', min: 0, max: 100, step: 1, def: 50,unit: '%'},
+{ id: 'decay', label: 'DECAY',row: 'top',color: '#B19CD9', min: 0.1, max: 10,step: 0.1, def: 1.8, unit: 's'},
+{ id: 'preDelay',label: 'PRE-DELAY',row: 'top',color: '#B19CD9', min: 0, max: 200, step: 1, def: 20,unit: 'ms' },
+{ id: 'damping', label: 'DAMPING',row: 'top',color: '#B19CD9', min: 0, max: 100, step: 1, def: 40,unit: '%'},
+{ id: 'mix', label: 'MIX',row: 'top',color: '#B19CD9', min: 0, max: 100, step: 1, def: 35,unit: '%'},
+
+{ id: 'erLevel', label: 'ER LEVEL', row: 'bottom', color: '#D4AF37', min: 0, max: 100, step: 1, def: 50,unit: '%'},
+{ id: 'tailLevel', label: 'TAIL LEVEL', row: 'bottom', color: '#D4AF37', min: 0, max: 100, step: 1, def: 70,unit: '%'},
+{ id: 'distance',label: 'DISTANCE', row: 'bottom', color: '#D4AF37', min: 0, max: 100, step: 1, def: 30,unit: '%',modes: [0] },
+{ id: 'threshold', label: 'THRESHOLD',row: 'bottom', color: '#D4AF37', min: -60, max: 0, step: 1, def: -24, unit: 'dB', modes: [2] },
+{ id: 'hold',label: 'HOLD', row: 'bottom', color: '#D4AF37', min: 10,max: 500, step: 5, def: 120, unit: 'ms', modes: [2] },
+{ id: 'release', label: 'RELEASE',row: 'bottom', color: '#D4AF37', min: 10,max: 500, step: 5, def: 80,unit: 'ms', modes: [2] }
+
+];
+
+const state = {
+mode: 0, // 0: TRUEVERB, 1: RVERB, 2: GATED
+values: {},
+gateOpen: false,
+gateHoldUntil: 0,
+audioCtx: null,
+reverbGraph: null,
+audioBuffer: null,
+fileName: '',
+isPlaying: false,
+isLooping: true,
+sourceNode: null,
+startTime: 0,
+pauseOffset: 0
+
+};
+
+PARAMS.forEach(p => { state.values[p.id] = p.def; });
+
+// ============================================================================
+// 2. Stable Web Audio Reverb Graph (Unconditionally Stable Gain Staging)
+// ============================================================================
+function createReverbGraph(ctx) {
+const input = ctx.createGain();
+const output = ctx.createGain();
+
+// Safety Limiter on Output to prevent clipping/ear-fatigue
+const limiter = ctx.createDynamicsCompressor();
+limiter.threshold.value = -1.0;
+limiter.knee.value = 3.0;
+limiter.ratio.value = 20.0;
+limiter.attack.value = 0.002;
+limiter.release.value = 0.08;
+limiter.connect(output);
+
+// Dry path
+const dryGain = ctx.createGain();
+input.connect(dryGain);
+dryGain.connect(limiter);
+
+// Pre-delay
+const preDelayNode = ctx.createDelay(0.5);
+input.connect(preDelayNode);
+
+// Early Reflections (6 stereo tapped delays)
+const erMerger = ctx.createChannelMerger(2);
+const erOutGain = ctx.createGain();
+const erTapsL = [0.0073, 0.0131, 0.0197, 0.0271, 0.0359, 0.0463];
+const erTapsR = [0.0089, 0.0149, 0.0223, 0.0307, 0.0397, 0.0509];
+const erGains = [0.84, 0.71, 0.60, 0.50, 0.41, 0.33];
+
+const erNodes = [];
+for (let i = 0; i < 6; i++) {
+const dL = ctx.createDelay(0.2);
+const gL = ctx.createGain();
+gL.gain.value = erGains[i] * 0.28;
+preDelayNode.connect(dL);
+dL.connect(gL);
+gL.connect(erMerger, 0, 0);
+
+const dR = ctx.createDelay(0.2);
+const gR = ctx.createGain();
+gR.gain.value = erGains[i] * 0.28;
+preDelayNode.connect(dR);
+dR.connect(gR);
+gR.connect(erMerger, 0, 1);
+
+erNodes.push({ dL, dR, baseL: erTapsL[i], baseR: erTapsR[i] });
+
+}
+
+erMerger.connect(erOutGain);
+
+// Diffusion Allpass stage (2 cascaded Biquad allpass filters)
+const diff1 = ctx.createBiquadFilter();
+diff1.type = 'allpass';
+diff1.frequency.value = 1100;
+diff1.Q.value = 0.7;
+
+const diff2 = ctx.createBiquadFilter();
+diff2.type = 'allpass';
+diff2.frequency.value = 2600;
+diff2.Q.value = 0.7;
+
+preDelayNode.connect(diff1);
+diff1.connect(diff2);
+
+// 8-channel Feedback Delay Network (FDN) with Normalized Cross-Mix (Guaranteed < 1.0 Loop Gain)
+const fdnBaseSec = [0.0269, 0.0309, 0.0353, 0.0403, 0.0452, 0.0502, 0.0553, 0.0608];
+const fdnChannels = [];
+
+// Normalized 1/8 cross-coupling bus so 8 summed channels never exceed unity gain
+const fdnCrossBus = ctx.createGain();
+fdnCrossBus.gain.value = 0.085;
+
+const tailMerger = ctx.createChannelMerger(2);
+const tailOutGain = ctx.createGain();
+
+for (let c = 0; c < 8; c++) {
+const delay = ctx.createDelay(0.5);
+const lp = ctx.createBiquadFilter();
+lp.type = 'lowpass';
+const fbGain = ctx.createGain();
+const outTapGain = ctx.createGain();
+outTapGain.gain.value = (c % 2 === 0) ? 0.35 : -0.35;
+
+diff2.connect(delay);
+fdnCrossBus.connect(delay);
+
+delay.connect(lp);
+lp.connect(fbGain);
+fbGain.connect(delay);
+fbGain.connect(fdnCrossBus);
+
+lp.connect(outTapGain);
+outTapGain.connect(tailMerger, 0, c % 2);
+
+fdnChannels.push({ delay, lp, fbGain, baseSec: fdnBaseSec[c] });
+
+}
+
+tailMerger.connect(tailOutGain);
+
+// Wet bus + Gate VCA
+const wetSum = ctx.createGain();
+const gateVca = ctx.createGain();
+gateVca.gain.value = 1.0;
+
+erOutGain.connect(wetSum);
+tailOutGain.connect(wetSum);
+wetSum.connect(gateVca);
+gateVca.connect(limiter);
+
+// Analyser for real-time Gate trigger detection
+const analyser = ctx.createAnalyser();
+analyser.fftSize = 256;
+input.connect(analyser);
+
+function applyParams(now = 0) {
+const mode = state.mode;
+const roomSize = state.values.roomSize / 100;
+const decay = state.values.decay;
+const preDelaySec = state.values.preDelay / 1000;
+const damping = state.values.damping / 100;
+const mix = state.values.mix / 100;
+const erLevel = state.values.erLevel / 100;
+const tailLevel = state.values.tailLevel / 100;
+const distance = state.values.distance / 100;
+
+const setParam = (audioParam, val) => {
+if (now > 0 && typeof audioParam.setTargetAtTime === 'function') {
+audioParam.setTargetAtTime(val, now, 0.015);
+}
+
+else {
+
+audioParam.value = val;
+
+}
+
+};
+
+const directGain = (mode === 0) ? (1.0 - distance * 0.65) : 1.0;
+setParam(dryGain.gain, directGain * (1.0 - mix * 0.45));
+setParam(wetSum.gain, mix * 1.35);
+setParam(preDelayNode.delayTime, preDelaySec);
+
+const erSpread = 0.6 + roomSize * 0.8;
+erNodes.forEach(n => {
+setParam(n.dL.delayTime, n.baseL * erSpread);
+setParam(n.dR.delayTime, n.baseR * erSpread);
+
+});
+
+const effErGain = (mode === 0) ? erLevel * (0.75 + distance * 0.5) : erLevel;
+setParam(erOutGain.gain, effErGain);
+setParam(tailOutGain.gain, tailLevel * 0.65);
+
+setParam(diff1.Q, mode === 1 ? 1.1 : 0.7);
+setParam(diff2.Q, mode === 1 ? 1.1 : 0.7);
+
+// Stable RT60 calculation: self-feedback + 8*crossBus (8 * 0.085 = 0.68) <= 0.985
+const sizeScale = 0.55 + roomSize * 0.95;
+const effDecay = (mode === 2) ? Math.max(decay, 2.2) : decay;
+const dampFreq = 16000 * Math.pow(0.06, damping);
+
+fdnChannels.forEach(ch => {
+const dTime = ch.baseSec * sizeScale;
+setParam(ch.delay.delayTime, dTime);
+const targetTotalLoop = Math.min(0.985, Math.pow(10, (-3.0 * dTime) / effDecay));
+// Split loop energy safely between self-feedback and normalized cross-mix
+const selfFb = Math.min(0.58, targetTotalLoop * 0.58);
+setParam(ch.fbGain.gain, selfFb);
+setParam(ch.lp.frequency, dampFreq);
+
+});
+
+if (mode !== 2) {
+setParam(gateVca.gain, 1.0);
+
+}
+
+}
+
+return { input, output, gateVca, analyser, applyParams };
+
+}
+
+function scheduleOfflineGate(offlineCtx, audioBuffer, gateVca) {
+if (state.mode !== 2) {
+gateVca.gain.setValueAtTime(1.0, 0);
+return;
+
+}
+
+const threshLin = Math.pow(10, state.values.threshold / 20);
+const holdSec = state.values.hold / 1000;
+const relSec = state.values.release / 1000;
+const sr = audioBuffer.sampleRate;
+const stepSamples = Math.max(64, Math.floor(sr * 0.005));
+const ch0 = audioBuffer.getChannelData(0);
+const ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : ch0;
+
+let holdUntil = 0;
+let isOpen = false;
+gateVca.gain.setValueAtTime(0.0, 0);
+
+for (let i = 0; i < ch0.length; i += stepSamples) {
+let peak = 0;
+const end = Math.min(ch0.length, i + stepSamples);
+for (let j = i; j < end; j++) {
+const a = Math.abs(ch0[j]);
+const b = Math.abs(ch1[j]);
+if (a > peak) peak = a;
+if (b > peak) peak = b;
+
+}
+
+const t = i / sr;
+if (peak >= threshLin) {
+holdUntil = t + holdSec;
+if (!isOpen) {
+isOpen = true;
+gateVca.gain.setTargetAtTime(1.0, t, 0.004);
+
+}
+
+}
+
+else if (isOpen && t >= holdUntil) {
+isOpen = false;
+gateVca.gain.setTargetAtTime(0.0, t, Math.max(0.005, relSec / 3));
+
+}
+
+}
+
+}
+
+// ============================================================================
+// 3. Rotary Knob UI Generation & Interaction
+// ============================================================================
+const knobRenderers = {};
+
+function formatKnobValue(param, val) {
+const displayVal = (param.step < 1) ? val.toFixed(1) : Math.round(val);
+return `${displayVal} ${param.unit}`;
+
+}
+
+function buildKnobs() {
+const topRow = document.getElementById('knobRowTop');
+const bottomRow = document.getElementById('knobRowBottom');
+
+PARAMS.forEach(param => {
+const unit = document.createElement('div');
+unit.className = 'knob-unit';
+unit.dataset.paramId = param.id;
+if (param.modes) unit.dataset.modes = param.modes.join(',');
+
+const label = document.createElement('div');
+label.className = 'knob-label';
+label.textContent = param.label;
+
+const canvas = document.createElement('canvas');
+canvas.className = 'knob-canvas';
+canvas.width = 116;
+canvas.height = 116;
+
+const valBox = document.createElement('div');
+valBox.className = 'knob-value';
+valBox.textContent = formatKnobValue(param, state.values[param.id]);
+
+unit.appendChild(label);
+unit.appendChild(canvas);
+unit.appendChild(valBox);
+
+if (param.row === 'top') topRow.appendChild(unit);
+else bottomRow.appendChild(unit);
+
+const draw = () => {
+const ctx = canvas.getContext('2d');
+const w = canvas.width;
+const h = canvas.height;
+const cx = w / 2;
+const cy = h / 2;
+const r = 42;
+
+ctx.clearRect(0, 0, w, h);
+
+const norm = (state.values[param.id] - param.min) / (param.max - param.min);
+const startAngle = Math.PI * 0.75;
+const endAngle = Math.PI * 2.25;
+const currentAngle = startAngle + norm * (endAngle - startAngle);
+
+ctx.beginPath();
+ctx.arc(cx, cy, r, startAngle, endAngle);
+ctx.strokeStyle = '#2B2F44';
+ctx.lineWidth = 7;
+ctx.lineCap = 'round';
+ctx.stroke();
+
+ctx.beginPath();
+ctx.arc(cx, cy, r, startAngle, currentAngle);
+ctx.strokeStyle = param.color;
+ctx.lineWidth = 7;
+ctx.lineCap = 'round';
+ctx.stroke();
+
+ctx.beginPath();
+ctx.arc(cx, cy, r - 11, 0, Math.PI * 2);
+ctx.fillStyle = '#161824';
+ctx.fill();
+ctx.lineWidth = 2;
+ctx.strokeStyle = '#2B2F44';
+ctx.stroke();
+
+const px1 = cx + Math.cos(currentAngle) * 10;
+const py1 = cy + Math.sin(currentAngle) * 10;
+const px2 = cx + Math.cos(currentAngle) * (r - 13);
+const py2 = cy + Math.sin(currentAngle) * (r - 13);
+
+ctx.beginPath();
+ctx.moveTo(px1, py1);
+ctx.lineTo(px2, py2);
+ctx.strokeStyle = param.color;
+ctx.lineWidth = 4;
+ctx.lineCap = 'round';
+ctx.stroke();
+
+};
+
+knobRenderers[param.id] = { draw, valBox, unit, param };
+draw();
+
+let dragging = false;
+let startY = 0;
+let startVal = 0;
+
+canvas.addEventListener('mousedown', e => {
+dragging = true;
+startY = e.clientY;
+startVal = state.values[param.id];
+document.body.style.cursor = 'ns-resize';
+
+});
+
+window.addEventListener('mousemove', e => {
+if (!dragging) return;
+const dy = startY - e.clientY;
+const range = param.max - param.min;
+const delta = (dy / 140) * range;
+setParamValue(param.id, startVal + delta);
+
+});
+
+window.addEventListener('mouseup', () => {
+if (dragging) {
+dragging = false;
+document.body.style.cursor = '';
+
+}
+
+});
+
+canvas.addEventListener('wheel', e => {
+e.preventDefault();
+const range = param.max - param.min;
+const step = (e.deltaY < 0 ? 1 : -1) * Math.max(param.step, range * 0.02);
+setParamValue(param.id, state.values[param.id] + step);
+}, { passive: false });
+
+canvas.addEventListener('dblclick', () => {
+setParamValue(param.id, param.def);
+
+});
+
+});
+
+updateModeUI();
+}
+
+function setParamValue(id, rawVal) {
+const item = knobRenderers[id];
+if (!item) return;
+const p = item.param;
+const clamped = Math.min(p.max, Math.max(p.min, rawVal));
+const stepped = Math.round(clamped / p.step) * p.step;
+state.values[id] = Number(stepped.toFixed(4));
+
+item.valBox.textContent = formatKnobValue(p, state.values[id]);
+item.draw();
+if (state.reverbGraph && state.audioCtx) {
+state.reverbGraph.applyParams(state.audioCtx.currentTime);
+
+}
+
+}
+
+function updateModeUI() {
+document.querySelectorAll('.mode-btn').forEach(btn => {
+btn.classList.toggle('active', Number(btn.dataset.mode) === state.mode);
+
+});
+
+Object.values(knobRenderers).forEach(({ unit, param }) => {
+if (!param.modes) {
+unit.classList.remove('disabled');
+
+}
+
+else {
+unit.classList.toggle('disabled', !param.modes.includes(state.mode));
+
+}
+
+});
+
+const gateBadge = document.getElementById('gateBadge');
+gateBadge.classList.toggle('visible', state.mode === 2);
+
+if (state.reverbGraph && state.audioCtx) {
+state.reverbGraph.applyParams(state.audioCtx.currentTime);
+
+}
+
+}
+
+// ============================================================================
+// 4. Web Audio Initialization & File Playback
+// ============================================================================
+async function ensureAudioContext() {
+if (!state.audioCtx) {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+state.audioCtx = new AudioCtx();
+state.reverbGraph = createReverbGraph(state.audioCtx);
+state.reverbGraph.output.connect(state.audioCtx.destination);
+state.reverbGraph.applyParams(0);
+
+}
+
+if (state.audioCtx.state === 'suspended') {
+await state.audioCtx.resume();
+
+}
+
+}
+
+function formatTime(sec) {
+if (!isFinite(sec) || sec < 0) sec = 0;
+const m = Math.floor(sec / 60);
+const s = Math.floor(sec % 60);
+return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+}
+
+async function handleAudioFile(file) {
+if (!file) return;
+setStatus(`読み込み中: ${file.name} ...`);
+stopPlayback(true);
+
+try {
+await ensureAudioContext();
+const arrayBuf = await file.arrayBuffer();
+const decoded = await state.audioCtx.decodeAudioData(arrayBuf);
+state.audioBuffer = decoded;
+state.fileName = file.name.replace(/\.[^/.]+$/, '');
+
+document.getElementById('fileName').textContent =
+`${file.name} (${(decoded.sampleRate / 1000).toFixed(1)}kHz / ${decoded.numberOfChannels}ch)`;
+document.getElementById('btnPlayPause').disabled = false;
+document.getElementById('seekBar').disabled = false;
+document.getElementById('btnExport').disabled = false;
+document.getElementById('seekBar').value = 0;
+document.getElementById('timeDisplay').textContent = `00:00 / ${formatTime(decoded.duration)}`;
+setStatus('読み込み完了');
+
+} catch (err) {
+console.error(err);
+setStatus('エラー: このファイル形式またはコーデックはブラウザーでデコードできませんでした');
+
+}
+
+}
+
+async function startPlayback() {
+if (!state.audioBuffer) return;
+await ensureAudioContext();
+stopPlayback(false);
+
+const src = state.audioCtx.createBufferSource();
+src.buffer = state.audioBuffer;
+src.loop = state.isLooping;
+src.connect(state.reverbGraph.input);
+
+const offset = state.pauseOffset % state.audioBuffer.duration;
+src.start(0, offset);
+
+state.sourceNode = src;
+state.startTime = state.audioCtx.currentTime - offset;
+state.isPlaying = true;
+document.getElementById('btnPlayPause').textContent = '⏸ 一時停止';
+setStatus('再生中');
+
+src.onended = () => {
+if (state.isPlaying && !state.isLooping) {
+stopPlayback(true);
+setStatus('再生終了');
+
+}
+
+};
+
+}
+
+function stopPlayback(resetPosition) {
+if (state.sourceNode) {
+try {
+state.sourceNode.onended = null;
+state.sourceNode.stop();
+state.sourceNode.disconnect();
+
+} catch (_) {}
+
+state.sourceNode = null;
+
+}
+
+if (state.isPlaying && state.audioCtx && state.audioBuffer) {
+state.pauseOffset = (state.audioCtx.currentTime - state.startTime) % state.audioBuffer.duration;
+
+}
+
+state.isPlaying = false;
+if (resetPosition) {
+state.pauseOffset = 0;
+document.getElementById('seekBar').value = 0;
+if (state.audioBuffer) {
+document.getElementById('timeDisplay').textContent = `00:00 / ${formatTime(state.audioBuffer.duration)}`;
+
+}
+
+}
+
+document.getElementById('btnPlayPause').textContent = '▶ 再生';
+
+}
+
+// ============================================================================
+// 5. Export Format / Quality UI (including Opus) & Offline Rendering
+// ============================================================================
+const QUALITY_OPTIONS = {
+wav: [
+{ value: '16', label: '16-bit PCM' },
+{ value: '24', label: '24-bit PCM', selected: true },
+{ value: '32', label: '32-bit Float' }
+],
+mp3: [
+{ value: '80',label: '80 kbps' },
+{ value: '128', label: '128 kbps' },
+{ value: '192', label: '192 kbps' },
+{ value: '256', label: '256 kbps' },
+{ value: '320', label: '320 kbps', selected: true }
+],
+opus: [
+{ value: '64',label: '64 kbps' },
+{ value: '96',label: '96 kbps' },
+{ value: '128', label: '128 kbps', selected: true },
+{ value: '192', label: '192 kbps' },
+{ value: '256', label: '256 kbps' }
+],
+flac: [
+{ value: '16', label: '16-bit Lossless' },
+{ value: '24', label: '24-bit Lossless', selected: true }
+],
+ogg: [
+{ value: '96',label: '96 kbps' },
+{ value: '128', label: '128 kbps' },
+{ value: '192', label: '192 kbps', selected: true },
+{ value: '256', label: '256 kbps' }
+],
+aac: [
+{ value: '128', label: '128 kbps' },
+{ value: '192', label: '192 kbps' },
+{ value: '256', label: '256 kbps', selected: true },
+{ value: '320', label: '320 kbps' }
+
+]
+
+};
+
+function updateQualityDropdown() {
+const fmt = document.getElementById('exportFormat').value;
+const sel = document.getElementById('exportQuality');
+sel.innerHTML = '';
+(QUALITY_OPTIONS[fmt] || []).forEach(opt => {
+const o = document.createElement('option');
+o.value = opt.value;
+o.textContent = opt.label;
+if (opt.selected) o.selected = true;
+sel.appendChild(o);
+
+});
+
+}
+
+function loadExternalScript(url) {
+return new Promise((resolve, reject) => {
+const existing = document.querySelector(`script[src="${url}"]`);
+if (existing) return resolve();
+const s = document.createElement('script');
+s.src = url;
+s.onload = resolve;
+s.onerror = () => reject(new Error('Failed to load encoder script'));
+document.head.appendChild(s);
+
+});
+
+}
+
+function encodeWav(audioBuffer, bitDepth) {
+const numChannels = audioBuffer.numberOfChannels;
+const sampleRate = audioBuffer.sampleRate;
+const numFrames = audioBuffer.length;
+const bytesPerSample = bitDepth / 8;
+const blockAlign = numChannels * bytesPerSample;
+const dataSize = numFrames * blockAlign;
+const buffer = new ArrayBuffer(44 + dataSize);
+const view = new DataView(buffer);
+
+const writeStr = (offset, str) => {
+for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+
+};
+
+writeStr(0, 'RIFF');
+view.setUint32(4, 36 + dataSize, true);
+writeStr(8, 'WAVE');
+writeStr(12, 'fmt ');
+view.setUint32(16, 16, true);
+view.setUint16(20, bitDepth === 32 ? 3 : 1, true);
+view.setUint16(22, numChannels, true);
+view.setUint32(24, sampleRate, true);
+view.setUint32(28, sampleRate * blockAlign, true);
+view.setUint16(32, blockAlign, true);
+view.setUint16(34, bitDepth, true);
+writeStr(36, 'data');
+view.setUint32(40, dataSize, true);
+
+const channels = [];
+for (let c = 0; c < numChannels; c++) channels.push(audioBuffer.getChannelData(c));
+
+let offset = 44;
+for (let i = 0; i < numFrames; i++) {
+for (let c = 0; c < numChannels; c++) {
+const sample = Math.max(-1, Math.min(1, channels[c][i]));
+if (bitDepth === 16) {
+view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+
+}
+
+else if (bitDepth === 24) {
+const val = Math.round(sample < 0 ? sample * 0x800000 : sample * 0x7FFFFF);
+view.setUint8(offset, val & 0xFF);
+view.setUint8(offset + 1, (val >> 8) & 0xFF);
+view.setUint8(offset + 2, (val >> 16) & 0xFF);
+
+}
+
+else {
+view.setFloat32(offset, sample, true);
+
+}
+
+offset += bytesPerSample;
+
+}
+
+}
+
+return new Blob([buffer], { type: 'audio/wav' });
+
+}
+
+async function encodeMp3(audioBuffer, kbps) {
+await loadExternalScript('https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js');
+const numChannels = Math.min(2, audioBuffer.numberOfChannels);
+const sampleRate = audioBuffer.sampleRate;
+const encoder = new lamejs.Mp3Encoder(numChannels, sampleRate, Number(kbps));
+
+const leftF32 = audioBuffer.getChannelData(0);
+const rightF32 = numChannels > 1 ? audioBuffer.getChannelData(1) : leftF32;
+const len = leftF32.length;
+
+const leftI16 = new Int16Array(len);
+const rightI16 = new Int16Array(len);
+for (let i = 0; i < len; i++) {
+const l = Math.max(-1, Math.min(1, leftF32[i]));
+const r = Math.max(-1, Math.min(1, rightF32[i]));
+leftI16[i] = l < 0 ? l * 0x8000 : l * 0x7FFF;
+rightI16[i] = r < 0 ? r * 0x8000 : r * 0x7FFF;
+
+}
+
+const mp3Chunks = [];
+const blockSize = 1152;
+for (let i = 0; i < len; i += blockSize) {
+const lChunk = leftI16.subarray(i, i + blockSize);
+const rChunk = rightI16.subarray(i, i + blockSize);
+const buf = numChannels === 1 ? encoder.encodeBuffer(lChunk) : encoder.encodeBuffer(lChunk, rChunk);
+if (buf.length > 0) mp3Chunks.push(buf);
+
+}
+
+const flush = encoder.flush();
+if (flush.length > 0) mp3Chunks.push(flush);
+return new Blob(mp3Chunks, { type: 'audio/mp3' });
+
+}
+
+async function encodeViaMediaRecorder(audioBuffer, mimeCandidates, kbps) {
+const mimeType = mimeCandidates.find(m => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m));
+if (!mimeType) {
+throw new Error('お使いのブラウザーはこの形式の直接エンコードに未対応です');
+
+}
+
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+const ctx = new AudioCtx({ sampleRate: audioBuffer.sampleRate });
+const dest = ctx.createMediaStreamDestination();
+const src = ctx.createBufferSource();
+src.buffer = audioBuffer;
+src.connect(dest);
+
+const recorder = new MediaRecorder(dest.stream, {
+mimeType,
+audioBitsPerSecond: Number(kbps) * 1000
+
+});
+
+const chunks = [];
+recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+return new Promise((resolve, reject) => {
+recorder.onerror = reject;
+recorder.onstop = () => {
+ctx.close();
+resolve({ blob: new Blob(chunks, { type: mimeType }), mimeType });
+
+};
+
+recorder.start();
+src.start();
+src.onended = () => {
+setTimeout(() => recorder.stop(), 120);
+
+};
+
+});
+
+}
+
+async function exportRenderedAudio() {
+if (!state.audioBuffer) return;
+const btn = document.getElementById('btnExport');
+btn.disabled = true;
+
+const fmt = document.getElementById('exportFormat').value;
+const quality = document.getElementById('exportQuality').value;
+const srChoice = document.getElementById('exportSampleRate').value;
+const targetSr = srChoice === 'original' ? state.audioBuffer.sampleRate : Number(srChoice);
+
+const tailSeconds = Math.min(8.0, state.values.decay * 1.15 + 0.5);
+const totalSeconds = state.audioBuffer.duration + tailSeconds;
+const totalFrames = Math.ceil(totalSeconds * targetSr);
+
+setStatus(`リバーブ処理とリサンプリングを実行中 (${(targetSr / 1000).toFixed(1)}kHz)...`);
+
+try {
+const offlineCtx = new OfflineAudioContext(2, totalFrames, targetSr);
+const graph = createReverbGraph(offlineCtx);
+graph.applyParams(0);
+scheduleOfflineGate(offlineCtx, state.audioBuffer, graph.gateVca);
+
+const src = offlineCtx.createBufferSource();
+src.buffer = state.audioBuffer;
+src.connect(graph.input);
+graph.output.connect(offlineCtx.destination);
+src.start(0);
+
+const renderedBuffer = await offlineCtx.startRendering();
+
+setStatus(`${fmt.toUpperCase()} 形式でエンコード中...`);
+let outBlob;
+let ext = fmt;
+
+if (fmt === 'wav') {
+outBlob = encodeWav(renderedBuffer, Number(quality));
+
+}
+
+else if (fmt === 'mp3') {
+try {
+outBlob = await encodeMp3(renderedBuffer, quality);
+
+} catch (_) {
+
+setStatus('オフライン環境のため WAV (24-bit) に切り替えて保存します...');
+outBlob = encodeWav(renderedBuffer, 24);
+ext = 'wav';
+
+}
+
+}
+
+else if (fmt === 'opus') {
+const res = await encodeViaMediaRecorder(renderedBuffer, ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus'], quality);
+outBlob = res.blob;
+ext = res.mimeType.includes('ogg') ? 'opus' : 'webm';
+
+}
+
+else if (fmt === 'flac') {
+outBlob = encodeWav(renderedBuffer, Number(quality));
+ext = 'wav';
+setStatus('ブラウザ標準出力として無劣化 WAV で保存します...');
+
+}
+
+else if (fmt === 'ogg') {
+const res = await encodeViaMediaRecorder(renderedBuffer, ['audio/ogg;codecs=opus', 'audio/webm;codecs=opus'], quality);
+outBlob = res.blob;
+ext = res.mimeType.includes('ogg') ? 'ogg' : 'webm';
+
+}
+
+else if (fmt === 'aac') {
+const res = await encodeViaMediaRecorder(renderedBuffer, ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4'], quality);
+outBlob = res.blob;
+ext = 'm4a';
+
+}
+
+const dlUrl = URL.createObjectURL(outBlob);
+const a = document.createElement('a');
+a.href = dlUrl;
+a.download = `${state.fileName || 'output'}_reverb_${Math.round(targetSr / 1000)}k.${ext}`;
+a.click();
+setTimeout(() => URL.revokeObjectURL(dlUrl), 5000);
+setStatus(`書き出し完了: ${a.download}`);
+
+} catch (err) {
+
+console.error(err);
+setStatus(`書き出しエラー: ${err.message}`);
+} finally {
+
+btn.disabled = false;
+
+}
+
+}
+
+// ============================================================================
+// 6. Real-time Gate Detection, Visualizer & Playback Seek Loop
+// ============================================================================
+const analyserBuf = new Float32Array(256);
+
+function updateRealtimeGate() {
+if (!state.reverbGraph || !state.audioCtx) return;
+const badge = document.getElementById('gateBadge');
+const text = document.getElementById('gateText');
+
+if (state.mode !== 2) {
+state.gateOpen = false;
+return;
+
+}
+
+const now = state.audioCtx.currentTime;
+const gateVca = state.reverbGraph.gateVca;
+
+if (state.isPlaying) {
+state.reverbGraph.analyser.getFloatTimeDomainData(analyserBuf);
+let peak = 0;
+for (let i = 0; i < analyserBuf.length; i++) {
+const v = Math.abs(analyserBuf[i]);
+if (v > peak) peak = v;
+
+}
+
+const threshLin = Math.pow(10, state.values.threshold / 20);
+const holdSec = state.values.hold / 1000;
+const relSec = state.values.release / 1000;
+
+if (peak >= threshLin) {
+state.gateHoldUntil = now + holdSec;
+if (!state.gateOpen) {
+state.gateOpen = true;
+gateVca.gain.setTargetAtTime(1.0, now, 0.004);
+
+}
+
+}
+
+else if (state.gateOpen && now >= state.gateHoldUntil) {
+state.gateOpen = false;
+gateVca.gain.setTargetAtTime(0.0, now, Math.max(0.005, relSec / 3));
+
+}
+
+}
+
+else if (state.gateOpen) {
+state.gateOpen = false;
+gateVca.gain.setTargetAtTime(0.0, now, 0.01);
+
+}
+
+if (state.gateOpen) {
+badge.classList.add('open');
+text.textContent = 'GATE OPEN';
+
+}
+
+else {
+badge.classList.remove('open');
+text.textContent = 'GATE CLOSED';
+
+}
+
+}
+
+function renderVisualizer() {
+updateRealtimeGate();
+
+const canvas = document.getElementById('visualizer');
+const dpr = window.devicePixelRatio || 1;
+const rect = canvas.getBoundingClientRect();
+if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+canvas.width = Math.round(rect.width * dpr);
+canvas.height = Math.round(rect.height * dpr);
+
+}
+
+const ctx = canvas.getContext('2d');
+ctx.save();
+ctx.scale(dpr, dpr);
+
+const w = rect.width;
+const h = rect.height;
+const padLeft = 34;
+const padRight = 24;
+const baseLineY = h - 26;
+const maxBarH = h - 54;
+const usableW = w - padLeft - padRight;
+
+ctx.clearRect(0, 0, w, h);
+
+// Grid lines
+ctx.strokeStyle = 'rgba(43, 47, 68, 0.55)';
+ctx.lineWidth = 1;
+for (let i = 1; i <= 4; i++) {
+const gx = padLeft + (usableW * i) / 5;
+ctx.beginPath();
+ctx.moveTo(gx, 14);
+ctx.lineTo(gx, baseLineY);
+ctx.stroke();
+
+}
+
+// Baseline
+ctx.strokeStyle = '#2B2F44';
+ctx.lineWidth = 1.5;
+ctx.beginPath();
+ctx.moveTo(padLeft - 10, baseLineY);
+ctx.lineTo(w - padRight + 10, baseLineY);
+ctx.stroke();
+
+const mix = state.values.mix / 100;
+const preDelayMs = state.values.preDelay;
+const decaySec = state.values.decay;
+const roomSize = state.values.roomSize / 100;
+const damping = state.values.damping / 100;
+const erLevel = state.values.erLevel / 100;
+const tailLevel = state.values.tailLevel / 100;
+const distance = state.values.distance / 100;
+
+// 1. Direct Dry Signal Impulse (Gold)
+const dryAmp = (state.mode === 0) ? (1.0 - distance * 0.65) : 1.0;
+const directH = maxBarH * Math.max(0.15, dryAmp * (1.0 - mix * 0.35));
+ctx.strokeStyle = '#D4AF37';
+ctx.lineWidth = 3.5;
+ctx.lineCap = 'round';
+ctx.beginPath();
+ctx.moveTo(padLeft, baseLineY);
+ctx.lineTo(padLeft, baseLineY - directH);
+ctx.stroke();
+
+// Pre-delay X offset
+const preDelayPx = (preDelayMs / 200) * (usableW * 0.22);
+const erStartX = padLeft + 10 + preDelayPx;
+
+// 2. Early Reflections Taps (Lavender)
+const tapRatios = [0.06, 0.13, 0.21, 0.30, 0.40, 0.52];
+const tapHeights = [0.85, 0.72, 0.60, 0.50, 0.40, 0.32];
+const erScaleX = (0.5 + roomSize * 0.9) * (usableW * 0.32);
+
+ctx.strokeStyle = '#B19CD9';
+ctx.lineWidth = 2;
+for (let i = 0; i < tapRatios.length; i++) {
+const tx = erStartX + tapRatios[i] * erScaleX;
+if (tx >= w - padRight) break;
+const th = maxBarH * tapHeights[i] * erLevel * (0.4 + mix * 0.8);
+ctx.beginPath();
+ctx.moveTo(tx, baseLineY);
+ctx.lineTo(tx, baseLineY - th);
+ctx.stroke();
+
+}
+
+// 3. Reverb Tail Decay Curve (Lavender Fill + Stroke)
+const tailStartX = erStartX + 12;
+const tailWidthPx = Math.min(usableW - (tailStartX - padLeft), (decaySec / 10.0) * usableW * 0.78 + 50);
+const peakTailH = maxBarH * tailLevel * (0.35 + mix * 0.85);
+
+if (tailWidthPx > 10 && peakTailH > 2) {
+const grad = ctx.createLinearGradient(tailStartX, baseLineY - peakTailH, tailStartX + tailWidthPx, baseLineY);
+grad.addColorStop(0, 'rgba(177, 156, 217, 0.34)');
+grad.addColorStop(1, 'rgba(177, 156, 217, 0.02)');
+
+ctx.beginPath();
+ctx.moveTo(tailStartX, baseLineY);
+
+const steps = 64;
+for (let s = 0; s <= steps; s++) {
+const t = s / steps;
+const x = tailStartX + t * tailWidthPx;
+const attack = Math.min(1, t * 8);
+
+let envCurve;
+if (state.mode === 2) {
+const gateRatio = Math.min(0.85, (state.values.hold / 500) * 0.65 + 0.15);
+const relRatio = Math.min(0.98, gateRatio + (state.values.release / 500) * 0.25);
+if (t < gateRatio) envCurve = 1.0 - t * 0.15;
+else if (t < relRatio) envCurve = (1.0 - gateRatio * 0.15) * (1.0 - (t - gateRatio) / (relRatio - gateRatio));
+else envCurve = 0;
+
+}
+
+else {
+const steepness = 3.2 + damping * 2.5;
+envCurve = Math.exp(-t * steepness);
+
+}
+
+const y = baseLineY - peakTailH * attack * envCurve;
+ctx.lineTo(x, y);
+
+}
+
+ctx.lineTo(tailStartX + tailWidthPx, baseLineY);
+ctx.closePath();
+ctx.fillStyle = grad;
+ctx.fill();
+
+ctx.strokeStyle = '#B19CD9';
+ctx.lineWidth = 2;
+ctx.stroke();
+
+}
+
+// Labels
+ctx.fillStyle = '#8C92A4';
+ctx.font = '10px "Segoe UI", sans-serif';
+ctx.fillText('DRY', padLeft - 10, h - 9);
+ctx.fillText(`PRE: ${Math.round(preDelayMs)}ms`, erStartX, h - 9);
+ctx.fillText(`DECAY: ${decaySec.toFixed(1)}s`, w - padRight - 68, h - 9);
+
+ctx.restore();
+
+// Update playback seek bar
+if (state.isPlaying && state.audioCtx && state.audioBuffer) {
+const dur = state.audioBuffer.duration;
+const pos = (state.audioCtx.currentTime - state.startTime) % dur;
+document.getElementById('seekBar').value = Math.round((pos / dur) * 1000);
+document.getElementById('timeDisplay').textContent = `${formatTime(pos)} / ${formatTime(dur)}`;
+
+}
+
+requestAnimationFrame(renderVisualizer);
+
+}
+
+function setStatus(msg) {
+document.getElementById('statusText').textContent = msg;
+
+}
+
+// ============================================================================
+// 7. Event Listeners & Init
+// ============================================================================
+document.querySelectorAll('.mode-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+state.mode = Number(btn.dataset.mode);
+updateModeUI();
+
+});
+
+});
+
+document.getElementById('btnSelectFile').addEventListener('click', () => {
+document.getElementById('fileInput').click();
+
+});
+
+document.getElementById('fileInput').addEventListener('change', e => {
+if (e.target.files && e.target.files[0]) handleAudioFile(e.target.files[0]);
+
+});
+
+const dropZone = document.getElementById('dropZone');
+dropZone.addEventListener('dragover', e => {
+e.preventDefault();
+dropZone.classList.add('drag-over');
+
+});
+
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+e.preventDefault();
+dropZone.classList.remove('drag-over');
+if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+handleAudioFile(e.dataTransfer.files[0]);
+
+}
+
+});
+
+document.getElementById('btnPlayPause').addEventListener('click', () => {
+if (state.isPlaying) {
+stopPlayback(false);
+setStatus('一時停止');
+
+}
+
+else {
+startPlayback();
+
+}
+
+});
+
+document.getElementById('btnLoop').addEventListener('click', e => {
+state.isLooping = !state.isLooping;
+e.currentTarget.classList.toggle('active-toggle', state.isLooping);
+if (state.sourceNode) state.sourceNode.loop = state.isLooping;
+
+});
+
+document.getElementById('seekBar').addEventListener('input', e => {
+if (!state.audioBuffer) return;
+const ratio = Number(e.target.value) / 1000;
+state.pauseOffset = ratio * state.audioBuffer.duration;
+document.getElementById('timeDisplay').textContent =
+`${formatTime(state.pauseOffset)} / ${formatTime(state.audioBuffer.duration)}`;
+if (state.isPlaying) startPlayback();
+
+});
+
+document.getElementById('exportFormat').addEventListener('change', updateQualityDropdown);
+document.getElementById('btnExport').addEventListener('click', exportRenderedAudio);
+
+// Initialize UI
+buildKnobs();
+updateQualityDropdown();
+requestAnimationFrame(renderVisualizer);
+</script>
+</body>
+</html>

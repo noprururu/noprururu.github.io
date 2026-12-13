@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>簡易 / 集中タイマー</title>
+<!-- Tailwind CSSの読み込み -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts (Inter & JetBrains Mono) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+mono: ['JetBrains Mono', 'monospace'],
+
+},
+
+colors: {
+xbg: '#000000',
+xcard: '#16181c',
+xborder: '#2f3336',
+xblue: '#1d9bf0',
+xbluehover: '#1a8cd8',
+xpink: '#f91880',
+xgreen: '#00ba7c',
+xgray: '#71767b',
+
+}
+
+}
+
+}
+
+}
+
+</script>
+<style>
+/* カスタムスタイルとアニメーション */
+body {
+background-color: #000000;
+color: #e7e9ea;
+-webkit-tap-highlight-color: transparent;
+
+}
+
+/* SVGプログレスリングのアニメーション */
+.progress-ring__circle {
+transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease;
+transform: rotate(-90deg);
+transform-origin: 50% 50%;
+
+}
+
+/* 完了時のパルスアニメーション */
+@keyframes pulse-ring {
+0% {
+box-shadow: 0 0 0 0 rgba(249, 24, 128, 0.5);
+
+}
+
+70% {
+box-shadow: 0 0 0 20px rgba(249, 24, 128, 0);
+
+}
+
+100% {
+box-shadow: 0 0 0 0 rgba(249, 24, 128, 0);
+
+}
+
+}
+
+.timer-finished-pulse {
+animation: pulse-ring 2s infinite;
+
+}
+
+/* 音符インジケーターの点灯アニメーション */
+.note-pill {
+transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+}
+
+.note-active {
+transform: scale(1.15) translateY(-2px);
+background-color: #1d9bf0 !important;
+color: #ffffff !important;
+border-color: #1d9bf0 !important;
+box-shadow: 0 0 12px rgba(29, 155, 240, 0.6);
+
+}
+
+/* 数値入力欄のスピンボタン調整 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+opacity: 1;
+
+}
+
+</style>
+
+<!-- PC -->
+<link rel="icon" href="favicon.ico">
+
+<!-- Smart Phone -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-xblue selection:text-white">
+
+<!-- メインコンテナ -->
+<main class="w-full max-w-2xl bg-xcard border border-xborder rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+
+<!-- ヘッダー -->
+<header class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-2.5">
+<!-- タイマーアイコン -->
+<div class="w-9 h-9 rounded-full bg-xblue/10 border border-xblue/30 flex items-center justify-center text-xblue">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight text-white leading-tight">簡易 / 集中タイマー</h1>
+<p id="header-subtitle" class="text-xs text-xgray">右側で時間を追加・設定</p>
+</div>
+</div>
+
+<!-- ステータスバッジ -->
+<span id="status-badge" class="px-3 py-1 text-xs font-semibold rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
+待機中
+</span>
+</header>
+
+<!-- 視覚的アラートバナー（タイムアップ時に表示） -->
+<div id="alert-banner" class="hidden mb-6 p-4 rounded-2xl bg-xpink/15 border border-xpink/50 text-center transition-all">
+<div class="flex items-center justify-center gap-2 text-xpink font-bold text-base mb-1">
+<svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<span id="alert-title">設定時間が経過しました！</span>
+</div>
+<p class="text-xs text-zinc-200 leading-relaxed">
+タイマーが終了しました。
+</p>
+</div>
+
+<!-- メインコンテンツ（左：タイマーサークル / 右：プリセット & 時間変更入力欄） -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+
+<!-- 左側：タイマーサークル & 操作ボタン -->
+<div class="md:col-span-7 flex flex-col items-center">
+<!-- タイマーサークル & デジタル表示 -->
+<div class="relative flex items-center justify-center my-2">
+<div id="timer-ring-container" class="relative w-60 h-60 sm:w-64 sm:h-64 rounded-full flex items-center justify-center">
+<!-- プログレスリング SVG -->
+<svg class="w-full h-full" viewBox="0 0 240 240">
+<!-- 背景トラック -->
+<circle
+cx="120"
+cy="120"
+r="106"
+stroke="#2f3336"
+stroke-width="10"
+fill="transparent"
+/>
+
+<!-- 進捗バー -->
+<circle
+id="progress-circle"
+class="progress-ring__circle"
+cx="120"
+cy="120"
+r="106"
+stroke="#1d9bf0"
+stroke-width="10"
+stroke-linecap="round"
+fill="transparent"
+/>
+</svg>
+
+<!-- 中央のデジタル時間表示 -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+<div id="time-display" class="font-mono text-4xl sm:text-5xl font-bold tracking-tight text-white tabular-nums">
+00:00
+</div>
+<div id="sub-status" class="mt-2 text-xs font-medium text-xgray">
+残り時間 (0秒設定)
+</div>
+</div>
+</div>
+</div>
+
+<!-- コントロールボタン群（スタート・停止・リセット） -->
+<div class="w-full grid grid-cols-2 gap-3 mt-4">
+<!-- スタートボタン -->
+<button
+id="btn-start"
+type="button"
+disabled
+class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-xblue hover:bg-xbluehover active:scale-95 text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-xblue/20 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+>
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+<path d="M8 5v14l11-7z"/>
+</svg>
+<span id="btn-start-text">スタート</span>
+</button>
+
+<!-- 停止ボタン -->
+<button
+id="btn-stop"
+type="button"
+disabled
+class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-white font-bold text-sm sm:text-base border border-zinc-700 transition-all cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+>
+<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+</svg>
+<span>停止</span>
+</button>
+</div>
+
+<!-- リセットボタン（サブアクション） -->
+<div class="mt-2.5 flex justify-center">
+<button
+id="btn-reset"
+type="button"
+class="text-xs text-xgray hover:text-white py-1.5 px-4 rounded-full hover:bg-zinc-800/70 transition-colors flex items-center gap-1.5 cursor-pointer"
+>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+</svg>
+<span id="btn-reset-text">00:00 にリセット</span>
+</button>
+</div>
+</div>
+
+<!-- 右側：プリセットボタン & カスタム時間入力欄 -->
+<aside class="md:col-span-5 flex flex-col gap-4 bg-black/40 border border-xborder/80 rounded-2xl p-4">
+
+<!-- クリック追加ボタン -->
+<div>
+<div class="flex items-center justify-between mb-2.5">
+<h2 class="text-xs font-semibold text-zinc-300">クリックで追加</h2>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button type="button" data-seconds="180" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
++ 3分
+</button>
+<button type="button" data-seconds="300" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
++ 5分
+</button>
+<button type="button" data-seconds="600" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
++ 10分
+</button>
+<button type="button" data-seconds="3600" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
++ 1時間
+</button>
+<button type="button" data-seconds="10800" class="preset-btn col-span-2 py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
++ 3時間
+</button>
+</div>
+</div>
+
+<hr class="border-zinc-800">
+
+<!-- カスタム時間変更入力欄 -->
+<form id="custom-time-form" class="flex flex-col gap-3">
+<h2 class="text-xs font-semibold text-zinc-300">時間を変更（上書き）</h2>
+
+<div class="grid grid-cols-3 gap-2">
+<div>
+<label for="input-hours" class="block text-[11px] text-xgray mb-1 text-center">時間</label>
+<input
+id="input-hours"
+type="number"
+min="0"
+max="99"
+value="0"
+class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-2 px-1 focus:outline-none focus:border-xblue"
+>
+</div>
+<div>
+<label for="input-minutes" class="block text-[11px] text-xgray mb-1 text-center">分</label>
+<input
+id="input-minutes"
+type="number"
+min="0"
+max="59"
+value="0"
+class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-2 px-1 focus:outline-none focus:border-xblue"
+>
+</div>
+<div>
+<label for="input-seconds" class="block text-[11px] text-xgray mb-1 text-center">秒</label>
+<input
+id="input-seconds"
+type="number"
+min="0"
+max="59"
+value="0"
+class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-2 px-1 focus:outline-none focus:border-xblue"
+>
+</div>
+</div>
+
+<button
+type="submit"
+class="w-full py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-xblue border border-xblue/40 font-semibold text-xs transition-all cursor-pointer"
+>
+この時間をセット
+</button>
+</form>
+
+</aside>
+</div>
+
+<!-- 区切り線 -->
+<hr class="my-6 border-xborder">
+
+<!-- MIDI & サウンドテストセクション -->
+<section aria-label="MIDIおよびサウンド設定" class="bg-black/40 border border-xborder/80 rounded-2xl p-4">
+<div class="flex items-center justify-between gap-3 mb-3">
+<div>
+<h2 class="text-sm font-semibold text-white flex items-center gap-1.5">
+<span>通知メロディ (内蔵音源)</span>
+</h2>
+<p class="text-[11px] text-xgray mt-0.5">ド・ミ・ソ・ド（1オクターブ上）</p>
+</div>
+
+<!-- サウンドテストボタン -->
+<button
+id="btn-midi-test"
+type="button"
+class="shrink-0 flex items-center gap-1.5 py-2 px-3.5 rounded-full bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-xblue border border-xblue/40 font-semibold text-xs transition-all cursor-pointer"
+>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+</svg>
+<span>サウンドテスト</span>
+</button>
+</div>
+
+<!-- 音階ビジュアルインジケーター -->
+<div class="grid grid-cols-4 gap-2 mb-3">
+<div id="note-pill-0" class="note-pill py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-center">
+<div class="text-xs font-bold text-zinc-200">ド</div>
+<div class="text-[10px] font-mono text-xgray">C4 (60)</div>
+</div>
+<div id="note-pill-1" class="note-pill py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-center">
+<div class="text-xs font-bold text-zinc-200">ミ</div>
+<div class="text-[10px] font-mono text-xgray">E4 (64)</div>
+</div>
+<div id="note-pill-2" class="note-pill py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-center">
+<div class="text-xs font-bold text-zinc-200">ソ</div>
+<div class="text-[10px] font-mono text-xgray">G4 (67)</div>
+</div>
+<div id="note-pill-3" class="note-pill py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-center">
+<div class="text-xs font-bold text-zinc-200">ド↑</div>
+<div class="text-[10px] font-mono text-xgray">C5 (72)</div>
+</div>
+</div>
+
+</section>
+
+</main>
+
+<!-- フッター -->
+<footer class="mt-6 text-center text-xs text-xgray">
+<p>バックグラウンドタブでも正確にカウントダウンします</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+// --- 定数設定 ---
+const INITIAL_DURATION_MS = 0; // 初期設定: 0分
+const ARPEGGIO_NOTES = [
+{ name: 'ド', midi: 60, freq: 261.63, pillId: 'note-pill-0' },
+{ name: 'ミ', midi: 64, freq: 329.63, pillId: 'note-pill-1' },
+{ name: 'ソ', midi: 67, freq: 392.00, pillId: 'note-pill-2' },
+{ name: 'ド↑', midi: 72, freq: 523.25, pillId: 'note-pill-3' }
+];
+
+// --- DOM要素の取得 ---
+const timeDisplay = document.getElementById('time-display');
+const subStatus = document.getElementById('sub-status');
+const statusBadge = document.getElementById('status-badge');
+const alertBanner = document.getElementById('alert-banner');
+const alertTitle = document.getElementById('alert-title');
+const timerRingContainer = document.getElementById('timer-ring-container');
+const progressCircle = document.getElementById('progress-circle');
+
+const btnStart = document.getElementById('btn-start');
+const btnStartText = document.getElementById('btn-start-text');
+const btnStop = document.getElementById('btn-stop');
+const btnReset = document.getElementById('btn-reset');
+const btnResetText = document.getElementById('btn-reset-text');
+const btnMidiTest = document.getElementById('btn-midi-test');
+
+const presetButtons = document.querySelectorAll('.preset-btn');
+const customTimeForm = document.getElementById('custom-time-form');
+const inputHours = document.getElementById('input-hours');
+const inputMinutes = document.getElementById('input-minutes');
+const inputSeconds = document.getElementById('input-seconds');
+
+// --- SVGプログレスリングの初期化 ---
+const radius = progressCircle.r.baseVal.value;
+const circumference = 2 * Math.PI * radius;
+progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+progressCircle.style.strokeDashoffset = 0;
+
+// --- タイマー状態変数 ---
+let targetDurationMs = INITIAL_DURATION_MS;
+let remainingMs = INITIAL_DURATION_MS;
+let endTime = null;
+let timerInterval = null;
+let isRunning = false;
+let isFinished = false;
+
+// --- オーディオ状態変数 ---
+let audioCtx = null;
+
+function ensureAudioContext() {
+if (!audioCtx) {
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+if (AudioContextClass) {
+audioCtx = new AudioContextClass();
+
+}
+
+}
+
+if (audioCtx && audioCtx.state === 'suspended') {
+audioCtx.resume();
+
+}
+
+}
+
+function playSynthNote(freq, startTime, duration = 0.55) {
+if (!audioCtx) return;
+try {
+const osc1 = audioCtx.createOscillator();
+const osc2 = audioCtx.createOscillator();
+const gainNode = audioCtx.createGain();
+
+osc1.type = 'sine';
+osc1.frequency.setValueAtTime(freq, startTime);
+
+osc2.type = 'triangle';
+osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+const subGain = audioCtx.createGain();
+subGain.gain.setValueAtTime(0.12, startTime);
+
+gainNode.gain.setValueAtTime(0.0001, startTime);
+gainNode.gain.linearRampToValueAtTime(0.28, startTime + 0.02);
+gainNode.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+osc1.connect(gainNode);
+osc2.connect(subGain);
+subGain.connect(gainNode);
+gainNode.connect(audioCtx.destination);
+
+osc1.start(startTime);
+osc2.start(startTime);
+osc1.stop(startTime + duration + 0.05);
+osc2.stop(startTime + duration + 0.05);
+
+}
+
+catch (e) {
+console.error('Web Audio再生エラー:', e);
+
+}
+
+}
+
+function playArpeggioMelody() {
+ensureAudioContext();
+
+const stepIntervalSec = 0.16;
+const now = audioCtx ? audioCtx.currentTime : 0;
+
+ARPEGGIO_NOTES.forEach((note, index) => {
+const delayMs = index * stepIntervalSec * 1000;
+const isLastNote = index === ARPEGGIO_NOTES.length - 1;
+const durationSec = isLastNote ? 0.85 : 0.45;
+
+if (audioCtx) {
+playSynthNote(note.freq, now + (index * stepIntervalSec), durationSec);
+
+}
+
+const pillEl = document.getElementById(note.pillId);
+if (pillEl) {
+setTimeout(() => {
+pillEl.classList.add('note-active');
+setTimeout(() => {
+pillEl.classList.remove('note-active');
+
+}, isLastNote ? 500 : 200);
+
+}, delayMs);
+
+}
+
+});
+
+}
+
+function formatTime(ms) {
+const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+const hours = Math.floor(totalSeconds / 3600);
+const minutes = Math.floor((totalSeconds % 3600) / 60);
+const seconds = totalSeconds % 60;
+
+if (hours > 0) {
+return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+}
+
+return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+}
+
+function formatDurationLabel(ms) {
+const totalSeconds = Math.round(ms / 1000);
+const hours = Math.floor(totalSeconds / 3600);
+const minutes = Math.floor((totalSeconds % 3600) / 60);
+const seconds = totalSeconds % 60;
+
+const parts = [];
+if (hours > 0) parts.push(`${hours}時間`);
+if (minutes > 0) parts.push(`${minutes}分`);
+if (seconds > 0 || parts.length === 0) parts.push(`${seconds}秒`);
+return parts.join('');
+
+}
+
+function updateDisplay() {
+const formatted = formatTime(remainingMs);
+timeDisplay.textContent = formatted;
+
+if (formatted.length > 5) {
+timeDisplay.classList.remove('text-4xl', 'sm:text-5xl');
+timeDisplay.classList.add('text-3xl', 'sm:text-4xl');
+
+}
+
+else {
+timeDisplay.classList.remove('text-3xl', 'sm:text-4xl');
+timeDisplay.classList.add('text-4xl', 'sm:text-5xl');
+
+}
+
+if (isRunning) {
+document.title = `(${formatted}) 簡易 / 集中タイマー`;
+
+}
+
+else if (isFinished) {
+document.title = `【時間です！】簡易 / 集中タイマー`;
+
+}
+
+else {
+document.title = `簡易 / 集中タイマー`;
+
+}
+
+const progress = targetDurationMs > 0
+? Math.max(0, Math.min(1, remainingMs / targetDurationMs))
+: 1;
+const offset = circumference - progress * circumference;
+progressCircle.style.strokeDashoffset = offset;
+
+if (isFinished) {
+progressCircle.style.stroke = '#f91880';
+
+}
+
+else if (remainingMs <= 60 * 1000 && isRunning && targetDurationMs > 60 * 1000) {
+progressCircle.style.stroke = '#ffd400';
+
+}
+
+else {
+progressCircle.style.stroke = '#1d9bf0';
+
+}
+
+}
+
+/**
+ * 新しい設定時間を適用してリセットする
+ */
+function setDuration(newDurationMs, syncInputs = true) {
+if (newDurationMs < 0) return;
+
+isRunning = false;
+isFinished = false;
+clearInterval(timerInterval);
+timerInterval = null;
+
+targetDurationMs = newDurationMs;
+remainingMs = newDurationMs;
+endTime = null;
+
+clearFinishedVisuals();
+
+const labelText = formatDurationLabel(targetDurationMs);
+const formattedClock = formatTime(targetDurationMs);
+
+btnStart.disabled = newDurationMs <= 0;
+btnStartText.textContent = 'スタート';
+btnStop.disabled = true;
+btnResetText.textContent = `${formattedClock} にリセット`;
+statusBadge.textContent = '待機中';
+statusBadge.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700';
+subStatus.textContent = `残り時間 (${labelText}設定)`;
+
+if (syncInputs) {
+const totalSec = Math.round(newDurationMs / 1000);
+inputHours.value = Math.floor(totalSec / 3600);
+inputMinutes.value = Math.floor((totalSec % 3600) / 60);
+inputSeconds.value = totalSec % 60;
+
+}
+
+updateDisplay();
+
+}
+
+/**
+ * 現在の設定時間に指定ミリ秒を加算する
+ */
+function addDuration(addMs) {
+if (addMs <= 0) return;
+const baseMs = isFinished ? 0 : remainingMs;
+setDuration(baseMs + addMs, true);
+
+}
+
+function tick() {
+if (!isRunning) return;
+
+const now = Date.now();
+remainingMs = Math.max(0, endTime - now);
+updateDisplay();
+
+if (remainingMs <= 0) {
+handleTimerComplete();
+
+}
+
+}
+
+function startTimer() {
+if (isRunning || targetDurationMs <= 0) return;
+
+ensureAudioContext();
+
+if (remainingMs <= 0 || isFinished) {
+remainingMs = targetDurationMs;
+clearFinishedVisuals();
+
+}
+
+isRunning = true;
+isFinished = false;
+endTime = Date.now() + remainingMs;
+
+btnStart.disabled = true;
+btnStop.disabled = false;
+statusBadge.textContent = '計測中';
+statusBadge.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-xblue/15 text-xblue border border-xblue/40';
+subStatus.textContent = 'カウントダウン中...';
+
+updateDisplay();
+
+clearInterval(timerInterval);
+timerInterval = setInterval(tick, 100);
+
+}
+
+function stopTimer() {
+if (!isRunning) return;
+
+isRunning = false;
+clearInterval(timerInterval);
+timerInterval = null;
+
+remainingMs = Math.max(0, endTime - Date.now());
+
+btnStart.disabled = false;
+btnStartText.textContent = '再開';
+btnStop.disabled = true;
+statusBadge.textContent = '一時停止';
+statusBadge.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/40';
+subStatus.textContent = '一時停止中';
+
+updateDisplay();
+
+}
+
+function resetTimer() {
+setDuration(targetDurationMs, false);
+
+}
+
+function handleTimerComplete() {
+isRunning = false;
+isFinished = true;
+remainingMs = 0;
+clearInterval(timerInterval);
+timerInterval = null;
+
+const labelText = formatDurationLabel(targetDurationMs);
+
+alertTitle.textContent = `${labelText}経過しました！`;
+alertBanner.classList.remove('hidden');
+timerRingContainer.classList.add('timer-finished-pulse');
+statusBadge.textContent = '終了！';
+statusBadge.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-xpink/20 text-xpink border border-xpink/50';
+subStatus.textContent = `${labelText}経過しました`;
+
+btnStart.disabled = false;
+btnStartText.textContent = 'もう一度';
+btnStop.disabled = true;
+
+updateDisplay();
+playArpeggioMelody();
+
+}
+
+function clearFinishedVisuals() {
+alertBanner.classList.add('hidden');
+timerRingContainer.classList.remove('timer-finished-pulse');
+
+}
+
+// --- イベントリスナーの登録 ---
+btnStart.addEventListener('click', startTimer);
+btnStop.addEventListener('click', stopTimer);
+btnReset.addEventListener('click', resetTimer);
+
+btnMidiTest.addEventListener('click', () => {
+playArpeggioMelody();
+
+});
+
+// クイック追加ボタンクリック時（現在の時間に加算）
+presetButtons.forEach((btn) => {
+btn.addEventListener('click', () => {
+const seconds = Number(btn.dataset.seconds);
+if (seconds > 0) {
+addDuration(seconds * 1000);
+
+}
+
+});
+
+});
+
+// カスタム時間入力フォーム送信時（入力値で上書き）
+customTimeForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const h = Math.max(0, parseInt(inputHours.value, 10) || 0);
+const m = Math.max(0, parseInt(inputMinutes.value, 10) || 0);
+const s = Math.max(0, parseInt(inputSeconds.value, 10) || 0);
+
+const totalMs = (h * 3600 + m * 60 + s) * 1000;
+setDuration(totalMs, true);
+
+});
+
+document.addEventListener('visibilitychange', () => {
+if (!document.hidden && isRunning) {
+tick();
+
+}
+
+});
+
+// --- 初期化実行 ---
+setDuration(INITIAL_DURATION_MS, true);
+
+});
+
+</script>
+</body>
+</html>

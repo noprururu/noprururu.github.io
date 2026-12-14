@@ -25,8 +25,8 @@ colors: {
 xbg: '#000000',
 xcard: '#16181c',
 xborder: '#2f3336',
-xblue: '#1d9bf0',
-xbluehover: '#1a8cd8',
+xcopper: '#9d725b',
+xcopperhover: '#b3856d',
 xpink: '#f91880',
 xgreen: '#00ba7c',
 xgray: '#71767b',
@@ -89,10 +89,10 @@ transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
 .note-active {
 transform: scale(1.15) translateY(-2px);
-background-color: #1d9bf0 !important;
+background-color: #9d725b !important;
 color: #ffffff !important;
-border-color: #1d9bf0 !important;
-box-shadow: 0 0 12px rgba(29, 155, 240, 0.6);
+border-color: #9d725b !important;
+box-shadow: 0 0 12px rgba(157, 114, 91, 0.6);
 
 }
 
@@ -112,7 +112,7 @@ opacity: 1;
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-xblue selection:text-white">
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-xcopper selection:text-white">
 
 <!-- メインコンテナ -->
 <main class="w-full max-w-2xl bg-xcard border border-xborder rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
@@ -121,7 +121,7 @@ opacity: 1;
 <header class="flex items-center justify-between mb-6">
 <div class="flex items-center gap-2.5">
 <!-- タイマーアイコン -->
-<div class="w-9 h-9 rounded-full bg-xblue/10 border border-xblue/30 flex items-center justify-center text-xblue">
+<div class="w-9 h-9 rounded-full bg-xcopper/15 border border-xcopper/40 flex items-center justify-center text-xcopper">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
 </svg>
@@ -178,7 +178,7 @@ class="progress-ring__circle"
 cx="120"
 cy="120"
 r="106"
-stroke="#1d9bf0"
+stroke="#9d725b"
 stroke-width="10"
 stroke-linecap="round"
 fill="transparent"
@@ -204,7 +204,7 @@ fill="transparent"
 id="btn-start"
 type="button"
 disabled
-class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-xblue hover:bg-xbluehover active:scale-95 text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-xblue/20 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+class="flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-xcopper hover:bg-xcopperhover active:scale-95 text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-xcopper/25 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
 >
 <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
 <path d="M8 5v14l11-7z"/>
@@ -250,19 +250,19 @@ class="text-xs text-xgray hover:text-white py-1.5 px-4 rounded-full hover:bg-zin
 <h2 class="text-xs font-semibold text-zinc-300">クリックで追加</h2>
 </div>
 <div class="grid grid-cols-2 gap-2">
-<button type="button" data-seconds="180" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
+<button type="button" data-seconds="180" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xcopper/60 hover:text-xcopperhover active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
 + 3分
 </button>
-<button type="button" data-seconds="300" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
+<button type="button" data-seconds="300" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xcopper/60 hover:text-xcopperhover active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
 + 5分
 </button>
-<button type="button" data-seconds="600" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
+<button type="button" data-seconds="600" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xcopper/60 hover:text-xcopperhover active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
 + 10分
 </button>
-<button type="button" data-seconds="3600" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
+<button type="button" data-seconds="3600" class="preset-btn py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xcopper/60 hover:text-xcopperhover active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
 + 1時間
 </button>
-<button type="button" data-seconds="10800" class="preset-btn col-span-2 py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xblue/50 hover:text-xblue active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
+<button type="button" data-seconds="10800" class="preset-btn col-span-2 py-2 px-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 hover:border-xcopper/60 hover:text-xcopperhover active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition-all cursor-pointer">
 + 3時間
 </button>
 </div>
@@ -283,7 +283,7 @@ type="number"
 min="0"
 max="99"
 value="0"
-class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-2 px-1 focus:outline-none focus:border-xblue"
+class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-2 px-1 focus:outline-none focus:border-xcopper"
 >
 </div>
 <div>
@@ -294,7 +294,7 @@ type="number"
 min="0"
 max="59"
 value="0"
-class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-2 px-1 focus:outline-none focus:border-xblue"
+class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-2 px-1 focus:outline-none focus:border-xcopper"
 >
 </div>
 <div>
@@ -305,14 +305,14 @@ type="number"
 min="0"
 max="59"
 value="0"
-class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-2 px-1 focus:outline-none focus:border-xblue"
+class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-2 px-1 focus:outline-none focus:border-xcopper"
 >
 </div>
 </div>
 
 <button
 type="submit"
-class="w-full py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-xblue border border-xblue/40 font-semibold text-xs transition-all cursor-pointer"
+class="w-full py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-xcopperhover border border-xcopper/50 font-semibold text-xs transition-all cursor-pointer"
 >
 この時間をセット
 </button>
@@ -338,7 +338,7 @@ class="w-full py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 active:scale-95
 <button
 id="btn-midi-test"
 type="button"
-class="shrink-0 flex items-center gap-1.5 py-2 px-3.5 rounded-full bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-xblue border border-xblue/40 font-semibold text-xs transition-all cursor-pointer"
+class="shrink-0 flex items-center gap-1.5 py-2 px-3.5 rounded-full bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-xcopperhover border border-xcopper/50 font-semibold text-xs transition-all cursor-pointer"
 >
 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
@@ -385,6 +385,7 @@ const ARPEGGIO_NOTES = [
 { name: 'ミ', midi: 64, freq: 329.63, pillId: 'note-pill-1' },
 { name: 'ソ', midi: 67, freq: 392.00, pillId: 'note-pill-2' },
 { name: 'ド↑', midi: 72, freq: 523.25, pillId: 'note-pill-3' }
+
 ];
 
 // --- DOM要素の取得 ---
@@ -505,7 +506,7 @@ pillEl.classList.add('note-active');
 setTimeout(() => {
 pillEl.classList.remove('note-active');
 
-}, isLastNote ? 500 : 200);
+} , isLastNote ? 500 : 200);
 
 }, delayMs);
 
@@ -592,7 +593,7 @@ progressCircle.style.stroke = '#ffd400';
 }
 
 else {
-progressCircle.style.stroke = '#1d9bf0';
+progressCircle.style.stroke = '#9d725b';
 
 }
 
@@ -639,8 +640,8 @@ updateDisplay();
 }
 
 /**
- * 現在の設定時間に指定ミリ秒を加算する
- */
+* 現在の設定時間に指定ミリ秒を加算する
+*/
 function addDuration(addMs) {
 if (addMs <= 0) return;
 const baseMs = isFinished ? 0 : remainingMs;
@@ -680,7 +681,7 @@ endTime = Date.now() + remainingMs;
 btnStart.disabled = true;
 btnStop.disabled = false;
 statusBadge.textContent = '計測中';
-statusBadge.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-xblue/15 text-xblue border border-xblue/40';
+statusBadge.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-xcopper/20 text-xcopperhover border border-xcopper/50';
 subStatus.textContent = 'カウントダウン中...';
 
 updateDisplay();

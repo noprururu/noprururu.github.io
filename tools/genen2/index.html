@@ -7,13 +7,14 @@
 <style>
 :root {
 --bg-dark: #161824;
---btn-plum: #6E3B5E;
+--btn-plum: #804F70;
 --btn-font: #FFFFFF;
 --sage: #9DB28D;
 --forest: #284C38;
---light-cyan: #E0F7FA;
+--light-cyan: #D0E6C0;
 --white: #FFFFFF;
 --black: #111111;
+--border-gray: #606060;
 
 }
 
@@ -36,11 +37,12 @@ padding: 16px;
 
 }
 
-/* 外枠を丸くした縦長の単一テーブル構成（外側の緑枠なし） */
+/* 外枠を丸くした縦長の単一テーブル構成 */
 .app-shell {
 width: 100%;
 max-width: 420px;
 background-color: var(--white);
+border: 2px solid #606060;
 border-radius: 24px;
 overflow: hidden;
 box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
@@ -49,14 +51,24 @@ flex-direction: column;
 
 }
 
+/* 最上部の白外枠（余白付き） */
+.smoke-btn-wrapper {
+background-color: var(--white);
+padding: 12px 12px 0;
+
+}
+
 /* 最上部の「吸ったボタン」 */
 .smoke-btn {
 width: 100%;
 background-color: var(--btn-plum);
 color: var(--white);
-border: none;
-border-bottom: 2px solid var(--forest);
-padding: 20px 16px;
+border-width: 2px;
+border-style: solid;
+border-color: #606060 !important;
+outline: none;
+border-radius: 16px;
+padding: 30px 16px;
 font-size: 1.5rem;
 font-weight: 800;
 letter-spacing: 0.12em;
@@ -71,10 +83,18 @@ transition: background-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 
 }
 
-/* ホバー時は #6E3B5E を発光させる */
-.smoke-btn:hover {
+/* ホバー時は #804F70 を発光させる */
+.smoke-btn:hover,
+.smoke-btn:focus,
+.smoke-btn:active {
 background-color: var(--btn-plum);
-box-shadow: inset 0 0 22px rgba(255, 190, 235, 0.55), 0 0 18px rgba(110, 59, 94, 0.9);
+border-color: #606060 !important;
+outline: none;
+
+}
+
+.smoke-btn:hover {
+box-shadow: inset 0 0 22px rgba(255, 190, 235, 0.55), 0 0 18px rgba(128, 79, 112, 0.9);
 filter: brightness(1.18);
 
 }
@@ -103,7 +123,7 @@ color: var(--black);
 }
 
 .record-table tr {
-border-bottom: 1px solid #E5E7EB;
+border-bottom: 1px solid #606060;
 cursor: pointer;
 transition: background-color 0.15s ease;
 
@@ -115,7 +135,7 @@ background-color: var(--light-cyan);
 }
 
 .record-table tr.selected {
-background-color: #B2EBF2;
+background-color: var(--light-cyan);
 
 }
 
@@ -135,15 +155,20 @@ font-weight: 500;
 
 .record-count {
 text-align: right;
-font-weight: 700;
-color: var(--forest);
+font-weight: 500;
+color: var(--black);
 white-space: nowrap;
+
+}
+
+.empty-row {
+border-bottom: none !important;
 
 }
 
 .empty-row td {
 text-align: center;
-padding: 48px 16px;
+padding: 68px 16px 48px;
 color: #777777;
 font-size: 0.9rem;
 cursor: default;
@@ -159,8 +184,8 @@ background-color: var(--white) !important;
 .delete-bar {
 padding: 10px 14px;
 background-color: var(--white);
-border-top: 1px solid #D1D5DB;
-border-bottom: 1px solid var(--sage);
+border-top: 1px solid #606060;
+border-bottom: 1px solid #606060;
 
 }
 
@@ -168,13 +193,24 @@ border-bottom: 1px solid var(--sage);
 width: 100%;
 background-color: var(--sage);
 color: var(--black);
-border: 1px solid var(--forest);
+border-width: 1px;
+border-style: solid;
+border-color: #606060 !important;
+outline: none;
 border-radius: 10px;
 padding: 9px 12px;
 font-size: 0.9rem;
 font-weight: bold;
 cursor: pointer;
 transition: background-color 0.15s ease;
+
+}
+
+.delete-btn:hover,
+.delete-btn:focus,
+.delete-btn:active {
+border-color: #606060 !important;
+outline: none;
 
 }
 
@@ -189,7 +225,7 @@ display: flex;
 flex-direction: column;
 gap: 8px;
 padding: 12px 14px 14px;
-background-color: #F7FAF8;
+background-color: #C2C2C2;
 
 }
 
@@ -205,7 +241,7 @@ gap: 6px;
 .month-btn {
 background-color: var(--white);
 color: var(--black);
-border: 1px solid var(--sage);
+border: 1px solid #606060;
 border-radius: 8px;
 padding: 7px 10px;
 font-size: 0.82rem;
@@ -218,11 +254,12 @@ transition: background-color 0.15s ease;
 .date-nav button:hover,
 .month-btn:hover {
 background-color: var(--light-cyan);
+border-color: #606060;
 
 }
 
 #date-picker {
-border: 1px solid var(--sage);
+border: 1px solid #606060;
 border-radius: 8px;
 padding: 6px 8px;
 font-size: 0.85rem;
@@ -232,8 +269,11 @@ cursor: pointer;
 
 }
 
-#date-picker:hover {
+#date-picker:hover,
+#date-picker:focus {
 background-color: var(--light-cyan);
+border-color: #606060;
+outline: none;
 
 }
 
@@ -249,6 +289,7 @@ text-align: center;
 .current-month-label {
 background-color: var(--forest);
 color: var(--white);
+border: 1px solid #606060;
 font-weight: bold;
 padding: 7px 4px;
 border-radius: 8px;
@@ -256,7 +297,7 @@ font-size: 0.88rem;
 
 }
 
-/* 初回セッションストレージ許可モーダル */
+/* 初回ストレージ保存許可モーダル */
 .modal-overlay {
 position: fixed;
 inset: 0;
@@ -280,7 +321,7 @@ max-width: 340px;
 background: var(--white);
 color: var(--black);
 border-radius: 18px;
-border: 2px solid var(--forest);
+border: 2px solid #606060;
 padding: 20px;
 text-align: center;
 box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
@@ -314,7 +355,7 @@ border-radius: 10px;
 font-size: 0.9rem;
 font-weight: bold;
 cursor: pointer;
-border: 1px solid var(--forest);
+border: 1px solid #606060;
 transition: background-color 0.15s ease;
 
 }
@@ -328,6 +369,7 @@ color: var(--white);
 .btn-allow:hover {
 background-color: var(--light-cyan);
 color: var(--black);
+border-color: #606060;
 
 }
 
@@ -339,6 +381,7 @@ color: var(--black);
 
 .btn-deny:hover {
 background-color: var(--light-cyan);
+border-color: #606060;
 
 }
 
@@ -353,11 +396,11 @@ background-color: var(--light-cyan);
 </head>
 <body>
 
-<!-- セッションストレージ許可モーダル -->
+<!-- ストレージ保存許可モーダル -->
 <div class="modal-overlay" id="permission-modal">
 <div class="modal-card">
 <h2>保存の許可</h2>
-<p>セッションストレージ（sessionStorage）を使用して、入力ごとに記録を保存しますか？</p>
+<p>ブラウザのローカルストレージ（localStorage）を使用して、日付が変わっても記録を保持・保存しますか？</p>
 <div class="modal-actions">
 <button class="btn-deny" id="deny-storage-btn">許可しない</button>
 <button class="btn-allow" id="allow-storage-btn">許可する</button>
@@ -367,8 +410,10 @@ background-color: var(--light-cyan);
 
 <!-- メイン画面 -->
 <div class="app-shell">
-<!-- 最上部ボタン -->
+<!-- 最上部ボタン（白外枠・余白付き） -->
+<div class="smoke-btn-wrapper">
 <button class="smoke-btn" id="smoke-btn">吸ったボタン</button>
+</div>
 
 <!-- 記録欄（白背景・黒フォント・単一四角形テーブル） -->
 <div class="record-area" id="record-area">
@@ -404,7 +449,8 @@ const PERM_KEY = 'genen2_storage_permission';
 
 let storageAllowed = false;
 let memoryStore = {};
-let selectedDateStr = getTodayStr();
+let lastOpenedTodayStr = getTodayStr();
+let selectedDateStr = lastOpenedTodayStr;
 let selectedRecordIndex = null;
 
 function getTodayStr() {
@@ -423,15 +469,21 @@ const d = String(dateObj.getDate()).padStart(2, '0');
 const hh = String(dateObj.getHours()).padStart(2, '0');
 const mm = String(dateObj.getMinutes()).padStart(2, '0');
 const ss = String(dateObj.getSeconds()).padStart(2, '0');
-const cs = String(Math.floor(dateObj.getMilliseconds() / 10)).padStart(2, '0');
-return `${y}/${m}/${d} ${hh}:${mm}:${ss}.${cs}`;
+const ms = String(dateObj.getMilliseconds()).padStart(3, '0');
+return `${y}/${m}/${d} ${hh}:${mm}:${ss}.${ms}`;
 
 }
 
 function loadAllRecords() {
 if (storageAllowed) {
 try {
-return JSON.parse(sessionStorage.getItem(STORAGE_KEY)) || {};
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw) {
+memoryStore = JSON.parse(raw) || {};
+
+}
+
+return memoryStore;
 
 }
 
@@ -450,7 +502,7 @@ function saveAllRecords(data) {
 memoryStore = data;
 if (storageAllowed) {
 try {
-sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 
 }
 
@@ -467,6 +519,7 @@ const m = String(now.getMonth() + 1).padStart(2, '0');
 const d = String(now.getDate()).padStart(2, '0');
 const dateKey = `${y}-${m}-${d}`;
 
+lastOpenedTodayStr = dateKey;
 selectedDateStr = dateKey;
 const all = loadAllRecords();
 if (!Array.isArray(all[dateKey])) {
@@ -597,7 +650,7 @@ tdTime.textContent = timestamp;
 
 const tdCount = document.createElement('td');
 tdCount.className = 'record-count';
-tdCount.textContent = `: ${idx + 1}`;
+tdCount.textContent = `${idx + 1} 本目`;
 
 tr.appendChild(tdTime);
 tr.appendChild(tdCount);
@@ -610,7 +663,7 @@ tbody.appendChild(tr);
 const modal = document.getElementById('permission-modal');
 let savedPerm = null;
 try {
-savedPerm = sessionStorage.getItem(PERM_KEY);
+savedPerm = localStorage.getItem(PERM_KEY);
 
 }
 
@@ -619,6 +672,7 @@ catch (e) {}
 if (savedPerm === 'granted') {
 storageAllowed = true;
 modal.classList.add('hidden');
+loadAllRecords();
 
 }
 
@@ -631,8 +685,10 @@ modal.classList.add('hidden');
 document.getElementById('allow-storage-btn').onclick = () => {
 storageAllowed = true;
 try {
-sessionStorage.setItem(PERM_KEY, 'granted');
-saveAllRecords(memoryStore);
+localStorage.setItem(PERM_KEY, 'granted');
+const existing = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+const merged = Object.assign({}, existing, memoryStore);
+saveAllRecords(merged);
 
 }
 
@@ -646,7 +702,7 @@ scheduleRender();
 document.getElementById('deny-storage-btn').onclick = () => {
 storageAllowed = false;
 try {
-sessionStorage.setItem(PERM_KEY, 'denied');
+localStorage.setItem(PERM_KEY, 'denied');
 
 }
 
@@ -657,12 +713,33 @@ scheduleRender();
 
 };
 
+document.addEventListener('visibilitychange', () => {
+if (document.visibilityState === 'visible') {
+const currentToday = getTodayStr();
+if (currentToday !== lastOpenedTodayStr) {
+if (selectedDateStr === lastOpenedTodayStr) {
+selectedDateStr = currentToday;
+selectedRecordIndex = null;
+
+}
+
+lastOpenedTodayStr = currentToday;
+
+}
+
+scheduleRender();
+
+}
+
+});
+
 document.getElementById('smoke-btn').onclick = addSmokeRecord;
 document.getElementById('delete-btn').onclick = deleteSmokeRecord;
 document.getElementById('prev-day-btn').onclick = () => shiftDate(-1);
 document.getElementById('next-day-btn').onclick = () => shiftDate(1);
 document.getElementById('today-btn').onclick = () => {
-selectedDateStr = getTodayStr();
+lastOpenedTodayStr = getTodayStr();
+selectedDateStr = lastOpenedTodayStr;
 selectedRecordIndex = null;
 scheduleRender();
 

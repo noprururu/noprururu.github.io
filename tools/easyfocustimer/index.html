@@ -25,8 +25,8 @@ colors: {
 xbg: '#161824',
 xcard: '#16181c',
 xborder: '#2f3336',
-xcopper: '#9d725b',
-xcopperhover: '#a67a63',
+xcopper: '#755849',
+xcopperhover: '#856555',
 xpink: '#f91880',
 xgreen: '#00ba7c',
 xgray: '#71767b',
@@ -89,9 +89,9 @@ transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
 .note-active {
 transform: scale(1.15) translateY(-2px);
-background-color: #9d725b !important;
+background-color: #755849 !important;
 color: #ffffff !important;
-border-color: #9d725b !important;
+border-color: #755849 !important;
 box-shadow: 0 0 12px rgba(157, 114, 91, 0.6);
 
 }
@@ -178,7 +178,7 @@ class="progress-ring__circle"
 cx="120"
 cy="120"
 r="106"
-stroke="#9d725b"
+stroke="#755849"
 stroke-width="10"
 stroke-linecap="round"
 fill="transparent"
@@ -587,13 +587,14 @@ progressCircle.style.stroke = '#f91880';
 
 }
 
+// 残り1分の時色変化するかどうか
 else if (remainingMs <= 60 * 1000 && isRunning && targetDurationMs > 60 * 1000) {
-progressCircle.style.stroke = '#ffd400';
+progressCircle.style.stroke = '#755849';
 
 }
 
 else {
-progressCircle.style.stroke = '#9d725b';
+progressCircle.style.stroke = '#755849';
 
 }
 

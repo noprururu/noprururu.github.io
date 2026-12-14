@@ -8,7 +8,7 @@
 :root {
 --bg-dark: #161824;
 --btn-plum: #6E3B5E;
---btn-font: #EDEFF2;
+--btn-font: #FFFFFF;
 --sage: #9DB28D;
 --forest: #284C38;
 --light-cyan: #E0F7FA;
@@ -49,11 +49,11 @@ flex-direction: column;
 
 }
 
-/* 最上部の「吸った」ボタン */
+/* 最上部の「吸ったボタン」 */
 .smoke-btn {
 width: 100%;
 background-color: var(--btn-plum);
-color: var(--btn-font);
+color: var(--white);
 border: none;
 border-bottom: 2px solid var(--forest);
 padding: 20px 16px;
@@ -368,7 +368,7 @@ background-color: var(--light-cyan);
 <!-- メイン画面 -->
 <div class="app-shell">
 <!-- 最上部ボタン -->
-<button class="smoke-btn" id="smoke-btn">吸った</button>
+<button class="smoke-btn" id="smoke-btn">吸ったボタン</button>
 
 <!-- 記録欄（白背景・黒フォント・単一四角形テーブル） -->
 <div class="record-area" id="record-area">
@@ -379,7 +379,7 @@ background-color: var(--light-cyan);
 
 <!-- 記録欄の一番下の削除ボタン -->
 <div class="delete-bar">
-<button class="delete-btn" id="delete-btn">削除（選択中または最新を1件削除）</button>
+<button class="delete-btn" id="delete-btn">削除( 選択を削除 )</button>
 </div>
 
 <!-- 下部ナビゲーション（前日・日付カレンダー・今日・翌日 / 先月・今月・翌月） -->
@@ -434,6 +434,7 @@ try {
 return JSON.parse(sessionStorage.getItem(STORAGE_KEY)) || {};
 
 }
+
 catch (e) {
 return memoryStore;
 
@@ -452,9 +453,8 @@ try {
 sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 
 }
-catch (e) {
 
-}
+catch (e) {}
 
 }
 
@@ -482,16 +482,19 @@ scheduleRender();
 }
 
 function deleteSmokeRecord() {
+if (selectedRecordIndex === null) return;
+
 const all = loadAllRecords();
 const list = all[selectedDateStr];
 if (!Array.isArray(list) || list.length === 0) return;
 
-if (selectedRecordIndex !== null && selectedRecordIndex >= 0 && selectedRecordIndex < list.length) {
+if (selectedRecordIndex >= 0 && selectedRecordIndex < list.length) {
 list.splice(selectedRecordIndex, 1);
 
 }
+
 else {
-list.pop();
+return;
 
 }
 
@@ -536,6 +539,7 @@ renderPending = false;
 render();
 
 }
+
 else {
 requestAnimationFrame(loop);
 
@@ -609,15 +613,15 @@ try {
 savedPerm = sessionStorage.getItem(PERM_KEY);
 
 }
-catch (e) {
 
-}
+catch (e) {}
 
 if (savedPerm === 'granted') {
 storageAllowed = true;
 modal.classList.add('hidden');
 
 }
+
 else if (savedPerm === 'denied') {
 storageAllowed = false;
 modal.classList.add('hidden');
@@ -631,9 +635,8 @@ sessionStorage.setItem(PERM_KEY, 'granted');
 saveAllRecords(memoryStore);
 
 }
-catch (e) {
 
-}
+catch (e) {}
 
 modal.classList.add('hidden');
 scheduleRender();
@@ -646,9 +649,8 @@ try {
 sessionStorage.setItem(PERM_KEY, 'denied');
 
 }
-catch (e) {
 
-}
+catch (e) {}
 
 modal.classList.add('hidden');
 scheduleRender();

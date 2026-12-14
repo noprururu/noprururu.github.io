@@ -25,10 +25,10 @@ colors: {
 xbg: '#161824',
 xcard: '#16181c',
 xborder: '#2f3336',
-xblue: '#1d9bf0',
-xbluehover: '#1a8cd8',
+xblue: '#103580',
+xbluehover: '#264B99',
 xpink: '#f91880',
-xgreen: '#00ba7c',
+xgreen: '#00BABA',
 xgray: '#71767b',
 
 }
@@ -89,9 +89,9 @@ transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 
 .note-active {
 transform: scale(1.15) translateY(-2px);
-background-color: #1d9bf0 !important;
+background-color: #103580 !important;
 color: #ffffff !important;
-border-color: #1d9bf0 !important;
+border-color: #103580 !important;
 box-shadow: 0 0 12px rgba(29, 155, 240, 0.6);
 
 }
@@ -120,7 +120,7 @@ box-shadow: 0 0 12px rgba(29, 155, 240, 0.6);
 </svg>
 </div>
 <div>
-<h1 class="text-lg font-bold tracking-tight text-white leading-tight">いいね休憩タイマー</h1>
+<h1 class="text-lg font-bold tracking-tight text-white leading-tight">いいね 休憩タイマー</h1>
 <p class="text-xs text-xgray">15分ごとに手を休めましょう</p>
 </div>
 </div>
@@ -165,7 +165,7 @@ class="progress-ring__circle"
 cx="120"
 cy="120"
 r="106"
-stroke="#1d9bf0"
+stroke="#103580"
 stroke-width="10"
 stroke-linecap="round"
 fill="transparent"
@@ -190,7 +190,7 @@ fill="transparent"
 <button
 id="btn-start"
 type="button"
-class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-xblue hover:bg-xbluehover active:scale-95 text-white font-bold text-base transition-all shadow-lg shadow-xblue/20 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-xblue hover:bg-xbluehover active:scale-95 text-white font-bold text-base transition-all shadow-sm shadow-xblue/20 cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
 >
 <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
 <path d="M8 5v14l11-7z"/>
@@ -243,7 +243,7 @@ class="text-xs text-xgray hover:text-white py-2 px-4 rounded-full hover:bg-zinc-
 <button
 id="btn-sound-test"
 type="button"
-class="shrink-0 flex items-center gap-1.5 py-2 px-3.5 rounded-full bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-xblue border border-xblue/40 font-semibold text-xs transition-all cursor-pointer"
+class="shrink-0 flex items-center gap-1.5 py-2 px-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-xblue border border-xblue/40 font-semibold text-xs transition-all cursor-pointer"
 >
 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
@@ -440,17 +440,17 @@ const formatted = formatTime(remainingMs);
 timeDisplay.textContent = formatted;
 
 if (isRunning) {
-document.title = `(${formatted}) X いいね休憩タイマー`;
+document.title = `(${formatted}) X いいね 休憩タイマー`;
 
 }
 
 else if (isFinished) {
-document.title = `【時間です！】X いいね休憩タイマー`;
+document.title = `【時間です！】X いいね 休憩タイマー`;
 
 }
 
 else {
-document.title = `X いいね制限 15分タイマー`;
+document.title = `X いいね 休憩タイマー`;
 
 }
 
@@ -469,7 +469,7 @@ progressCircle.style.stroke = '#ffd400';
 }
 
 else {
-progressCircle.style.stroke = '#1d9bf0';
+progressCircle.style.stroke = '#103580';
 
 }
 
@@ -539,7 +539,7 @@ btnStart.disabled = false;
 btnStartText.textContent = '再開';
 btnStop.disabled = true;
 statusBadge.textContent = '一時停止';
-statusBadge.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/40';
+statusBadge.className = 'px-3 py-1 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/15';
 subStatus.textContent = '一時停止中';
 
 updateDisplay();

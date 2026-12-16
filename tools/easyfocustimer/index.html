@@ -49,6 +49,19 @@ color: #e7e9ea;
 
 }
 
+/* ブラウザ標準の数値上下ボタンを非表示 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+-webkit-appearance: none;
+margin: 0;
+
+}
+
+input[type="number"] {
+-moz-appearance: textfield;
+
+}
+
 /* SVGプログレスリングのアニメーション */
 .progress-ring__circle {
 transition: stroke-dashoffset 0.25s linear, stroke 0.3s ease;
@@ -96,13 +109,6 @@ box-shadow: 0 0 12px rgba(157, 114, 91, 0.6);
 
 }
 
-/* 数値入力欄のスピンボタン調整 */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-opacity: 1;
-
-}
-
 </style>
 
 <!-- PC -->
@@ -112,7 +118,7 @@ opacity: 1;
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-xcopper selection:text-white">
+<body class="min-h-screen flex flex-col items-center justify-start pt-4 sm:pt-6 p-4 sm:p-6 selection:bg-xcopper selection:text-white">
 
 <!-- メインコンテナ -->
 <main class="w-full max-w-2xl bg-xcard border border-xborder rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
@@ -244,9 +250,9 @@ class="text-xs text-xgray hover:text-white py-1.5 px-4 rounded-full hover:bg-zin
 <!-- 右側：プリセットボタン & カスタム時間入力欄 -->
 <aside class="md:col-span-5 flex flex-col gap-3.5 bg-black/40 border border-xborder/80 rounded-2xl p-4">
 
-<!-- クリック追加ボタン -->
+<!-- クリック追加ボタン（上側に配置） -->
 <div class="mt-1">
-<div class="flex items-center justify-between mb-2">
+<div class="flex items-start justify-between mb-2">
 <h2 class="text-xs font-semibold text-zinc-300">クリックで追加</h2>
 </div>
 <div class="grid grid-cols-2 gap-2">
@@ -270,43 +276,66 @@ class="text-xs text-xgray hover:text-white py-1.5 px-4 rounded-full hover:bg-zin
 
 <hr class="border-zinc-800">
 
-<!-- カスタム時間変更入力欄 -->
+<!-- カスタム時間変更入力欄（下側に配置） -->
 <form id="custom-time-form" class="flex flex-col gap-2">
 <h2 class="text-xs font-semibold text-zinc-300">時間を変更（上書き）</h2>
 
-<div class="grid grid-cols-3 gap-2">
-<div>
+<div class="grid grid-cols-3 gap-1.5">
+<!-- 時間 -->
+<div class="flex flex-col items-center">
 <label for="input-hours" class="block text-[11px] text-xgray mb-1 text-center">時間</label>
+<div class="flex items-center gap-1">
 <input
 id="input-hours"
 type="number"
 min="0"
 max="99"
 value="0"
-class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-1.5 px-1 focus:outline-none focus:border-xcopper"
+class="w-10 h-11 bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-lg focus:outline-none focus:border-xcopper"
 >
+<div class="flex flex-col gap-1 relative z-10">
+<button type="button" data-target="input-hours" data-step="up" class="spin-btn select-none touch-none w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-[9px] leading-none text-zinc-200 border border-zinc-700 flex items-center justify-center cursor-pointer">▲</button>
+<button type="button" data-target="input-hours" data-step="down" class="spin-btn select-none touch-none w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-[9px] leading-none text-zinc-200 border border-zinc-700 flex items-center justify-center cursor-pointer">▼</button>
 </div>
-<div>
+</div>
+</div>
+
+<!-- 分 -->
+<div class="flex flex-col items-center">
 <label for="input-minutes" class="block text-[11px] text-xgray mb-1 text-center">分</label>
+<div class="flex items-center gap-1">
 <input
 id="input-minutes"
 type="number"
 min="0"
 max="59"
 value="0"
-class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-1.5 px-1 focus:outline-none focus:border-xcopper"
+class="w-10 h-11 bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-lg focus:outline-none focus:border-xcopper"
 >
+<div class="flex flex-col gap-1 relative z-10">
+<button type="button" data-target="input-minutes" data-step="up" class="spin-btn select-none touch-none w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-[9px] leading-none text-zinc-200 border border-zinc-700 flex items-center justify-center cursor-pointer">▲</button>
+<button type="button" data-target="input-minutes" data-step="down" class="spin-btn select-none touch-none w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-[9px] leading-none text-zinc-200 border border-zinc-700 flex items-center justify-center cursor-pointer">▼</button>
 </div>
-<div>
+</div>
+</div>
+
+<!-- 秒 -->
+<div class="flex flex-col items-center">
 <label for="input-seconds" class="block text-[11px] text-xgray mb-1 text-center">秒</label>
+<div class="flex items-center gap-1">
 <input
 id="input-seconds"
 type="number"
 min="0"
 max="59"
 value="0"
-class="w-full bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-xl py-1.5 px-1 focus:outline-none focus:border-xcopper"
+class="w-10 h-11 bg-zinc-900 text-white font-mono text-center text-sm border border-zinc-700 rounded-lg focus:outline-none focus:border-xcopper"
 >
+<div class="flex flex-col gap-1 relative z-10">
+<button type="button" data-target="input-seconds" data-step="up" class="spin-btn select-none touch-none w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-[9px] leading-none text-zinc-200 border border-zinc-700 flex items-center justify-center cursor-pointer">▲</button>
+<button type="button" data-target="input-seconds" data-step="down" class="spin-btn select-none touch-none w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-[9px] leading-none text-zinc-200 border border-zinc-700 flex items-center justify-center cursor-pointer">▼</button>
+</div>
+</div>
 </div>
 </div>
 </form>
@@ -398,6 +427,7 @@ const btnResetText = document.getElementById('btn-reset-text');
 const btnMidiTest = document.getElementById('btn-midi-test');
 
 const presetButtons = document.querySelectorAll('.preset-btn');
+const spinButtons = document.querySelectorAll('.spin-btn');
 const customTimeForm = document.getElementById('custom-time-form');
 const inputHours = document.getElementById('input-hours');
 const inputMinutes = document.getElementById('input-minutes');
@@ -750,6 +780,112 @@ const totalMs = (h * 3600 + m * 60 + s) * 1000;
 setDuration(totalMs, normalizeValues);
 
 }
+
+// --- ▲▼ボタンの単押し・長押し連続増減処理（繰り上げ・繰り下げ対応 / ▲のみ12時間上限） ---
+let holdTimeout = null;
+let holdInterval = null;
+
+function stopHoldSpin() {
+clearTimeout(holdTimeout);
+clearInterval(holdInterval);
+holdTimeout = null;
+holdInterval = null;
+
+}
+
+function stepTargetInput(targetId, direction) {
+const h = Math.max(0, Math.min(99, parseInt(inputHours.value, 10) || 0));
+const m = Math.max(0, Math.min(59, parseInt(inputMinutes.value, 10) || 0));
+const s = Math.max(0, Math.min(59, parseInt(inputSeconds.value, 10) || 0));
+
+const currentSec = h * 3600 + m * 60 + s;
+const maxUpSec = 12 * 3600 + 59 * 60 + 59;
+
+if (direction === 'down' && currentSec === 0) {
+let wrapSec = 0;
+if (targetId === 'input-hours') {
+wrapSec = 12 * 3600;
+
+}
+
+else if (targetId === 'input-minutes') {
+wrapSec = 59 * 60;
+
+}
+
+else if (targetId === 'input-seconds') {
+wrapSec = 59;
+
+}
+
+setDuration(wrapSec * 1000, true);
+return;
+
+}
+
+let totalSec = currentSec;
+const delta = direction === 'up' ? 1 : -1;
+
+if (targetId === 'input-seconds') {
+totalSec += delta;
+
+}
+
+else if (targetId === 'input-minutes') {
+totalSec += delta * 60;
+
+}
+
+else if (targetId === 'input-hours') {
+totalSec += delta * 3600;
+
+}
+
+if (direction === 'up') {
+if (totalSec > maxUpSec) {
+totalSec = 0;
+
+}
+
+}
+
+else {
+totalSec = Math.max(0, totalSec);
+
+}
+
+setDuration(totalSec * 1000, true);
+
+}
+
+spinButtons.forEach((btn) => {
+const targetId = btn.dataset.target;
+const direction = btn.dataset.step;
+
+btn.addEventListener('pointerdown', (e) => {
+if (e.button !== 0 && e.pointerType === 'mouse') return;
+e.preventDefault();
+
+stopHoldSpin();
+stepTargetInput(targetId, direction);
+
+holdTimeout = setTimeout(() => {
+holdInterval = setInterval(() => {
+stepTargetInput(targetId, direction);
+
+}, 80);
+
+}, 400);
+
+});
+
+btn.addEventListener('pointerup', stopHoldSpin);
+btn.addEventListener('pointerleave', stopHoldSpin);
+btn.addEventListener('pointercancel', stopHoldSpin);
+
+});
+
+window.addEventListener('pointerup', stopHoldSpin);
 
 // --- イベントリスナーの登録 ---
 btnStart.addEventListener('click', startTimer);

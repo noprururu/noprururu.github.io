@@ -376,7 +376,7 @@ let langn = detectLangIndex();
 </div>
 
 <!-- Basic Reverb (Tools) -->
-<div class="item-card" data-categories="tools">
+<div class="item-card hidden" data-categories="tools">
 <a href="app/musicplugin/basicreverb/">
 <img src="image/basicreverb.png" alt="Basic Reverb">
 </a>
@@ -469,15 +469,16 @@ if (typeof configtext === "undefined" || !configtext[index]) return;
 const data = configtext[index];
 if (data.title) document.getElementById("title").textContent = data.title;
 if (data.subtitle) document.getElementById("subtitle").innerText = data.subtitle;
+if (data.himari) document.getElementById("himari").innerText = data.himari;
+if (data.trex) document.getElementById("t-rex").innerText = data.trex;
+if (data.devlog) document.getElementById("devlog").innerText = data.devlog;
 if (data.easyfocustimer) document.getElementById("easyfocustimer").innerText = data.easyfocustimer;
 if (data.x15mins) document.getElementById("x15mins").innerText = data.x15mins;
 if (data.basicreverb) document.getElementById("basicreverb").innerText = data.basicreverb;
 if (data.saturator) document.getElementById("saturator").innerText = data.saturator;
 if (data.genen2) document.getElementById("genen2").innerText = data.genen2;
 if (data.genen) document.getElementById("genen").innerText = data.genen;
-if (data.himari) document.getElementById("himari").innerText = data.himari;
-if (data.trex) document.getElementById("t-rex").innerText = data.trex;
-if (data.devlog) document.getElementById("devlog").innerText = data.devlog;
+
 if (data.oldsite) document.getElementById("oldsite").innerText = data.oldsite;
 
 }

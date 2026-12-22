@@ -332,6 +332,15 @@ let langn = detectLangIndex();
 
 <!-- コンテンツ一覧 -->
 <main class="items-container">
+
+<!-- T-Rex Overtake Race -->
+<div class="item-card" data-categories="new game">
+<a href="https://noprururu.itch.io/t-rex-overtake-race">
+<img src="image/t-rex.png" alt="ティラノサウルスレース ごぼう抜き!!">
+</a>
+<a href="https://noprururu.itch.io/t-rex-overtake-race" id="t-rex">ティラノサウルスレース ごぼう抜き!!</a>
+</div>
+
 <!-- 冥鳴ひまり VS サキュバス (Game) -->
 <div class="item-card" data-categories="new game">
 <a href="https://noprururu.itch.io/himarimeimeivssuccubus/">
@@ -358,8 +367,16 @@ let langn = detectLangIndex();
 <div class="item-note">Web API</div>
 </div>
 
+<!-- 開発ログ (Else) -->
+<div class="item-card" data-categories="new else">
+<a href="devlog/">
+<img src="image/devlog.png" alt="開発ログ">
+</a>
+<a href="devlog/" id="devlog">開発ログ</a>
+</div>
+
 <!-- Basic Reverb (Tools) -->
-<div class="item-card" data-categories="new tools">
+<div class="item-card" data-categories="tools">
 <a href="app/musicplugin/basicreverb/">
 <img src="image/basicreverb.png" alt="Basic Reverb">
 </a>
@@ -374,14 +391,6 @@ let langn = detectLangIndex();
 </a>
 <a href="app/musicplugin/saturator/" id="saturator">Saturator</a>
 <div class="item-note">Web API</div>
-</div>
-
-<!-- 開発ログ (Else) -->
-<div class="item-card" data-categories="new else">
-<a href="devlog/">
-<img src="image/devlog.png" alt="開発ログ">
-</a>
-<a href="devlog/" id="devlog">開発ログ</a>
 </div>
 
 <!-- OLD Site by FC2 (Else) -->
@@ -467,6 +476,7 @@ if (data.saturator) document.getElementById("saturator").innerText = data.satura
 if (data.genen2) document.getElementById("genen2").innerText = data.genen2;
 if (data.genen) document.getElementById("genen").innerText = data.genen;
 if (data.himari) document.getElementById("himari").innerText = data.himari;
+if (data.trex) document.getElementById("t-rex").innerText = data.trex;
 if (data.devlog) document.getElementById("devlog").innerText = data.devlog;
 if (data.oldsite) document.getElementById("oldsite").innerText = data.oldsite;
 

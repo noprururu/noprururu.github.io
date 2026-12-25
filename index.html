@@ -333,6 +333,14 @@ let langn = detectLangIndex();
 <!-- コンテンツ一覧 -->
 <main class="items-container">
 
+<!-- Space Resort: Idle Tower (Game) -->
+<div class="item-card" data-categories="new game">
+<a href="https://noprururu.itch.io/space-resort-idle-tower">
+<img src="image/spaceresortidletowericon.png" alt="宇宙リゾート: 放置タワー">
+</a>
+<a href="https://noprururu.itch.io/space-resort-idle-tower" id="spaceresort">宇宙リゾート: 放置タワー</a>
+</div>
+
 <!-- T-Rex Overtake Race -->
 <div class="item-card" data-categories="new game">
 <a href="https://noprururu.itch.io/t-rex-overtake-race">
@@ -347,15 +355,6 @@ let langn = detectLangIndex();
 <img src="image/himarivsicon.png" alt="冥鳴ひまり VS サキュバス">
 </a>
 <a href="https://noprururu.itch.io/himarimeimeivssuccubus/" id="himari">冥鳴ひまり VS サキュバス シューティングゲーム</a>
-</div>
-
-<!-- X 15分タイマー (Tools) -->
-<div class="item-card" data-categories="new tools">
-<a href="tools/x15mins/">
-<img src="image/x15mins.png" alt="X 15分 タイマー">
-</a>
-<a href="tools/x15mins/" id="x15mins">X 15分 タイマー</a>
-<div class="item-note">Web API</div>
 </div>
 
 <!-- Easy Focus Timer (Tools) -->
@@ -373,6 +372,15 @@ let langn = detectLangIndex();
 <img src="image/devlog.png" alt="開発ログ">
 </a>
 <a href="devlog/" id="devlog">開発ログ</a>
+</div>
+
+<!-- X 15分タイマー (Tools) -->
+<div class="item-card hidden" data-categories="tools">
+<a href="tools/x15mins/">
+<img src="image/x15mins.png" alt="X 15分 タイマー">
+</a>
+<a href="tools/x15mins/" id="x15mins">X 15分 タイマー</a>
+<div class="item-note">Web API</div>
 </div>
 
 <!-- Basic Reverb (Tools) -->
@@ -469,6 +477,7 @@ if (typeof configtext === "undefined" || !configtext[index]) return;
 const data = configtext[index];
 if (data.title) document.getElementById("title").textContent = data.title;
 if (data.subtitle) document.getElementById("subtitle").innerText = data.subtitle;
+if (data.spaceresort) document.getElementById("spaceresort").innerText = data.spaceresort;
 if (data.himari) document.getElementById("himari").innerText = data.himari;
 if (data.trex) document.getElementById("t-rex").innerText = data.trex;
 if (data.devlog) document.getElementById("devlog").innerText = data.devlog;
